@@ -9,4 +9,11 @@
     <InternalsVisibleTo Include="Autonogrammer.Harness.ComputerUse.Tests" />
   </ItemGroup>
 
+  <!-- Shipped beside the application: AppCatalogue.FindCatalogueFile resolves the installed layout only through a file next to the binary. Without this copy the installed desktop head crashes at startup ("computer-use-apps.json was not found", v0.20.26 installer smoke test). -->
+  <ItemGroup>
+    <Content Include="computer-use-apps.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>

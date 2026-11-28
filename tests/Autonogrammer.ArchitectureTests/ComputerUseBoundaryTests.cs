@@ -310,6 +310,21 @@ public sealed class ComputerUseBoundaryTests
             backend.InjectAsync(primitive, cancellationToken);
     }
 
+    /// <summary>The computer-use app catalogue must ship beside the application: <c>AppCatalogue.FindCatalogueFile</c> walks up from the application base, and only the installed layout (file next to the binary) exists outside a repo checkout. The v0.20.26 installer smoke test failed startup with "computer-use-apps.json was not found" because the file was never copied to the output directory.</summary>
+    [Fact]
+    public void ComputerUseAppCatalogueIsCopiedToTheOutputDirectory()
+    {
+        string root = ProjectGraphChecker.FindRepoRoot();
+        var document = XDocument.Load(Path.Combine(root, "src", "Autonogrammer.Harness.ComputerUse", "Autonogrammer.Harness.ComputerUse.csproj"));
+        var copies = document.Descendants()
+            .Where(static element => string.Equals(element.Name.LocalName, "Content", StringComparison.Ordinal)
+                && string.Equals(element.Attribute("Include")?.Value, "computer-use-apps.json", StringComparison.Ordinal)
+                && element.Elements().Any(static child => string.Equals(child.Name.LocalName, "CopyToOutputDirectory", StringComparison.Ordinal)
+                    && (string.Equals(child.Value, "PreserveNewest", StringComparison.Ordinal) || string.Equals(child.Value, "Always", StringComparison.Ordinal))))
+            .ToList();
+        copies.Count.ShouldBe(1, "computer-use-apps.json must be a Content item copied to the output directory so installed layouts resolve it.");
+    }
+
     /// <summary>Pure checkers so a synthetic violation can be asserted without editing the tree.</summary>
     private static class ComputerUseBoundaryChecker
     {
