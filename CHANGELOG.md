@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+## [0.20.25] - 2026-11-28
+
+### Added
+
+- Orchestration discovery record for graph ut-ddd5efa633 (EMPTY verdict): `.planning/discovery-report.md` (no ordered outstanding phase under any active milestone), `.planning/ci-protection-snapshot.md` (Main unprotected, required checks named, Greptile not a check), `.planning/quality-patterns.md` (options A-D), `.planning/ambiguity-register.md`. No product code changed; no new scope created.
 ## [0.20.24] - 2026-11-28
 
 ### Changed
@@ -686,6 +691,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.21]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.20...v0.20.21
 [0.20.22]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.21...v0.20.22
 [0.20.23]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.21...v0.20.23
+[0.20.25]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.24...v0.20.25
 [0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
 [0.20.17]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.16...v0.20.17
 [0.20.16]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.15...v0.20.16
