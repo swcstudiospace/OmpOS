@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+## [0.20.28] - 2026-11-28
+
+### Fixed
+
+- Computer Use app catalogue ships beside the application (PR #48): `computer-use-apps.json` is now a `Content` item copied to the output directory, so installed layouts resolve it via `AppCatalogue.FindCatalogueFile`'s side-by-side branch. Without it the installed desktop head crashed at startup on first launch ("computer-use-apps.json was not found", v0.20.26 installer smoke test). Pinned by `ComputerUseAppCatalogueIsCopiedToTheOutputDirectory`.
 ## [0.20.27] - 2026-11-28
 
 ### Fixed
@@ -704,6 +709,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.25]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.24...v0.20.25
 [0.20.26]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.25...v0.20.26
 [0.20.27]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.26...v0.20.27
+[0.20.28]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.27...v0.20.28
 [0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
 [0.20.17]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.16...v0.20.17
 [0.20.16]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.15...v0.20.16
