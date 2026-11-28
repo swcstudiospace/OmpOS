@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+## [0.20.24] - 2026-11-28
+
+### Changed
+
+- Wave 2 verification refresh leftovers (phases 67, 68, 76): the Refresh sections missed PR #43 by landing in the worktree after its head commit. 67 human-only items re-recorded on current HEAD; 68 full-set gap closed by the PR #42 full gate (live Greptime + erasure e2e remain); 76 live isolation 31/31 incl. live Bubblewrap probe (auto-mode live model + held parity rows remain). No product code changed; no verdict flips.
 ## [0.20.23] - 2026-11-28
 
 ### Added
@@ -681,6 +686,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.21]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.20...v0.20.21
 [0.20.22]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.21...v0.20.22
 [0.20.23]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.21...v0.20.23
+[0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
 [0.20.17]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.16...v0.20.17
 [0.20.16]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.15...v0.20.16
 [0.20.15]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.14...v0.20.15
