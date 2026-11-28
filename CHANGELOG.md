@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+## [0.20.26] - 2026-11-28
+
+### Changed
+
+- Dependabot actions group bump with 5 updates (PR #36): `actions/*` pins in `ci.yml`, `codeql.yml`, `desktop-release.yml`, `release.yml` and `scorecard.yml`. No product code changed.
 ## [0.20.25] - 2026-11-28
 
 ### Added
@@ -692,6 +697,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.22]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.21...v0.20.22
 [0.20.23]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.21...v0.20.23
 [0.20.25]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.24...v0.20.25
+[0.20.26]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.25...v0.20.26
 [0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
 [0.20.17]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.16...v0.20.17
 [0.20.16]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.15...v0.20.16
