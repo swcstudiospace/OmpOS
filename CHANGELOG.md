@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+## [0.20.27] - 2026-11-28
+
+### Fixed
+
+- Startup composition failure is now duplicated to standard error (PR #47): the desktop trace listener writes to a log file the installer smoke test does not collect, so a head-composition failure surfaced only as a dispatcher-shutdown crash. The failure text is now also written to stderr, which redirected runs (CI smoke logs) capture; a WinExe without redirection discards it without a window. No behavior change otherwise.
 ## [0.20.26] - 2026-11-28
 
 ### Changed
@@ -698,6 +703,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.23]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.21...v0.20.23
 [0.20.25]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.24...v0.20.25
 [0.20.26]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.25...v0.20.26
+[0.20.27]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.26...v0.20.27
 [0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
 [0.20.17]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.16...v0.20.17
 [0.20.16]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.15...v0.20.16

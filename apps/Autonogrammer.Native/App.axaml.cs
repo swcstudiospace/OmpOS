@@ -142,6 +142,10 @@ internal partial class App : Application
         catch (Exception exception) when (exception is not OutOfMemoryException)
         {
             Trace.TraceError($"The agent head could not be composed ({exception.GetType().Name}): {exception.Message}");
+            // The file trace listener is not collected by every launcher (notably the installer smoke test, which
+            // captures only redirected stdout/stderr). Duplicate the failure to standard error so a redirected run
+            // records it; a WinExe without redirection discards these writes without opening a window.
+            await Console.Error.WriteLineAsync($"The agent head could not be composed ({exception.GetType().FullName}): {exception}").ConfigureAwait(false);
             desktop.Shutdown(1);
             return;
         }
