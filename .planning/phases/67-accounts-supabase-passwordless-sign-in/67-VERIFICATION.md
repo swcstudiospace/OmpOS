@@ -228,3 +228,7 @@ The `CA2250`, `MA0051`, `CA2000`, `MA0158`, `VSTHRD003`, `xUnit1051`, `xUnit1008
 | SC6 | ArchitectureTests | 107/107 exit 0 |
 | SC7 | build above + `check-licences.sh` | exit 0, licence checks passed |
 | SC8 | `CI=true dotnet restore --locked-mode` | exit 0 |
+
+## Refresh 2026-11-28 (current HEAD 994f02b0, Wave 2)
+
+*Evidence first, then verdict (ADR-0002). No product code touched. PR #42 CI full gate passed on this head region (47m14s) — machine gates green, but the phase's remaining items are human-only by design (live Supabase sign-in with real key + test email; keyring round-trip AUTONOGRAMMER_LIVE_KEYRING=1; account UI visual/a11y session). They are recorded again here as still open. Verdict remains `human_needed`.*

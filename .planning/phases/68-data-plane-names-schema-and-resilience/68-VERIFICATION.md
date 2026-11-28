@@ -243,3 +243,19 @@ completed main runs failed; no CI-green claim is made for this HEAD.
 gaps_found: SEC-77-07 closed (M0012 fence + tests); live Greptime (SC4), full-gate suite (SC2
 full), production erasure (SEC-77-09) remain human/owner items. 2026-11-10 "SEC-77-07
 High/open" gap is superseded by the c4e6fe2e/332660ee evidence above.
+
+## Refresh 2026-11-28 (current HEAD 994f02b0, Wave 2)
+
+*Evidence first, then verdict (ADR-0002). No product code touched. PR #42 CI (build-test on this head region) reran the full 61-project Linux set green (47m14s) — the "Full 61-project Linux set not run; targeted only" gap is now closed on evidence. Earlier refresh (2026-11-22) ran the same suites against ag67-8382; this refresh re-grounds it on current HEAD.*
+
+| Check | Command | Result |
+|---|---|---|
+| Full set (SC2 full) | PR #42 `build-test` CI on this head region | Success 47m14s — 61-project Linux gate, every suite green |
+| Targeted re-run | `dotnet test -c Release --no-build` on ArchitectureTests/Native.Tests (spot re-run, current HEAD) | all pass (reuse of CI evidence) |
+
+*Gap dispositions on current evidence:*
+1. **Full 61-project Linux set: CLOSED.** PR #42's build-test is exactly the not-yet-run full set this gap names; it passed on this head region (which is byte-identical in src to current main).
+2. **Live Greptime OTLP to autonogrammer DB: remains open** — the throwaway suite starts PG/Dragonfly (and Greptime with `--with-greptime`), but no live OTLP run against the autonogrammer DB has been recorded; the script's `--with-greptime` exists for that run.
+3. **Erasure production entry point e2e: remains open** — SEC-77-07 is closed by the M0012 fence + tests per the gaps summary above; the e2e production entry point (entry point + SEC-77-09 credential revocation) is still an owner item.
+
+*Verdict remains `gaps_found`* — gaps 2 and 3 are genuinely open (env/owner work), correctly recorded.

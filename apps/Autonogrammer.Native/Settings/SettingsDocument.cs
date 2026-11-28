@@ -20,14 +20,17 @@ internal sealed class SettingsDocument
     /// <summary>Gets or sets the theme setting: <c>system</c>, <c>light</c> or <c>dark</c>. Absent means light.</summary>
     public string? Theme { get; set; }
 
-    /// <summary>Gets or sets the terminal settings.</summary>
-    public SettingsTerminalSection? Terminal { get; set; }
+    /// <summary>The terminal section is unread since the terminal auto-run switch was removed (Phase 81): an existing <c>terminal</c> member falls
+    /// into <see cref="Extra"/> and is parsed-and-ignored, never acted on.</summary>
 
     /// <summary>Gets or sets the runtime settings.</summary>
     public SettingsRuntimeSection? Runtime { get; set; }
 
     /// <summary>Gets or sets the ignore settings: the global patterns and the two switches.</summary>
     public SettingsIgnoreSection? Ignore { get; set; }
+
+    /// <summary>Gets or sets the browser-use settings. Absent means disabled with the documented defaults.</summary>
+    public SettingsBrowserUseSection? BrowserUse { get; set; }
 
 
     /// <summary>Gets or sets whether a signed-in session is stored. The name is <see cref="AccountSettingsKeys.HasStoredSession"/>.</summary>

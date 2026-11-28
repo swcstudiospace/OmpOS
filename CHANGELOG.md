@@ -7,6 +7,75 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+## [0.20.25] - 2026-11-28
+
+### Added
+
+- Orchestration discovery record for graph ut-ddd5efa633 (EMPTY verdict): `.planning/discovery-report.md` (no ordered outstanding phase under any active milestone), `.planning/ci-protection-snapshot.md` (Main unprotected, required checks named, Greptile not a check), `.planning/quality-patterns.md` (options A-D), `.planning/ambiguity-register.md`. No product code changed; no new scope created.
+## [0.20.24] - 2026-11-28
+
+### Changed
+
+- Wave 2 verification refresh leftovers (phases 67, 68, 76): the Refresh sections missed PR #43 by landing in the worktree after its head commit. 67 human-only items re-recorded on current HEAD; 68 full-set gap closed by the PR #42 full gate (live Greptime + erasure e2e remain); 76 live isolation 31/31 incl. live Bubblewrap probe (auto-mode live model + held parity rows remain). No product code changed; no verdict flips.
+## [0.20.23] - 2026-11-28
+
+### Added
+
+- Milestone archive for v0.16.0 closed as tech_debt (audit `.planning/milestones/v0.16.0-MILESTONE-AUDIT.md`; 28 residuals R-01-R-28): archived roadmap section `.planning/milestones/v0.16.0-ROADMAP.md`, archived requirements snapshot `.planning/milestones/v0.16.0-REQUIREMENTS.md`; milestone tagged `v0.16.0` on the archive commit.
+
+### Changed
+
+- Planning surfaces mark v0.16.0 shipped: ROADMAP compact Milestone v0.16.0 section replaces the 1435-1960 planning section (registry updated); PROJECT.md current-milestone pointer marks v0.16.0 shipped (next milestone pending); REQUIREMENTS.md ticks the AG set to Complete (2/18: AG-SC, AG-70) / Partial (16/18) per the audit; STATE.md archive record appended. No product code changed.
+
+### Verified
+
+- `bash scripts/ci/check-changelog.sh` passes.
+
+## [0.20.22] - 2026-11-28
+
+### Changed
+
+- Wave 2 verification refresh (PR #43): the eleven still-open v0.16.0 phases (67, 68, 69, 71, 72, 73, 74, 74.1, 75, 76, 78) receive Refresh sections with fresh current-HEAD evidence. Closures on evidence: phase 68's full-set gap (PR #42 full gate 47m14s), phase 75 SEC-77-02 (fixed in the security register) and Memory.Postgres depth (37/37 vs throwaway DB), phase 76 live isolation (31/31 incl. live Bubblewrap probe, bubblewrap 0.9.0). The v0.20.0 desktop assets re-check: per-platform sha256 all OK; the platform-all expected-set flags the extra image assets (recorded honestly, not repaired). Live CDP genuinely fails on this host (both live BrowserUse test classes fail to spawn the browser), so phase 72's gap stands. No verdict flips this wave; unshipped plans, live models, and human checklists remain open.
+## [0.20.21] - 2026-11-28
+
+### Changed
+
+- Phase 77 Wave 1 verification refresh (PR #42): 77-VERIFICATION.md records fresh current-HEAD evidence (CoworkAudit 16/16, StyleAccessibility 17/17, parity counts OK, docs gate 0 errors, API-half a11y HEAD bundle success with 0 errors) under `docs/runbooks/evidence/web-accessibility-2026-11-28/`. Gaps narrowed from 4 to 2: SEC-77-01/02 now fixed (SEC-77-04 still open, needs the Phase 74.1 review); all five Cowork runbooks exist and pass audit; the parity-audit elevation page with its SOTA section exists. Verdict stays `gaps_found` while SEC-77-04 and the human a11y items remain.
+
+## [0.20.20] - 2026-11-28
+### Fixed
+
+- Desktop app opens standalone with no console window (PR #41): `apps/Autonogrammer.Native` built as a console-subsystem PE (`OutputType Exe`), so Windows allocated a console window on every launch. Flipped to `WinExe` (GUI subsystem); the startup trace listener now writes to `%LocalAppData%/Autonogrammer/logs/autonogrammer-<date>.log` instead of `Console.Error`, installed at most once per process and disposed (with its writer) when replaced.
+## [0.20.19] - 2026-11-27
+
+### Changed
+
+- v0.17.0 Omp RPC engine rearchitecture (Phases 79-84, PR #40): RPC (`omp --mode rpc`) is now the primary local engine transport behind `IOmpSession` (default flipped Acp→Rpc at the Phase 84 cutover gate, ADR-0038 Accepted same commit; `Harness:Adapter=Acp` remains the supported rollback and remote boundary). Capability-based transport fallback: remote/approval-capable/MCP compositions stay on ACP per OQ-525; deny-by-default sessions compose over RPC by default (integration-audit fixes: remote composition + approval-capable default + approval-site ACP pins, all regression-pinned).
+- Terminal engine retired (Phase 81): omp-TUI-in-PTY removed, `Harness.Herdr` deleted (provisioning `OmpManagedInstaller`/`OmpLocator` kept), `TerminalAutoRun` removed; persisted terminal records render retired/read-only in both heads (OQ-527 closed).
+- Plugin code-connectivity (Phase 82): launch-plan byte parity, per-plugin command parity (Ultrathink first), realm initialised at `f28a3acc` (OQ-528 closed); MCP/wrapper/gate remain refusals (no observed RPC channel, OQ-526/OQ-526-83 open).
+- ACP/RPC boundary (Phase 83): `Harness.Remote` ACP-only, `DirectSessionRunner` transport-agnostic, SSE serializer parity + Last-Event-ID resume; end-to-end PayloadJson mapper-shape divergence named as OQ-529 (open).
+
+### Changed (tracked milestone; v0.16.0 stays tracked)
+
+- Milestone audit `.planning/v0.17.0-MILESTONE-AUDIT.md` (tech_debt): 21/23 requirements satisfied; RPC-84-2/RPC-84-4 partial (bootstrap/web-smoke/secret-scan host-gated; tracker payloads posted to Linear but born as authored-only files). Owner decisions 2026-11-26: realm init, ADR-0039 Gate A=A1 + Gate B=B4. SEC-77-01 open at 0 waivers.
+
+## [0.20.18] - 2026-11-23
+
+### Changed
+
+- Browser Use enablement wiring (phase 72, GSD v0.16.0 autonomous wave 3, stacked on PR #38): `BrowserUseSettingsValues` gains `Enabled` (default false), the Browser settings page edits it, values persist under `browserUse` in `settings.json` (bad enum names fail named), saves persist before mutating live options, and both `AgentHead` paths pass `Configure` from the persisted values so `browser_*` tools are offered only when the person turned Browser Use on and a Chromium binary is located. Live page/egress wiring stays gated (D-12/D-13, live CDP unproven); no live claim. Tests: Browser 23/23, Presentation Browser 15/15, Native Settings 451/452 (1 skipped).
+
+## [0.20.17] - 2026-11-23
+
+### Changed
+
+- Phase 77 docs closeout (GSD v0.16.0 autonomous wave 2, stacked on PR #37): new runbooks `docs/runbooks/cowork.md`, `docs/runbooks/computer-use.md` and `docs/runbooks/v0.16.0-owner-actions.md` (every owner action in ADR-0030 form; Linear register SPE-34972), plus `docs/quality/v0.16.0-parity-audit-elevation.md` (SOTA record for the parity gate); all four listed in `docs/SUMMARY.md`. Docs-only, no product code under src/services/apps and no new tag.
+
+## [0.20.16] - 2026-11-23
+
+### Changed
+
+- Refreshed `deploy/omp-deps.lock.json` (`@babel/parser` 7.29.14 to 7.29.15) via the sanctioned `OMP_DEPS_MODE=write` snapshot (PR #37, GSD v0.16.0 autonomous wave 1) so the push-only image-scan job can pass; verified locally with `snapshot-omp-deps: ok` in check mode and a full `deploy/api.Containerfile` build. No product code under src/services/apps and no new tag.
 
 ## [0.20.15] - 2026-11-22
 
@@ -615,7 +684,17 @@ Foundation through verified handoff (Phases 1 to 5).
 - A shared Razor class library chat surface with a Generative UI renderer, a Blazor WebAssembly web head and a MAUI Blazor Hybrid head (Phase 4).
 - A clean-clone bootstrap record, the handoff document and the open-questions register (Phase 5).
 
-[Unreleased]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.4...HEAD
+[Unreleased]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.18...HEAD
+[0.20.18]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.17...v0.20.18
+[0.20.19]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.18...v0.20.19
+[0.20.20]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.19...v0.20.20
+[0.20.21]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.20...v0.20.21
+[0.20.22]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.21...v0.20.22
+[0.20.23]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.21...v0.20.23
+[0.20.25]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.24...v0.20.25
+[0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
+[0.20.17]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.16...v0.20.17
+[0.20.16]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.15...v0.20.16
 [0.20.15]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.14...v0.20.15
 [0.20.14]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.13...v0.20.14
 [0.20.13]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.12...v0.20.13
