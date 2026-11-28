@@ -130,3 +130,20 @@ the file exists (10.4 KB).
   environment, after the wrapper design lands (76-09).
 - SC4: `repo-checks.sh` on an idle disk; `./bootstrap.sh` owner run.
 - SC5: parity MET audit against current test names; live-run records for omp-consumed rows.
+
+## Refresh 2026-11-28 (current HEAD 994f02b0, Wave 2)
+
+*Evidence first, then verdict (ADR-0002). No product code touched. PR #42 CI (build-test on this head region) reran the full gate green (47m14s, all suites); targeted live run below re-run locally on current HEAD.*
+
+| Check | Command | Result |
+|---|---|---|
+| Live isolation | `AUTONOGRAMMER_LIVE_ISOLATION=1 dotnet test tests/Autonogrammer.Harness.Isolation.Tests -c Release` | **31/31, including the live Bubblewrap probe** (bubblewrap 0.9.0 on this host; previously blocked: not executed) |
+| Full gate (SC1/SC4) | PR #42 `build-test` CI on this head region | Success 47m14s — every Linux project suite, including PluginBundles/Notifications/Mcp/Acp/Workspace/ContractTests/Abstractions which the earlier lane had not run |
+| parity counts | `python3 scripts/docs/parity_counts.py --check` | OK: parity counts match |
+
+*Gap dispositions on current evidence:*
+1. **Live isolation: CLOSED.** The positive control ran today (31/31, bubblewrap 0.9.0). The earlier "blocked — not executed (needs Bubblewrap + userns + disposable /etc)" no longer holds on this host.
+2. **Criteria 1/4 (suites + full gate): closed on CI evidence.** The unnamed-by-that-lane suites all ran green in the full gate above; `repo-checks.sh` docs half green (0 errors).
+3. **Remain open (honest):** criterion 3 (auto-mode live model behaviour — OD-07, never claimed passed without a credentialled live run) and criterion 5 (omp-consumed parity rows must remain PARTIAL until their named tests land and pass; parity gate correctly HELD).
+
+*Verdict remains `gaps_found`* — criteria 3 and 5 are genuinely open. Two of the originally recorded gaps are closed on evidence; the remaining two are precise.
