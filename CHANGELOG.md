@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+## [0.20.29] - 2026-11-28
+
+### Added
+
+- Mobile packaging attempt record (PR #49): Android debug-signed APK builds and verifies (`apksigner`, debug cert) — release signing via owner keystore still required; iOS recorded as blocked (no in-repo head project, needs Mac/Xcode plus Apple signing credentials). No product code changed.
 ## [0.20.28] - 2026-11-28
 
 ### Fixed
@@ -710,6 +715,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.26]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.25...v0.20.26
 [0.20.27]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.26...v0.20.27
 [0.20.28]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.27...v0.20.28
+[0.20.29]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.28...v0.20.29
 [0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
 [0.20.17]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.16...v0.20.17
 [0.20.16]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.15...v0.20.16
