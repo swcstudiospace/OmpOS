@@ -1,5 +1,7 @@
 # Wave mobile packaging attempt
 
+Status: Recorded 2026-11-28 — Android debug-signed APK built and verified; iOS blocked (no in-repo head project, needs Mac/Xcode plus Apple signing). See gap list at the end.
+
 Date: 2026-11-28. Host: Linux x64 (Ubuntu 24.04), this repo's checkout host.
 Worktree: fresh `wave/mobile-attempt` from `origin/main` (`ac1236c5`), created with
 `git worktree add /root/src/worktrees/wave-mobile -b wave/mobile-attempt origin/main`.
