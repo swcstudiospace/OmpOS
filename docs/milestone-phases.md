@@ -1,5 +1,8 @@
 # Milestone phases (Wave 1, 2026-11-28)
 
+Status: Recorded 2026-11-28 — phase inventory across milestones; see per-milestone tables.
+
+
 Read-only assessment from `.planning/ROADMAP.md` at `origin/main` (`ac1236c5`). No planning changes made.
 Legend: DONE = checkbox `[x]`; OPEN = checkbox `[ ]` with sequenced outstanding work; BLOCKED = open with an external gate; SUPERSEDED/ARCHIVED as labelled in the roadmap.
 

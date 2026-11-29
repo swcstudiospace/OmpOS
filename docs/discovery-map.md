@@ -1,5 +1,8 @@
 # Discovery Map — Wave 1 (Refs SPE-40477)
 
+Status: Recorded 2026-11-28 — read-only inventory of repo layout, RPC boundary, auth surface, CI gates, and plugin roster gaps.
+
+
 Worktree HEAD: `ac1236c5` (origin/main, 2026-11-28). All paths below are
 relative to the repo root at that commit. No builds, no linters, no tests run.
 

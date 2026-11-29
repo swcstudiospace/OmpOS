@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+## [0.20.30] - 2026-11-29
+
+### Added
+
+- Orchestration discovery record (PR #50): `docs/discovery-map.md` (repo inventory, Omp RPC boundary, auth surface, CI gates), `docs/plugin-roster.md` (per-plugin pin/load/verification status), `docs/release-audit.md` (release health, desktop + mobile gaps with severity), `docs/milestone-phases.md` (phase inventory across milestones). Read-only evidence; no product code changed.
 ## [0.20.29] - 2026-11-28
 
 ### Added
@@ -716,6 +721,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.27]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.26...v0.20.27
 [0.20.28]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.27...v0.20.28
 [0.20.29]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.28...v0.20.29
+[0.20.30]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.29...v0.20.30
 [0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
 [0.20.17]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.16...v0.20.17
 [0.20.16]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.15...v0.20.16

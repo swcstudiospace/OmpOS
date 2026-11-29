@@ -1,5 +1,8 @@
 # Release audit (Wave 1, 2026-11-28)
 
+Status: Recorded 2026-11-28 — release health, desktop + mobile gaps with severity; see Gap list.
+
+
 Evidence commands (run in a clean `origin/main` worktree; HEAD `ac1236c5`):
 
 - `gh release list --limit 10`

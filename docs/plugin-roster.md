@@ -1,5 +1,8 @@
 # Plugin Roster — Wave 1 (Refs SPE-40480)
 
+Status: Recorded 2026-11-28 — per-plugin pin/load/proof table; realm verified loadable, pstack and token-optimisation have no load path.
+
+
 Worktree HEAD: `ac1236c5` (origin/main, 2026-11-28).
 Loader catalog for all entries below (unless noted):
 `src/Autonogrammer.Harness.AgentLoop/Plugins/OmpPluginCatalog.cs`.

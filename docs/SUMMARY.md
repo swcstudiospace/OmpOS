@@ -108,6 +108,13 @@
 * [Integration of the rename line (2026-10-29)](runbooks/integration-autonogrammer-2026-10-29.md)
 * [Mobile packaging attempt (2026-11-28)](mobile-attempt.md)
 
+## Orchestration discovery records
+
+* [Discovery map (2026-11-28)](discovery-map.md)
+* [Plugin roster (2026-11-28)](plugin-roster.md)
+* [Release audit (2026-11-28)](release-audit.md)
+* [Milestone phases inventory (2026-11-28)](milestone-phases.md)
+
 ## Decisions and records
 
 * [Architecture decision records](decisions/README.md)
