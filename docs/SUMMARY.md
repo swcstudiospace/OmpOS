@@ -106,6 +106,7 @@
 * [Data inventory and retention](privacy/data-retention.md)
 * [Rebrand to Autonogrammer](runbooks/rebrand-autonogrammer.md)
 * [Integration of the rename line (2026-10-29)](runbooks/integration-autonogrammer-2026-10-29.md)
+* [Mobile packaging attempt (2026-11-28)](mobile-attempt.md)
 
 ## Decisions and records
 
