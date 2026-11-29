@@ -80,7 +80,7 @@
   </Style>
   <Style Selector="Border.skeleton.skeleton-pulse">
     <Style.Animations>
-      <Animation Duration="0:0:1.6" IterationCount="INFINITE">
+      <Animation Duration="{DynamicResource Autonogrammer.Motion.Duration.SkeletonPulse}" IterationCount="INFINITE">
         <KeyFrame Cue="0%">
           <Setter Property="Opacity" Value="1" />
         </KeyFrame>
