@@ -117,7 +117,20 @@ internal sealed class AgentHead : IAsyncDisposable
             computer = await BuildComputerUseAsync(loop.StateRoot, services, broker, getVariable: null, time: null).ConfigureAwait(true);
             browser = WireBrowserUse(loop.StateRoot, store, services?.Artifacts.ToolProvider, computer.Provider, broker);
             // The Models page and the provider keys omp is started with are built together, so a key saved on the page reaches every omp the head starts.
-            models = ModelsSettingsComposition.Create(new ModelsSettingsCompositionOptions { StateRoot = loop.StateRoot });
+            models = ModelsSettingsComposition.Create(new ModelsSettingsCompositionOptions
+            {
+                StateRoot = loop.StateRoot,
+                ProviderHasStoredKeys = store.ReadHasStoredProviderKeys(),
+                ProviderAllowFileSecretStore = store.ReadAllowProviderKeyFileStore(),
+            });
+            if (models.KeyStoreSelector is { } providerKeys)
+            {
+                providerKeys.Changed += (_, _) =>
+                {
+                    store.SetHasStoredProviderKeys(providerKeys.HasStoredKeys);
+                    store.SetAllowProviderKeyFileStore(providerKeys.AllowFileStore);
+                };
+            }
             var modelSource = models.Source;
             var engineOptions = new SessionEngineSetOptions
             {

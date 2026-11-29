@@ -7,6 +7,14 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+
+## [0.20.34] - 2026-11-29
+
+### Added
+
+- Provider keys through the OS store with a consent-gated file fallback (Phase 79, PR #53): `ProviderKeyStoreSelector` mirrors the account selector — system store first, memory with an explicit message on degradation, owner-only file only after consent; the Models composition builds it on the default path and the head persists `HasStoredKeys`/`AllowFileSecretStore`; save and delete flow through it with no page changes. Pinned by 8 selector tests (including 2 concurrency) plus a composition default-path test.
+- Secrets hardening (Phase 79): cross-process file lock replacing the thread-affine named mutex, explicit owner-only DACL on Windows with inheritance removed, and owner-only `0600` file and directory modes on Unix. Pinned by concurrency and Windows-DACL tests.
+
 ## [0.20.33] - 2026-11-30
 
 ### Added
@@ -740,6 +748,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.31]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.30...v0.20.31
 [0.20.32]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.31...v0.20.32
 [0.20.33]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.32...v0.20.33
+[0.20.34]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.33...v0.20.34
 [0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
 [0.20.17]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.16...v0.20.17
 [0.20.16]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.15...v0.20.16

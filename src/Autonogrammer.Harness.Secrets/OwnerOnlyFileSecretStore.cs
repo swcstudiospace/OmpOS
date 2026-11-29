@@ -1,13 +1,18 @@
+using System.Runtime.Versioning;
+using System.Security.AccessControl;
 using System.Security.Cryptography;
+using System.Security.Principal;
+using System.Text;
 using System.Text.Json;
 
 namespace Autonogrammer.Harness.Secrets;
 
 /// <summary>
 /// Keeps named secrets in one JSON file as plain text, protected only by file permissions: the directory is created with mode 0700
-/// and the file is written with mode 0600 on Unix. This is the same protection omp gives its own credential database; it is not
-/// encryption, and anyone who can read the file as its owner, or as root, can read every secret. Use it only where that is an
-/// accepted trade-off, and say so wherever the user is told where a key lives.
+/// and the file is written with mode 0600 on Unix; on Windows both get an explicit owner-only discretionary ACL with inheritance
+/// removed. This is the same protection omp gives its own credential database; it is not encryption, and anyone who can read the
+/// file as its owner, or as root or an administrator, can read every secret. Use it only where that is an accepted trade-off,
+/// and say so wherever the user is told where a key lives.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -18,8 +23,9 @@ namespace Autonogrammer.Harness.Secrets;
 /// <see cref="ToString"/> names the type only.
 /// </para>
 /// <para>
-/// Writers in one process are serialised. There is no lock between processes: two processes that write the same file at the same
-/// moment can lose one of the two changes, though the file is never left half written.
+/// Writers in one process are serialised by a shared gate, and writers across processes take turns on a named system mutex derived
+/// from the store path, so two processes that write the same file cannot lose one of the two changes. Reads need no lock: the
+/// atomic rename means a read always sees a complete file, old or new.
 /// </para>
 /// </remarks>
 public sealed class OwnerOnlyFileSecretStore : ISecretStore
@@ -28,10 +34,13 @@ public sealed class OwnerOnlyFileSecretStore : ISecretStore
     private const UnixFileMode OwnerOnlyDirectory = UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute;
 
     // One writer at a time per process, across instances, so two stores over the same file also take turns. Static so no field needs disposal.
+    // Cross-process writers additionally take turns on a named system mutex derived from the store path, so two processes
+    // (two heads, or the head and a test) cannot interleave a read-modify-write cycle.
     private static readonly SemaphoreSlim Gate = new(1, 1);
 
     private readonly string _path;
     private readonly Action<string, string> _replace;
+    private readonly string _mutexName;
 
     /// <summary>Creates a store over a file. Nothing is read or written until a method is called.</summary>
     /// <param name="path">The store file, for example <c>secrets.json</c> in the application's state directory. Its directory is created on the first write.</param>
@@ -50,6 +59,60 @@ public sealed class OwnerOnlyFileSecretStore : ISecretStore
         ArgumentNullException.ThrowIfNull(replace);
         _path = Path.GetFullPath(path);
         _replace = replace;
+        _mutexName = "AutonogrammerSecrets-" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(_path)));
+    }
+
+    /// <summary>How long one cross-process wait blocks before rechecking cancellation.</summary>
+    private static readonly TimeSpan CrossProcessWaitPollInterval = TimeSpan.FromSeconds(1);
+
+    /// <summary>Runs <paramref name="body"/> while holding the cross-process mutex for this store's file.
+    /// Named mutexes are thread-affine: the thread that acquires must release. Awaits may resume on another
+    /// thread, so the whole body runs synchronously on one thread-pool thread with no awaits inside it.</summary>
+    /// <param name="body">The synchronous read-modify-write work. Runs on exactly one thread.</param>
+    /// <param name="cancellationToken">Abandons the wait; a running body runs to completion.</param>
+    private Task RunExclusiveAsync(Action body, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(body);
+        return Task.Run(() =>
+        {
+            using var mutex = new Mutex(initiallyOwned: false, _mutexName);
+            while (true)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var acquired = false;
+                try
+                {
+                    acquired = mutex.WaitOne(CrossProcessWaitPollInterval);
+                }
+                catch (AbandonedMutexException)
+                {
+                    // The previous holder died without releasing; the mutex is ours now.
+                    acquired = true;
+                }
+
+                if (!acquired)
+                {
+                    continue;
+                }
+
+                try
+                {
+                    body();
+                    return;
+                }
+                finally
+                {
+                    try
+                    {
+                        mutex.ReleaseMutex();
+                    }
+                    catch (ApplicationException)
+                    {
+                        // Defensive: the mutex is ours here, so release is not expected to fail.
+                    }
+                }
+            }
+        }, cancellationToken);
     }
 
     /// <summary>Gets the full path of the store file.</summary>
@@ -64,9 +127,12 @@ public sealed class OwnerOnlyFileSecretStore : ISecretStore
         await Gate.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
-            var document = await ReadDocumentAsync(cancellationToken).ConfigureAwait(false);
-            document.Secrets![name] = secret.Reveal();
-            await WriteDocumentAsync(document, cancellationToken).ConfigureAwait(false);
+            await RunExclusiveAsync(() =>
+            {
+                var document = ReadDocument();
+                document.Secrets![name] = secret.Reveal();
+                WriteDocument(document);
+            }, cancellationToken).ConfigureAwait(false);
         }
         finally
         {
@@ -82,7 +148,7 @@ public sealed class OwnerOnlyFileSecretStore : ISecretStore
         await Gate.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
-            var document = await ReadDocumentAsync(cancellationToken).ConfigureAwait(false);
+            var document = ReadDocument();
             return document.Secrets!.TryGetValue(name, out var value) ? new SecretString(value) : null;
         }
         finally
@@ -99,14 +165,17 @@ public sealed class OwnerOnlyFileSecretStore : ISecretStore
         await Gate.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
-            var document = await ReadDocumentAsync(cancellationToken).ConfigureAwait(false);
-            if (!document.Secrets!.Remove(name))
+            var removed = false;
+            await RunExclusiveAsync(() =>
             {
-                return false;
-            }
-
-            await WriteDocumentAsync(document, cancellationToken).ConfigureAwait(false);
-            return true;
+                var document = ReadDocument();
+                removed = document.Secrets!.Remove(name);
+                if (removed)
+                {
+                    WriteDocument(document);
+                }
+            }, cancellationToken).ConfigureAwait(false);
+            return removed;
         }
         finally
         {
@@ -121,7 +190,7 @@ public sealed class OwnerOnlyFileSecretStore : ISecretStore
         await Gate.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
-            var document = await ReadDocumentAsync(cancellationToken).ConfigureAwait(false);
+            var document = ReadDocument();
             string[] names = [.. document.Secrets!.Keys];
             Array.Sort(names, StringComparer.Ordinal);
             return names;
@@ -145,7 +214,39 @@ public sealed class OwnerOnlyFileSecretStore : ISecretStore
         }
     }
 
-    private static async Task WriteTemporaryAsync(string temporary, byte[] bytes, CancellationToken cancellationToken)
+
+    /// <summary>Gives only the current user full control of a file or directory and removes inheritance. Windows only.</summary>
+    /// <param name="path">The file or directory to lock down.</param>
+    /// <param name="isDirectory">Whether <paramref name="path"/> is a directory.</param>
+    [SupportedOSPlatform("windows")]
+    private static void ApplyOwnerOnlyDacl(string path, bool isDirectory)
+    {
+        var identity = WindowsIdentity.GetCurrent().User
+            ?? throw new InvalidOperationException("The current Windows user has no security identifier.");
+        FileSystemSecurity security = isDirectory
+            ? new DirectoryInfo(path).GetAccessControl()
+            : new FileInfo(path).GetAccessControl();
+        security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
+        foreach (FileSystemAccessRule rule in security.GetAccessRules(includeExplicit: true, includeInherited: false, typeof(SecurityIdentifier)))
+        {
+            _ = security.RemoveAccessRule(rule);
+        }
+
+        var inherit = isDirectory
+            ? InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit
+            : InheritanceFlags.None;
+        security.AddAccessRule(new FileSystemAccessRule(identity, FileSystemRights.FullControl, inherit, PropagationFlags.None, AccessControlType.Allow));
+        if (isDirectory)
+        {
+            new DirectoryInfo(path).SetAccessControl((DirectorySecurity)security);
+        }
+        else
+        {
+            new FileInfo(path).SetAccessControl((FileSecurity)security);
+        }
+    }
+
+    private static void WriteTemporary(string temporary, byte[] bytes)
     {
         var options = new FileStreamOptions
         {
@@ -153,21 +254,23 @@ public sealed class OwnerOnlyFileSecretStore : ISecretStore
             Access = FileAccess.Write,
             Share = FileShare.None,
             BufferSize = 4096,
-            Options = FileOptions.Asynchronous,
+            Options = FileOptions.None,
         };
         if (!OperatingSystem.IsWindows())
         {
             options.UnixCreateMode = OwnerOnlyFile;
         }
 
-        var stream = new FileStream(temporary, options);
-        await using (stream.ConfigureAwait(false))
-        {
-            await stream.WriteAsync(bytes, cancellationToken).ConfigureAwait(false);
-            await stream.FlushAsync(cancellationToken).ConfigureAwait(false);
+        using var stream = new FileStream(temporary, options);
+        stream.Write(bytes);
+        stream.Flush();
 
-            // .NET has no async flush to disk, so the fsync runs on the thread pool; it must not be cancelled mid-flush.
-            await Task.Run(() => stream.Flush(flushToDisk: true), CancellationToken.None).ConfigureAwait(false);
+        // Force the bytes to disk before the rename makes them live; a crash must not publish a half-written file.
+        stream.Flush(flushToDisk: true);
+
+        if (OperatingSystem.IsWindows())
+        {
+            ApplyOwnerOnlyDacl(temporary, isDirectory: false);
         }
     }
 
@@ -187,12 +290,12 @@ public sealed class OwnerOnlyFileSecretStore : ISecretStore
         }
     }
 
-    private async Task<SecretFileDocument> ReadDocumentAsync(CancellationToken cancellationToken)
+    private SecretFileDocument ReadDocument()
     {
         byte[] bytes;
         try
         {
-            bytes = await File.ReadAllBytesAsync(_path, cancellationToken).ConfigureAwait(false);
+            bytes = File.ReadAllBytes(_path);
         }
         catch (FileNotFoundException)
         {
@@ -292,7 +395,7 @@ public sealed class OwnerOnlyFileSecretStore : ISecretStore
         }
     }
 
-    private async Task WriteDocumentAsync(SecretFileDocument document, CancellationToken cancellationToken)
+    private void WriteDocument(SecretFileDocument document)
     {
         var bytes = JsonSerializer.SerializeToUtf8Bytes(document, SecretFileJsonContext.Default.SecretFileDocument);
         var temporary = _path + "." + Guid.NewGuid().ToString("N") + ".tmp";
@@ -300,7 +403,7 @@ public sealed class OwnerOnlyFileSecretStore : ISecretStore
         try
         {
             EnsureDirectory();
-            await WriteTemporaryAsync(temporary, bytes, cancellationToken).ConfigureAwait(false);
+            WriteTemporary(temporary, bytes);
             _replace(temporary, _path);
             replaced = true;
         }
@@ -339,6 +442,7 @@ public sealed class OwnerOnlyFileSecretStore : ISecretStore
         if (OperatingSystem.IsWindows())
         {
             _ = Directory.CreateDirectory(directory);
+            ApplyOwnerOnlyDacl(directory, isDirectory: true);
             return;
         }
 
@@ -349,7 +453,7 @@ public sealed class OwnerOnlyFileSecretStore : ISecretStore
     // was shared on purpose (the temporary directory, a home directory) is never changed.
     private void TightenDirectory(string directory)
     {
-        if (OperatingSystem.IsWindows() || new DirectoryInfo(directory).LinkTarget is not null)
+        if (new DirectoryInfo(directory).LinkTarget is not null)
         {
             return;
         }
@@ -363,6 +467,12 @@ public sealed class OwnerOnlyFileSecretStore : ISecretStore
             {
                 return;
             }
+        }
+
+        if (OperatingSystem.IsWindows())
+        {
+            ApplyOwnerOnlyDacl(directory, isDirectory: true);
+            return;
         }
 
         if ((File.GetUnixFileMode(directory) & ~OwnerOnlyDirectory) != UnixFileMode.None)

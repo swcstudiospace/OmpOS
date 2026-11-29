@@ -203,87 +203,87 @@
       "autonogrammer.coordination.dragonfly": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Coordination": "[0.20.31, )",
-          "Autonogrammer.Resilience": "[0.20.31, )",
+          "Autonogrammer.Coordination": "[0.20.32, )",
+          "Autonogrammer.Resilience": "[0.20.32, )",
           "StackExchange.Redis": "[3.4.5, )"
         }
       },
       "autonogrammer.cowork.abstractions": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )"
+          "Autonogrammer.Contracts": "[0.20.32, )"
         }
       },
       "autonogrammer.cowork.artifacts": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )",
-          "Autonogrammer.Cowork.Abstractions": "[0.20.31, )",
+          "Autonogrammer.Contracts": "[0.20.32, )",
+          "Autonogrammer.Cowork.Abstractions": "[0.20.32, )",
           "DiffPlex": "[1.9.0, )"
         }
       },
       "autonogrammer.cowork.artifacts.stores": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )",
-          "Autonogrammer.Cowork.Artifacts": "[0.20.31, )",
+          "Autonogrammer.Contracts": "[0.20.32, )",
+          "Autonogrammer.Cowork.Artifacts": "[0.20.32, )",
           "Npgsql": "[10.0.3, )"
         }
       },
       "autonogrammer.cowork.memory": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )",
-          "Autonogrammer.Cowork.Abstractions": "[0.20.31, )"
+          "Autonogrammer.Contracts": "[0.20.32, )",
+          "Autonogrammer.Cowork.Abstractions": "[0.20.32, )"
         }
       },
       "autonogrammer.cowork.memory.postgres": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Cowork.Memory": "[0.20.31, )",
+          "Autonogrammer.Cowork.Memory": "[0.20.32, )",
           "Npgsql": "[10.0.3, )"
         }
       },
       "autonogrammer.harness.abstractions": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )"
+          "Autonogrammer.Contracts": "[0.20.32, )"
         }
       },
       "autonogrammer.harness.acp": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Harness.Abstractions": "[0.20.31, )"
+          "Autonogrammer.Harness.Abstractions": "[0.20.32, )"
         }
       },
       "autonogrammer.harness.agentloop": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )",
-          "Autonogrammer.Harness.Abstractions": "[0.20.31, )",
-          "Autonogrammer.Harness.Acp": "[0.20.31, )",
-          "Autonogrammer.Harness.Plugins": "[0.20.31, )"
+          "Autonogrammer.Contracts": "[0.20.32, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.32, )",
+          "Autonogrammer.Harness.Acp": "[0.20.32, )",
+          "Autonogrammer.Harness.Plugins": "[0.20.32, )"
         }
       },
       "autonogrammer.harness.automations": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Harness.Plugins": "[0.20.31, )"
+          "Autonogrammer.Harness.Plugins": "[0.20.32, )"
         }
       },
       "autonogrammer.harness.inmemory": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )",
-          "Autonogrammer.Harness.Abstractions": "[0.20.31, )"
+          "Autonogrammer.Contracts": "[0.20.32, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.32, )"
         }
       },
       "autonogrammer.harness.ompconfig": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Harness.OmpLauncher": "[0.20.31, )",
-          "Autonogrammer.Harness.Providers": "[0.20.31, )",
-          "Autonogrammer.Harness.Secrets": "[0.20.31, )"
+          "Autonogrammer.Harness.OmpLauncher": "[0.20.32, )",
+          "Autonogrammer.Harness.Providers": "[0.20.32, )",
+          "Autonogrammer.Harness.Secrets": "[0.20.32, )"
         }
       },
       "autonogrammer.harness.omplauncher": {
@@ -298,17 +298,20 @@
       "autonogrammer.harness.rpc": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Harness.Abstractions": "[0.20.31, )",
-          "Autonogrammer.Harness.Providers": "[0.20.31, )"
+          "Autonogrammer.Harness.Abstractions": "[0.20.32, )",
+          "Autonogrammer.Harness.Providers": "[0.20.32, )"
         }
       },
       "autonogrammer.harness.secrets": {
-        "type": "Project"
+        "type": "Project",
+        "dependencies": {
+          "System.IO.FileSystem.AccessControl": "[5.0.0, )"
+        }
       },
       "autonogrammer.harness.workspace": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Harness.Abstractions": "[0.20.31, )"
+          "Autonogrammer.Harness.Abstractions": "[0.20.32, )"
         }
       },
       "autonogrammer.harness.worktrees": {
@@ -317,7 +320,7 @@
       "autonogrammer.parser": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )"
+          "Autonogrammer.Contracts": "[0.20.32, )"
         }
       },
       "autonogrammer.resilience": {
@@ -326,47 +329,47 @@
       "autonogrammer.sandbox": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Sandbox.Abstractions": "[0.20.31, )",
+          "Autonogrammer.Sandbox.Abstractions": "[0.20.32, )",
           "YamlDotNet": "[16.3.0, )"
         }
       },
       "autonogrammer.sandbox.abstractions": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )"
+          "Autonogrammer.Contracts": "[0.20.32, )"
         }
       },
       "autonogrammer.sessionruns": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )",
-          "Autonogrammer.Harness.Abstractions": "[0.20.31, )",
-          "Autonogrammer.Sandbox.Abstractions": "[0.20.31, )",
-          "Autonogrammer.Sessions": "[0.20.31, )",
-          "Autonogrammer.Workflows": "[0.20.31, )"
+          "Autonogrammer.Contracts": "[0.20.32, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.32, )",
+          "Autonogrammer.Sandbox.Abstractions": "[0.20.32, )",
+          "Autonogrammer.Sessions": "[0.20.32, )",
+          "Autonogrammer.Workflows": "[0.20.32, )"
         }
       },
       "autonogrammer.sessions": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )",
-          "Autonogrammer.Harness.Abstractions": "[0.20.31, )"
+          "Autonogrammer.Contracts": "[0.20.32, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.32, )"
         }
       },
       "autonogrammer.sessions.postgres": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )",
-          "Autonogrammer.Harness.Abstractions": "[0.20.31, )",
-          "Autonogrammer.Resilience": "[0.20.31, )",
-          "Autonogrammer.Sessions": "[0.20.31, )",
+          "Autonogrammer.Contracts": "[0.20.32, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.32, )",
+          "Autonogrammer.Resilience": "[0.20.32, )",
+          "Autonogrammer.Sessions": "[0.20.32, )",
           "Npgsql": "[10.0.3, )"
         }
       },
       "autonogrammer.workflows": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )"
+          "Autonogrammer.Contracts": "[0.20.32, )"
         }
       },
       "DiffPlex": {
@@ -380,6 +383,12 @@
         "requested": "[10.0.3, )",
         "resolved": "10.0.3",
         "contentHash": "7nb5YzXuvWWJxB0J8DiyL3we+X4FOctZrt0fIBnucOIaIevFEEwGQVZKtiu9olXdlNAK1eNgqSral6r/jlhI4w=="
+      },
+      "System.IO.FileSystem.AccessControl": {
+        "type": "CentralTransitive",
+        "requested": "[5.0.0, )",
+        "resolved": "5.0.0",
+        "contentHash": "SxHB3nuNrpptVk+vZ/F+7OHEpoHUIKKMl02bUmYHQr1r+glbZQxs7pRtsf4ENO29TVm2TH3AEeep2fJcy92oYw=="
       },
       "YamlDotNet": {
         "type": "CentralTransitive",

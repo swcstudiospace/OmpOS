@@ -41,6 +41,14 @@ internal sealed class SettingsDocument
     [JsonPropertyName(AccountSettingsKeys.AllowFileSecretStore)]
     public bool? AllowFileSecretStore { get; set; }
 
+    /// <summary>Gets or sets whether provider keys are stored. The name is <see cref="Models.ProviderKeysSettingsKeys.HasStoredKeys"/>.</summary>
+    [JsonPropertyName(Models.ProviderKeysSettingsKeys.HasStoredKeys)]
+    public bool? HasStoredProviderKeys { get; set; }
+
+    /// <summary>Gets or sets whether the person consented to the owner-only file store for provider keys. The name is <see cref="Models.ProviderKeysSettingsKeys.AllowFileSecretStore"/>.</summary>
+    [JsonPropertyName(Models.ProviderKeysSettingsKeys.AllowFileSecretStore)]
+    public bool? AllowProviderKeyFileStore { get; set; }
+
     /// <summary>Gets or sets the selected surface. The name is <see cref="SettingsShellSection.SurfaceMember"/>.</summary>
     [JsonPropertyName(SettingsShellSection.SurfaceMember)]
     public string? Surface { get; set; }

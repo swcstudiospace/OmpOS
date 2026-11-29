@@ -204,17 +204,17 @@
       "autonogrammer.accounts": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.Harness.Secrets": "[0.17.0, )",
+          "Autonogrammer.Contracts": "[0.20.32, )",
+          "Autonogrammer.Harness.Secrets": "[0.20.32, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )"
         }
       },
       "autonogrammer.accounts.desktop": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Accounts": "[0.17.0, )",
-          "Autonogrammer.Harness.Secrets": "[0.17.0, )",
-          "Autonogrammer.Harness.Secrets.Os": "[0.17.0, )",
+          "Autonogrammer.Accounts": "[0.20.32, )",
+          "Autonogrammer.Harness.Secrets": "[0.20.32, )",
+          "Autonogrammer.Harness.Secrets.Os": "[0.20.32, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )"
         }
       },
@@ -224,56 +224,56 @@
       "autonogrammer.cowork": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.Cowork.Abstractions": "[0.17.0, )",
-          "Autonogrammer.Harness.Abstractions": "[0.17.0, )",
-          "Autonogrammer.Harness.AgentLoop": "[0.17.0, )"
+          "Autonogrammer.Contracts": "[0.20.32, )",
+          "Autonogrammer.Cowork.Abstractions": "[0.20.32, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.32, )",
+          "Autonogrammer.Harness.AgentLoop": "[0.20.32, )"
         }
       },
       "autonogrammer.cowork.abstractions": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )"
+          "Autonogrammer.Contracts": "[0.20.32, )"
         }
       },
       "autonogrammer.dispatch.desktop": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Accounts": "[0.17.0, )",
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.Cowork": "[0.17.0, )",
-          "Autonogrammer.Harness.Acp": "[0.17.0, )",
-          "Autonogrammer.Harness.Secrets": "[0.17.0, )",
-          "Autonogrammer.Harness.Secrets.Os": "[0.17.0, )",
-          "Autonogrammer.Presentation": "[0.17.0, )"
+          "Autonogrammer.Accounts": "[0.20.32, )",
+          "Autonogrammer.Contracts": "[0.20.32, )",
+          "Autonogrammer.Cowork": "[0.20.32, )",
+          "Autonogrammer.Harness.Acp": "[0.20.32, )",
+          "Autonogrammer.Harness.Secrets": "[0.20.32, )",
+          "Autonogrammer.Harness.Secrets.Os": "[0.20.32, )",
+          "Autonogrammer.Presentation": "[0.20.32, )"
         }
       },
       "autonogrammer.genui": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )"
+          "Autonogrammer.Contracts": "[0.20.32, )"
         }
       },
       "autonogrammer.harness.abstractions": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )"
+          "Autonogrammer.Contracts": "[0.20.32, )"
         }
       },
       "autonogrammer.harness.acp": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Harness.Abstractions": "[0.17.0, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.32, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )"
         }
       },
       "autonogrammer.harness.agentloop": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.Harness.Abstractions": "[0.17.0, )",
-          "Autonogrammer.Harness.Acp": "[0.17.0, )",
-          "Autonogrammer.Harness.Plugins": "[0.17.0, )",
+          "Autonogrammer.Contracts": "[0.20.32, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.32, )",
+          "Autonogrammer.Harness.Acp": "[0.20.32, )",
+          "Autonogrammer.Harness.Plugins": "[0.20.32, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )"
         }
       },
@@ -284,12 +284,15 @@
         "type": "Project"
       },
       "autonogrammer.harness.secrets": {
-        "type": "Project"
+        "type": "Project",
+        "dependencies": {
+          "System.IO.FileSystem.AccessControl": "[5.0.0, )"
+        }
       },
       "autonogrammer.harness.secrets.os": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Harness.Secrets": "[0.17.0, )",
+          "Autonogrammer.Harness.Secrets": "[0.20.32, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )",
           "System.Security.Cryptography.ProtectedData": "[10.0.13, )"
         }
@@ -297,17 +300,17 @@
       "autonogrammer.parser": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
+          "Autonogrammer.Contracts": "[0.20.32, )",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.13, )"
         }
       },
       "autonogrammer.presentation": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.GenUi": "[0.17.0, )",
-          "Autonogrammer.Harness.ComputerUse.Abstractions": "[0.17.0, )",
-          "Autonogrammer.Parser": "[0.17.0, )",
+          "Autonogrammer.Contracts": "[0.20.32, )",
+          "Autonogrammer.GenUi": "[0.20.32, )",
+          "Autonogrammer.Harness.ComputerUse.Abstractions": "[0.20.32, )",
+          "Autonogrammer.Parser": "[0.20.32, )",
           "Markdig": "[1.4.2, )"
         }
       },
@@ -422,6 +425,12 @@
         "requested": "[2.5.1, )",
         "resolved": "2.5.1",
         "contentHash": "FAMaFFWnULW+hDHMb40Qzhcgz9cAU2/EtgRCBNX/DdQoKo0sPG2EiY+w7bQdl/BgHnf/DbpXLbf5Xy0o15M8NA=="
+      },
+      "System.IO.FileSystem.AccessControl": {
+        "type": "CentralTransitive",
+        "requested": "[5.0.0, )",
+        "resolved": "5.0.0",
+        "contentHash": "SxHB3nuNrpptVk+vZ/F+7OHEpoHUIKKMl02bUmYHQr1r+glbZQxs7pRtsf4ENO29TVm2TH3AEeep2fJcy92oYw=="
       },
       "System.Security.Cryptography.ProtectedData": {
         "type": "CentralTransitive",

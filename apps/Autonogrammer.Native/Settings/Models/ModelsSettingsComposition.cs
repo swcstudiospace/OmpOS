@@ -2,6 +2,7 @@ using Autonogrammer.Harness.OmpConfig;
 using Autonogrammer.Harness.OmpLauncher;
 using Autonogrammer.Harness.Providers;
 using Autonogrammer.Harness.Secrets;
+using Autonogrammer.Harness.Secrets.Os;
 using Autonogrammer.Presentation.Settings.Models;
 
 namespace Autonogrammer.Native.Settings.Models;
@@ -36,8 +37,19 @@ internal sealed class ModelsSettingsComposition : IDisposable
             CommandTimeout = options.CommandTimeout ?? OmpConfigOptions.DefaultCommandTimeout,
         });
         Omp = omp;
-        var secrets = options.SecretStore
-            ?? new OwnerOnlyFileSecretStore(Path.Combine(options.StateRoot, SecretsDirectoryName, SecretsFileName));
+        ISecretStore secrets;
+        if (options.SecretStore is { } injected)
+        {
+            secrets = injected;
+        }
+        else
+        {
+            var file = new OwnerOnlyFileSecretStore(Path.Combine(options.StateRoot, SecretsDirectoryName, SecretsFileName));
+            var os = options.ProviderOsStore ?? new OsSecretStore(timeProvider: clock);
+            var selector = new ProviderKeyStoreSelector(os, file, options.ProviderHasStoredKeys, options.ProviderAllowFileSecretStore);
+            secrets = selector;
+            KeyStoreSelector = selector;
+        }
         Keys = new ProviderKeyEnvironment(secrets);
         _client = CreateClient(options.ProbeHandler);
         _source = new ModelsSettingsSource(
@@ -57,6 +69,9 @@ internal sealed class ModelsSettingsComposition : IDisposable
 
     /// <summary>Gets the provider keys the head merges into the environment of every omp it starts.</summary>
     public ProviderKeyEnvironment Keys { get; }
+
+    /// <summary>Gets the key store selector the default path builds, or null when a test injects <see cref="ModelsSettingsCompositionOptions.SecretStore"/>. The head persists its state and the Models page offers consent through it.</summary>
+    public ProviderKeyStoreSelector? KeyStoreSelector { get; }
 
     /// <summary>Builds the source and the provider keys. Nothing is read or started until the source or <see cref="ProviderKeyEnvironment.RefreshAsync"/> is used.</summary>
     /// <param name="options">Where the state is kept, how omp is found, and the test seams.</param>

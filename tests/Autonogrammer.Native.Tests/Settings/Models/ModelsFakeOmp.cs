@@ -156,7 +156,7 @@ internal sealed class ModelsFakeOmp : IDisposable
             AgentDirectory = AgentDirectory,
             Home = Home,
             ProbeHandler = probe ?? _probe,
-            SecretStore = secrets,
+            SecretStore = secrets ?? new OwnerOnlyFileSecretStore(SecretsPath),
         });
 
     /// <summary>Sets the standard output of <c>omp models --json</c>.</summary>

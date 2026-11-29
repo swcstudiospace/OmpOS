@@ -112,8 +112,8 @@
       "autonogrammer.accounts": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.18, )",
-          "Autonogrammer.Harness.Secrets": "[0.20.18, )",
+          "Autonogrammer.Contracts": "[0.20.32, )",
+          "Autonogrammer.Harness.Secrets": "[0.20.32, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )"
         }
       },
@@ -123,14 +123,14 @@
       "autonogrammer.cowork.abstractions": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.18, )"
+          "Autonogrammer.Contracts": "[0.20.32, )"
         }
       },
       "autonogrammer.cowork.artifacts": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.18, )",
-          "Autonogrammer.Cowork.Abstractions": "[0.20.18, )",
+          "Autonogrammer.Contracts": "[0.20.32, )",
+          "Autonogrammer.Cowork.Abstractions": "[0.20.32, )",
           "DiffPlex": "[1.9.0, )",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.13, )",
           "Microsoft.Extensions.Options.ConfigurationExtensions": "[10.0.13, )"
@@ -139,7 +139,7 @@
       "autonogrammer.genui": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.18, )"
+          "Autonogrammer.Contracts": "[0.20.32, )"
         }
       },
       "autonogrammer.harness.computeruse.abstractions": {
@@ -149,32 +149,35 @@
         "type": "Project"
       },
       "autonogrammer.harness.secrets": {
-        "type": "Project"
+        "type": "Project",
+        "dependencies": {
+          "System.IO.FileSystem.AccessControl": "[5.0.0, )"
+        }
       },
       "autonogrammer.parser": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.18, )",
+          "Autonogrammer.Contracts": "[0.20.32, )",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.13, )"
         }
       },
       "autonogrammer.presentation": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.18, )",
-          "Autonogrammer.GenUi": "[0.20.18, )",
-          "Autonogrammer.Harness.ComputerUse.Abstractions": "[0.20.18, )",
-          "Autonogrammer.Parser": "[0.20.18, )",
+          "Autonogrammer.Contracts": "[0.20.32, )",
+          "Autonogrammer.GenUi": "[0.20.32, )",
+          "Autonogrammer.Harness.ComputerUse.Abstractions": "[0.20.32, )",
+          "Autonogrammer.Parser": "[0.20.32, )",
           "Markdig": "[1.4.2, )"
         }
       },
       "autonogrammer.ui": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.18, )",
-          "Autonogrammer.Cowork.Artifacts": "[0.20.18, )",
-          "Autonogrammer.GenUi": "[0.20.18, )",
-          "Autonogrammer.Presentation": "[0.20.18, )",
+          "Autonogrammer.Contracts": "[0.20.32, )",
+          "Autonogrammer.Cowork.Artifacts": "[0.20.32, )",
+          "Autonogrammer.GenUi": "[0.20.32, )",
+          "Autonogrammer.Presentation": "[0.20.32, )",
           "Microsoft.AspNetCore.Components.Web": "[10.0.13, )"
         }
       },
@@ -377,8 +380,21 @@
           "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.13",
           "Microsoft.Extensions.Options": "10.0.13"
         }
+      },
+      "System.IO.FileSystem.AccessControl": {
+        "type": "CentralTransitive",
+        "requested": "[5.0.0, )",
+        "resolved": "5.0.0",
+        "contentHash": "SxHB3nuNrpptVk+vZ/F+7OHEpoHUIKKMl02bUmYHQr1r+glbZQxs7pRtsf4ENO29TVm2TH3AEeep2fJcy92oYw=="
       }
     },
-    "net10.0/browser-wasm": {}
+    "net10.0/browser-wasm": {
+      "System.IO.FileSystem.AccessControl": {
+        "type": "CentralTransitive",
+        "requested": "[5.0.0, )",
+        "resolved": "5.0.0",
+        "contentHash": "SxHB3nuNrpptVk+vZ/F+7OHEpoHUIKKMl02bUmYHQr1r+glbZQxs7pRtsf4ENO29TVm2TH3AEeep2fJcy92oYw=="
+      }
+    }
   }
 }
