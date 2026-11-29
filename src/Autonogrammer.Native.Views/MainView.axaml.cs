@@ -128,6 +128,7 @@ public partial class MainView : UserControl, IDisposable
     private Transitions? _agentsTabTransitions;
     private Transitions? _kanbanTabTransitions;
     private bool _tabTransitionsRemoved;
+    private bool _reducedMotion;
     private ToggleButton? _openedBy;
     private bool _syncingTools;
     private bool _syncingRail;
@@ -195,6 +196,7 @@ public partial class MainView : UserControl, IDisposable
         InitializeComponent();
         ShowWorkspaceName(workspaceRoot);
         Classes.Set(ReducedMotionClass, motion == MotionPreference.Reduced);
+        _reducedMotion = motion == MotionPreference.Reduced;
         if (motion == MotionPreference.Reduced)
         {
             RemoveTabTransitions();
@@ -326,6 +328,7 @@ public partial class MainView : UserControl, IDisposable
     public void ApplyMotion(MotionPreference motion)
     {
         var reduced = motion == MotionPreference.Reduced;
+        _reducedMotion = reduced;
         Classes.Set(ReducedMotionClass, reduced);
         if (reduced)
         {
@@ -993,6 +996,26 @@ public partial class MainView : UserControl, IDisposable
     }
 
 
+    // A pane that takes the thread's place fades in on the catalogue's pane transition (Phase 83-02). The pane first
+    // snaps to transparent with its transitions lifted - the same lift the tab strip gets under reduced motion - so
+    // the transition does not animate the snap itself; the posted restore then lets the motion-pane transition carry
+    // the pane in. Under reduced motion nothing is set at all: the catalogue removes the transition there, and the
+    // pane simply appears. The fade never blocks input and never moves layout: only the pane's own opacity changes,
+    // and the pane's content is live throughout.
+    private void FadeInPane(Control pane)
+    {
+        if (_reducedMotion)
+        {
+            return;
+        }
+
+        var transitions = pane.Transitions;
+        pane.Transitions = null;
+        pane.Opacity = 0;
+        pane.Transitions = transitions;
+        Avalonia.Threading.Dispatcher.UIThread.Post(() => pane.Opacity = 1);
+    }
+
     // The top-level tabs. Selecting the Kanban tab hides the rail and the thread, which keep their state, and shows the board in their place.
     private void SetKanbanShown(bool shown)
     {
@@ -1015,6 +1038,7 @@ public partial class MainView : UserControl, IDisposable
         RailRegion.IsVisible = !shown;
         ThreadRegion.IsVisible = !shown;
         KanbanHost.IsVisible = shown;
+        FadeInPane(shown ? KanbanHost : ThreadRegion);
     }
 
     private void ShowAgentsTab() => SetKanbanShown(shown: false);
@@ -1298,6 +1322,7 @@ public partial class MainView : UserControl, IDisposable
 
         AgentsHost.IsVisible = open;
         TranscriptHost.IsVisible = !open;
+        FadeInPane(open ? AgentsHost : TranscriptHost);
     }
 
     private void OnSideChatsToggleChanged(object? sender, RoutedEventArgs e) =>
@@ -1454,6 +1479,7 @@ public partial class MainView : UserControl, IDisposable
         ToolHost.Content = view;
         ToolHost.IsVisible = true;
         TranscriptHost.IsVisible = false;
+        FadeInPane(ToolHost);
     }
 
     // Hides the open tool and shows the transcript. A kept view stays alive in its ToolEntry while it is hidden.
@@ -1482,6 +1508,7 @@ public partial class MainView : UserControl, IDisposable
         ToolHost.Content = null;
         ToolHost.IsVisible = false;
         TranscriptHost.IsVisible = true;
+        FadeInPane(TranscriptHost);
     }
 
     /// <summary>Opens the terminal tool and prefills a command without running it. Settings sign-in uses this to place

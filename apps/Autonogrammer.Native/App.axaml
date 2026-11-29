@@ -1,7 +1,11 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="Autonogrammer.Native.App"
-             RequestedThemeVariant="Light">
+             x:Class="Autonogrammer.Native.App">
+
+  <!-- No RequestedThemeVariant here (Phase 83-02): the platform variant rules until the head opens the window, when
+       App.CreateWindow applies the saved ThemePreference (Light, Dark or System); a later saved change is applied live
+       by HeadSettings. The saved default is Light, so a fresh install still lands on Light - through the preference,
+       not a markup hardcode. -->
 
   <Application.Resources>
     <ResourceDictionary>

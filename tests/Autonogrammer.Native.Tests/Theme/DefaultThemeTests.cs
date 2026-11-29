@@ -8,7 +8,11 @@ using Xunit;
 
 namespace Autonogrammer.Native.Tests.Theme;
 
-/// <summary>Light is the default theme on every head (OQ-94): the presentation default, the settings file, and the application markup of both heads. A saved choice, Dark included, is kept.</summary>
+/// <summary>
+/// Light is the default theme on every head (OQ-94): the presentation default and the settings file. The desktop markup no longer
+/// hardcodes a variant (Phase 83-02): the head applies the saved preference when it opens the window, so a saved Dark is what the
+/// first frame shows. The Android markup still requests Light - that head has no settings plumbing yet. A saved choice is kept.
+/// </summary>
 public sealed class DefaultThemeTests : IDisposable
 {
     private readonly string _root = Path.Combine(Path.GetTempPath(), "autonogrammer-theme-" + Guid.NewGuid().ToString("N"));
@@ -76,13 +80,20 @@ public sealed class DefaultThemeTests : IDisposable
         File.ReadAllText(store.FilePath).ShouldContain("\"theme\": \"light\"", Case.Insensitive);
     }
 
-    /// <summary>The desktop and the Android application markup both request the Light variant before any setting is read.</summary>
-    [Theory]
-    [InlineData("apps/Autonogrammer.Native/App.axaml")]
-    [InlineData("apps/Autonogrammer.Android/AutonogrammerAndroidApp.axaml")]
-    public void TheApplicationsRequestLight(string relativePath)
+    /// <summary>The desktop markup carries no theme variant: the head applies the saved preference when it opens the window (Phase 83-02).</summary>
+    [Fact]
+    public void TheDesktopMarkupDefersToTheSavedPreference()
     {
-        var root = XDocument.Load(Path.Combine(ShellHarness.RepoRoot(), relativePath)).Root.ShouldNotBeNull();
+        var root = XDocument.Load(Path.Combine(ShellHarness.RepoRoot(), "apps/Autonogrammer.Native/App.axaml")).Root.ShouldNotBeNull();
+
+        root.Attribute("RequestedThemeVariant").ShouldBeNull();
+    }
+
+    /// <summary>The Android markup still requests Light before any setting is read: that head has no settings plumbing yet.</summary>
+    [Fact]
+    public void TheAndroidMarkupRequestsLight()
+    {
+        var root = XDocument.Load(Path.Combine(ShellHarness.RepoRoot(), "apps/Autonogrammer.Android/AutonogrammerAndroidApp.axaml")).Root.ShouldNotBeNull();
 
         ((string?)root.Attribute("RequestedThemeVariant")).ShouldBe("Light");
     }

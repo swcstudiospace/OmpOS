@@ -8,25 +8,8 @@
 
   <UserControl.Styles>
     <StyleInclude Source="avares://Autonogrammer.Native.Views/Views/AgentPanel/PanelStyles.axaml" />
-    <!-- The rail is 240 px wide below the wide layout and 280 px from 1200 px up. MainView.axaml.cs sets the wide class. -->
-    <Style Selector="Border.rail">
-      <Setter Property="Width" Value="{DynamicResource Autonogrammer.Size.SessionListWidth}" />
-    </Style>
-    <Style Selector="Border.rail.wide">
-      <Setter Property="Width" Value="{DynamicResource Autonogrammer.Size.AgentRailWidth}" />
-    </Style>
-    <Style Selector="TextBlock.tool-group">
-      <Setter Property="FontSize" Value="{DynamicResource Autonogrammer.Font.Size.Small}" />
-      <Setter Property="FontWeight" Value="{DynamicResource Autonogrammer.Font.Weight.Medium}" />
-      <Setter Property="Foreground" Value="{DynamicResource Autonogrammer.Color.TextSecondary}" />
-      <Setter Property="Margin" Value="8,12,8,4" />
-    </Style>
-    <!-- The tabs of the top bar: a 28 px item with 12 px side padding and a medium label (spec 3.7). -->
-    <Style Selector="TabStrip.top-tabs TabStripItem">
-      <Setter Property="Padding" Value="12,0" />
-      <Setter Property="FontSize" Value="{DynamicResource Autonogrammer.Font.Size.Label}" />
-      <Setter Property="FontWeight" Value="{DynamicResource Autonogrammer.Font.Weight.Medium}" />
-    </Style>
+    <!-- The shell's own chrome (top bar, rail, thread, tool header, panel states) is styled by the shell sheet,
+         Views/Shell/SurfaceStyles.axaml, which both heads include at application level. -->
   </UserControl.Styles>
 
   <!-- Logical and keyboard order follows XAML order: skip link, the Agents and Kanban tabs (only when the head supplies a board), the rail
@@ -50,11 +33,8 @@
            so the two inset columns stay at 8 px. The tabs exist only when the head supplied a Kanban board; arrow keys move between them
            and Ctrl+Shift+A and Ctrl+Shift+K select them from anywhere. -->
       <Border x:Name="TopBar"
-              DockPanel.Dock="Top"
-              Height="{DynamicResource Autonogrammer.Size.TitleBarHeight}"
-              Background="{DynamicResource Autonogrammer.Color.SurfaceSunken}"
-              BorderBrush="{DynamicResource Autonogrammer.Color.Border}"
-              BorderThickness="0,0,0,1">
+              Classes="shell-topbar"
+              DockPanel.Dock="Top">
         <Grid ColumnDefinitions="Auto,Auto,*,Auto,*,Auto">
 
           <Border x:Name="TopBarInsetLeft"
@@ -77,7 +57,7 @@
                   StrokeJoin="Round"
                   AutomationProperties.AccessibilityView="Raw" />
             <TextBlock x:Name="WorkspaceLabel"
-                       FontWeight="{DynamicResource Autonogrammer.Font.Weight.Medium}"
+                       Classes="shell-workspace"
                        TextTrimming="CharacterEllipsis"
                        MaxLines="1" />
           </DockPanel>
@@ -116,11 +96,7 @@
 
         <Border x:Name="RailRegion"
                 Grid.Column="0"
-                Classes="rail"
-                Background="{DynamicResource Autonogrammer.Color.SurfaceSunken}"
-                BorderBrush="{DynamicResource Autonogrammer.Color.Border}"
-                BorderThickness="0,0,1,0"
-                Padding="8,8,8,0"
+                Classes="rail shell-rail"
                 AutomationProperties.Name="Agents rail">
           <DockPanel>
 
@@ -255,12 +231,8 @@
               <!-- The rail footer: a 40 px row under a hairline with the Settings gear on the right. It opens the Settings window and is the
                    last stop of the rail, after the session list or the tool toggles. Ctrl+, does the same from anywhere. -->
               <Border x:Name="RailFooter"
-                      Grid.Row="1"
-                      Margin="-8,0"
-                      Padding="8,0"
-                      MinHeight="{DynamicResource Autonogrammer.Size.TitleBarHeight}"
-                      BorderBrush="{DynamicResource Autonogrammer.Color.Border}"
-                      BorderThickness="0,1,0,0">
+                      Classes="shell-rail-footer"
+                      Grid.Row="1">
                 <StackPanel Orientation="Horizontal"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -293,9 +265,8 @@
         </Border>
 
         <Border x:Name="ThreadRegion"
+                Classes="shell-thread motion-pane"
                 Grid.Column="1"
-                MinWidth="{DynamicResource Autonogrammer.Size.ThreadMinWidth}"
-                Background="{DynamicResource Autonogrammer.Color.Surface}"
                 AutomationProperties.Name="Agent thread">
           <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
 
@@ -337,12 +308,8 @@
 
             <!-- The header of an open tool: its name and the control that closes it and returns focus to the toggle that opened it. -->
             <Border x:Name="ToolHeader"
+                    Classes="shell-tool-header"
                     Grid.Row="4"
-                    MinHeight="36"
-                    Background="{DynamicResource Autonogrammer.Color.SurfaceSunken}"
-                    BorderBrush="{DynamicResource Autonogrammer.Color.Border}"
-                    BorderThickness="0,0,0,1"
-                    Padding="16,0"
                     IsVisible="False"
                     AutomationProperties.Name="Tool header">
               <DockPanel>
@@ -397,12 +364,15 @@
                                 IsVisible="{ReflectionBinding #TranscriptHost.IsVisible}" />
 
                 <ContentControl x:Name="TranscriptHost"
+                                Classes="motion-pane"
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch" />
               </DockPanel>
               <ContentControl x:Name="AgentsHost"
+                              Classes="motion-pane"
                               IsVisible="False" />
               <ContentControl x:Name="ToolHost"
+                              Classes="motion-pane"
                               IsVisible="False" />
             </Grid>
 
@@ -456,6 +426,7 @@
 
         <!-- The Kanban tab. It covers both columns while it is selected, and the rail and the thread are hidden then, so neither is a tab stop. -->
         <ContentControl x:Name="KanbanHost"
+                        Classes="motion-pane"
                         Grid.Column="0"
                         Grid.ColumnSpan="2"
                         IsVisible="False"

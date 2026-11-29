@@ -16,21 +16,22 @@ using Xunit;
 namespace Autonogrammer.Native.Tests.Settings.Head;
 
 /// <summary>
-/// The theme setting (spec 2.6): the application starts Light (OQ-94), a saved choice changes the running window at once, System follows the
-/// platform, and controls built in code re-read the tokens when the variant changes.
+/// The theme setting (spec 2.6): the application markup forces no variant (Phase 83-02; OQ-94's Light hardcode is gone) - the platform
+/// rules until the head applies the saved choice as it opens the window, a saved choice changes the running window at once, System follows
+/// the platform, and controls built in code re-read the tokens when the variant changes.
 /// </summary>
 public sealed class ThemePreferenceTests
 {
     private const string Markdown = "```\ncode\n```\n\n> quoted\n\n---";
 
-    /// <summary>The application requests Light before any setting is read, so the first frame is light.</summary>
+    /// <summary>The application requests no variant before any setting is read: the platform rules until the head applies the saved choice.</summary>
     [Fact]
-    public async Task TheApplicationStartsLight()
+    public async Task TheApplicationStartsOnThePlatformVariant()
     {
         await using var session = TestAppBuilder.StartSession();
         await session.Dispatch(() =>
         {
-            Application.Current!.RequestedThemeVariant.ShouldBe(ThemeVariant.Light);
+            Application.Current!.RequestedThemeVariant.ShouldBe(ThemeVariant.Default);
             var window = ShellHarness.Show();
 
             window.ActualThemeVariant.ShouldBe(ThemeVariant.Light);
