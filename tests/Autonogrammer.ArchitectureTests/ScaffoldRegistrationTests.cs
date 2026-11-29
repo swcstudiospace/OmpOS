@@ -5,7 +5,7 @@ using Xunit;
 namespace Autonogrammer.ArchitectureTests;
 
 /// <summary>
-/// Guards the v0.16.0 scaffold registration: LayerMap row count, the six new
+/// Guards the v0.16.0 scaffold registration: LayerMap row count, the seven new
 /// same-layer tuples, the process-spawning assembly set, and slnx/slnf completeness.
 /// </summary>
 public sealed class ScaffoldRegistrationTests
@@ -18,6 +18,7 @@ public sealed class ScaffoldRegistrationTests
         ("Autonogrammer.Cowork.Artifacts.Stores", "Autonogrammer.Cowork.Artifacts"),
         ("Autonogrammer.UI", "Autonogrammer.Cowork.Artifacts"),
         ("Autonogrammer.Cowork.Memory.Postgres", "Autonogrammer.Cowork.Memory"),
+        ("Autonogrammer.Harness.Rpc", "Autonogrammer.Harness.Providers"),
     ];
 
     private static readonly string[] ExpectedProcessSpawningAssemblies =
@@ -32,10 +33,10 @@ public sealed class ScaffoldRegistrationTests
     ];
 
     [Fact]
-    public void LayerMapHas62LayersAndSixNewTuples()
+    public void LayerMapHas62LayersAndSevenNewTuples()
     {
         LayerMap.Layers.Count.ShouldBe(62);
-        LayerMap.SameLayerAllowed.Count.ShouldBe(28);
+        LayerMap.SameLayerAllowed.Count.ShouldBe(29);
         foreach (var tuple in NewTuples)
         {
             LayerMap.SameLayerAllowed.ShouldContain(tuple);
