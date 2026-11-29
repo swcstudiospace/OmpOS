@@ -321,6 +321,7 @@ internal sealed class FakeGoTrueHandler : HttpMessageHandler
                 "verify" => HandleVerify(body),
                 "token:pkce" => HandlePkce(body),
                 "token:refresh" => HandleRefresh(body),
+                "token:web3" => HandleWeb3(body),
                 "logout" => HandleLogout(query, bearer),
                 "user" => HandleUser(bearer),
                 _ => Error(404, "no_route", null),
@@ -481,6 +482,66 @@ internal sealed class FakeGoTrueHandler : HttpMessageHandler
         FakeUser user = GetOrCreateUser(flow.Email);
         user.Confirmed = true;
         return Json(HttpStatusCode.OK, SessionJson(NewSession(user)));
+    }
+
+    /// <summary>Answers a wallet sign-in: a malformed signature is refused, otherwise the address owns a user with no email.</summary>
+    /// <param name="body">The web3 token request.</param>
+    /// <returns>The session for the address, or why the wallet was not accepted.</returns>
+    private Answer HandleWeb3(string body)
+    {
+        using JsonDocument document = JsonDocument.Parse(body);
+        string message = document.RootElement.GetProperty("message").GetString()!;
+        string signature = document.RootElement.GetProperty("signature").GetString()!;
+        if (string.IsNullOrWhiteSpace(message) || !IsHexSignature(signature))
+        {
+            return Error(400, "web3_invalid_signature", null);
+        }
+
+        FakeUser user = GetOrCreateWalletUser(message);
+        user.Confirmed = true;
+        return Json(HttpStatusCode.OK, WalletSessionJson(NewSession(user)));
+    }
+
+    private static bool IsHexSignature(string signature) =>
+        signature.StartsWith("0x", StringComparison.Ordinal)
+        && signature.Length >= 12
+        && signature.Skip(2).All(Uri.IsHexDigit);
+
+    private FakeUser GetOrCreateWalletUser(string message)
+    {
+        string address = WalletAddressOf(message);
+        string key = "wallet:" + address;
+        if (!_users.TryGetValue(key, out FakeUser? user))
+        {
+            // The service keys a wallet by its address and returns no email; the id names the address so tests can name it too.
+            user = new FakeUser("wallet-" + address, string.Empty);
+            _users[key] = user;
+        }
+
+        return user;
+    }
+
+    private static string WalletAddressOf(string message)
+    {
+        string[] lines = message.Split('\n');
+        if (lines.Length >= 2)
+        {
+            string candidate = lines[1].Trim();
+            if (candidate.Length == 42
+                && candidate.StartsWith("0x", StringComparison.Ordinal)
+                && candidate.Skip(2).All(Uri.IsHexDigit))
+            {
+                return candidate.ToUpperInvariant();
+            }
+        }
+
+        return "unknown-" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(message)))[..16].ToUpperInvariant();
+    }
+
+    private string WalletSessionJson(SessionRecord session)
+    {
+        IssuedTokens tokens = NewSession(session);
+        return $$$"""{"access_token":"{{{tokens.Access}}}","token_type":"bearer","expires_in":{{{tokens.ExpiresIn}}},"expires_at":{{{tokens.ExpiresAt.ToUnixTimeSeconds()}}},"refresh_token":"{{{tokens.Refresh}}}","user":{"id":"{{{tokens.Session.UserId}}}","email":null,"aud":"authenticated","role":"authenticated","extra_member":{"ignored":true}},"extra_top_level":1}""";
     }
 
     private Answer HandleRefresh(string body)

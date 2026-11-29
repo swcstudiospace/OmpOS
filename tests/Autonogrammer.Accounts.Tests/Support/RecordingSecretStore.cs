@@ -18,6 +18,9 @@ internal sealed class RecordingSecretStore(Journal? journal = null) : ISecretSto
     /// <summary>Gets or sets a value indicating whether <see cref="SetAsync"/> throws.</summary>
     public bool FailSet { get; set; }
 
+    /// <summary>Gets or sets the classified exception <see cref="SetAsync"/> throws instead of writing, or null to write. Wins over <see cref="FailSet"/>.</summary>
+    public SecretStoreException? FailSetWith { get; set; }
+
     /// <summary>Gets or sets a callback run at the start of every write, before it takes effect.</summary>
     public Action? BeforeSet { get; set; }
 
@@ -36,7 +39,9 @@ internal sealed class RecordingSecretStore(Journal? journal = null) : ISecretSto
     {
         Record("set:" + name);
         BeforeSet?.Invoke();
-        return FailSet ? Task.FromException(new SecretStoreException("The test store refuses writes.")) : _inner.SetAsync(name, secret, cancellationToken);
+        return FailSetWith is { } classified
+            ? Task.FromException(classified)
+            : FailSet ? Task.FromException(new SecretStoreException("The test store refuses writes.")) : _inner.SetAsync(name, secret, cancellationToken);
     }
 
     /// <inheritdoc />

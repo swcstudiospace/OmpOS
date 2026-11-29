@@ -209,6 +209,9 @@ public sealed class AccountSessionManager : IAccountSession, IDisposable
     /// <summary>
     /// Makes a freshly issued session the current one: the refresh token is written to the secret store first, then the session is published. A store
     /// failure keeps the session in memory and sets <see cref="AccountNotices.SessionNotRemembered"/>.
+    /// Signing in while another session is current switches accounts: the new session replaces the old one in memory and in the secret store under the
+    /// cross-process guard, so a concurrent refresh cannot bring the old session back. The previous session is not revoked on the service; sign it out
+    /// first when it must end there. Only non-secret identity fields are carried in memory; a retried sign-in never reuses a secret.
     /// </summary>
     /// <param name="session">The session a sign-in produced.</param>
     /// <param name="issuer">The token issuer of the project that issued it, <see cref="GoTrueOptions.Issuer"/>.</param>
