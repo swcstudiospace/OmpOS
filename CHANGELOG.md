@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+## [0.20.32] - 2026-11-29
+
+### Added
+
+- Muse Code provider truth (Phase 78, PR #52): `muse-code` catalogue row promoted to `codingPlan` with `/login muse-code` and vendor-verified plan tiers; catalogue↔Settings contract tests; `omp models muse-code` golden fixture; sign-in button on OAuth listings that opens the embedded terminal with the login command (approval still required); RPC `prompt_result` errors route through the provider error mapper; env-keyed presence no longer assumed from a listing alone. Phases 78-2/78-3/78-4-model/78-5/78-6 green; Expired-state usage probe tracked as follow-up.
 ## [0.20.31] - 2026-11-29
 
 ### Added
@@ -728,6 +733,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.29]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.28...v0.20.29
 [0.20.30]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.29...v0.20.30
 [0.20.31]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.30...v0.20.31
+[0.20.32]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.31...v0.20.32
 [0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
 [0.20.17]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.16...v0.20.17
 [0.20.16]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.15...v0.20.16
