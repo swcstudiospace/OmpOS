@@ -291,6 +291,39 @@ public sealed class SignInCoordinator : IDisposable
         return AuthResult.Success(AuthUnit.Value);
     }
 
+    /// <summary>
+    /// Signs in with a wallet: the service verifies the signed Sign-In-With-Ethereum message and the resulting session becomes current in
+    /// <see cref="AccountSessionManager"/>. Wallet sign-in keeps no attempt, so a failure leaves nothing to reset; the person signs again.
+    /// A blank message or signature is a programming error (nothing was signed) and throws, like the client it wraps; every service refusal
+    /// comes back as an <see cref="AuthFailure"/>. The message, the signature and the CAPTCHA token are never logged.
+    /// </summary>
+    /// <param name="message">The EIP-4361 message exactly as the wallet signed it (see <see cref="SiweMessage"/>).</param>
+    /// <param name="signature">The hexadecimal EIP-191 signature of the message.</param>
+    /// <param name="captchaToken">The CAPTCHA token the person solved, when the project requires one; otherwise null.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>Success once the session is current in the manager, otherwise why the wallet was not accepted.</returns>
+    public async Task<AuthResult<AuthUnit>> SignInWithWalletAsync(string message, string signature, string? captchaToken, CancellationToken cancellationToken)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(message);
+        ArgumentException.ThrowIfNullOrWhiteSpace(signature);
+        GoTrueClient? client = await _clientProvider(cancellationToken).ConfigureAwait(false);
+        if (client is null)
+        {
+            return AuthResult.Fail<AuthUnit>(AuthErrorKind.ConfigUnavailable);
+        }
+
+        AuthResult<GoTrueSession> signedIn = await client.SignInWithWeb3Async(message, signature, captchaToken, cancellationToken).ConfigureAwait(false);
+        if (!signedIn.IsSuccess)
+        {
+            AccountLogMessages.SignInFailed(_logger, "wallet", signedIn.Failure.Kind);
+            return AuthResult.Fail<AuthUnit>(signedIn.Failure);
+        }
+
+        await _session.SignInAsync(signedIn.Value, client.Options.Issuer, CancellationToken.None).ConfigureAwait(false);
+        AccountLogMessages.SignInCompleted(_logger, "wallet");
+        return AuthResult.Success(AuthUnit.Value);
+    }
+
     /// <summary>Forgets the attempt in progress: "Change email" and Cancel. The verifier and nonce are dropped; the address is the head's to keep.</summary>
     public void Reset() => Reset(log: true);
 
