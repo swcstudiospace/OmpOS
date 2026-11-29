@@ -225,6 +225,34 @@ internal sealed class FileSettingsStore
     /// <param name="value">The value.</param>
     public void SetAllowFileSecretStore(bool value) => Update(document => document.AllowFileSecretStore = value);
 
+    /// <summary>Reads <see cref="Models.ProviderKeysSettingsKeys.HasStoredKeys"/>. Absent means false.</summary>
+    /// <returns>True when provider keys are stored.</returns>
+    public bool ReadHasStoredProviderKeys()
+    {
+        lock (_gate)
+        {
+            return ReadDocument().HasStoredProviderKeys == true;
+        }
+    }
+
+    /// <summary>Reads <see cref="Models.ProviderKeysSettingsKeys.AllowFileSecretStore"/>. Absent means false.</summary>
+    /// <returns>True when the person consented to the file store for provider keys.</returns>
+    public bool ReadAllowProviderKeyFileStore()
+    {
+        lock (_gate)
+        {
+            return ReadDocument().AllowProviderKeyFileStore == true;
+        }
+    }
+
+    /// <summary>Saves <see cref="Models.ProviderKeysSettingsKeys.HasStoredKeys"/>.</summary>
+    /// <param name="value">The value.</param>
+    public void SetHasStoredProviderKeys(bool value) => Update(document => document.HasStoredProviderKeys = value);
+
+    /// <summary>Saves <see cref="Models.ProviderKeysSettingsKeys.AllowFileSecretStore"/>.</summary>
+    /// <param name="value">The value.</param>
+    public void SetAllowProviderKeyFileStore(bool value) => Update(document => document.AllowProviderKeyFileStore = value);
+
     private static IgnoreSettingsValues IgnoreOf(SettingsDocument document, string path)
     {
         var section = document.Ignore;
