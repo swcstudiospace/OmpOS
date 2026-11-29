@@ -864,7 +864,8 @@ public sealed class OmpRpcSession
 
         if (string.Equals(frame.Status, ErrorReason, StringComparison.Ordinal))
         {
-            Publish(slot, new ErrorEvent(frame.Error?.Message ?? "omp reported a prompt error.", frame.Error?.Retryable ?? false));
+            var message = RpcProviderErrorMapper.Map(frame.Error) ?? frame.Error?.Message ?? "omp reported a prompt error.";
+            Publish(slot, new ErrorEvent(message, frame.Error?.Retryable ?? false));
         }
         else
         {
