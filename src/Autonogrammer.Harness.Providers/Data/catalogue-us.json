@@ -1936,7 +1936,7 @@
       "region": "us",
       "country": null,
       "residencyNote": null,
-      "kind": "api",
+      "kind": "codingPlan",
       "ompProviderId": "muse-code",
       "apiKeyEnv": null,
       "routes": [],
@@ -1944,11 +1944,28 @@
       "docsUrl": "https://dev.meta.ai/docs/muse-code/auth",
       "keyPageUrl": null,
       "sourceUrl": "https://dev.meta.ai/docs/muse-code/subscriptions",
-      "status": "unverified",
-      "statusDate": "2026-11-18",
-      "note": "Verify before use: Vendor describes a subscription plan; plan terms are not verified in this catalogue, so the row is listed as api. Region is not confirmed by the vendor page.",
-      "loginCommand": null,
-      "plan": null
+      "status": "partial",
+      "statusDate": "2026-11-29",
+      "note": "Model list captured from live omp 19.3.0 (repo pins 18.12.x — recheck on bump); plan tiers, prices and region unverified [INFERENCE]. OAuth via /login muse-code only; no API key.",
+      "loginCommand": "/login muse-code",
+      "plan": {
+        "ruleText": "OAuth membership sign-in via Meta account; no API key. Tiers, prices and quota unverified.",
+        "ruleSourceUrl": null,
+        "interactiveOnly": false,
+        "cloudDefaultPayAsYouGo": true,
+        "separateKey": true,
+        "planUrl": "https://dev.meta.ai/docs/muse-code/subscriptions",
+        "validityDays": null,
+        "tiers": [
+          {
+            "name": "OAuth membership",
+            "priceText": "price unverified",
+            "priceVerified": false,
+            "quotaText": null
+          }
+        ],
+        "listedTools": []
+      }
     },
     {
       "id": "opencode-go",
