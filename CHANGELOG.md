@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+## [0.20.33] - 2026-11-30
+
+### Added
+
+- Motion token foundation and transition catalogue (Phase 83-01, PR #54): Motion token family (durations and easing curves) added to `AutonogrammerTokens.axaml` in both Light and Dark variants; central transition catalogue in `MotionStyles.axaml` covering pane enter/exit, selection, card move, expand/collapse, dialog and streaming appearance, each with a reduced-motion override honouring the existing `MotionPreference`; Kanban skeleton pulse and AgentPanel running-glyph pulse migrated onto the tokens as the tracer slice. Pinned by `MotionTokenTests` plus the architecture head-motion and reduced-motion gates.
 ## [0.20.32] - 2026-11-29
 
 ### Added
@@ -734,6 +739,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.30]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.29...v0.20.30
 [0.20.31]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.30...v0.20.31
 [0.20.32]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.31...v0.20.32
+[0.20.33]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.32...v0.20.33
 [0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
 [0.20.17]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.16...v0.20.17
 [0.20.16]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.15...v0.20.16
