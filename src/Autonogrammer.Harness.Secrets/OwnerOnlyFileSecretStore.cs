@@ -148,7 +148,7 @@ public sealed class OwnerOnlyFileSecretStore : ISecretStore
         await Gate.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
-        var document = ReadDocument();
+            var document = ReadDocument();
             return document.Secrets!.TryGetValue(name, out var value) ? new SecretString(value) : null;
         }
         finally
@@ -190,7 +190,7 @@ public sealed class OwnerOnlyFileSecretStore : ISecretStore
         await Gate.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
-        var document = ReadDocument();
+            var document = ReadDocument();
             string[] names = [.. document.Secrets!.Keys];
             Array.Sort(names, StringComparer.Ordinal);
             return names;
