@@ -1,9 +1,102 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+  <!-- The shell sheet (Phase 83-02): the chrome of the main window - top bar, rail, thread, tool header and the panel
+       states - styled from the Autonogrammer tokens in one place, so no shell surface hand-rolls its own fill, spacing
+       or type. Both heads include this file after the control library and the motion catalogue. Structure, bindings
+       and semantics stay in the views; this sheet only decides how the chrome looks. -->
+
   <!-- Cowork host. No new colour role: the class only selects the existing surface fill. -->
   <Style Selector="UserControl.surface-cowork">
     <Setter Property="Background" Value="{DynamicResource Autonogrammer.Color.Surface}" />
+  </Style>
+
+  <!-- The top bar: the sunken strip across the window, a hairline under it, at the title-bar height. -->
+  <Style Selector="Border.shell-topbar">
+    <Setter Property="Height" Value="{DynamicResource Autonogrammer.Size.TitleBarHeight}" />
+    <Setter Property="Background" Value="{DynamicResource Autonogrammer.Color.SurfaceSunken}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Autonogrammer.Color.Border}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+  </Style>
+
+  <!-- The workspace name of the top bar: the one medium-weight label of the chrome. -->
+  <Style Selector="TextBlock.shell-workspace">
+    <Setter Property="FontWeight" Value="{DynamicResource Autonogrammer.Font.Weight.Medium}" />
+  </Style>
+
+  <!-- The tabs of the top bar: a 28 px item with 12 px side padding and a medium label (spec 3.7). -->
+  <Style Selector="TabStrip.top-tabs TabStripItem">
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="FontSize" Value="{DynamicResource Autonogrammer.Font.Size.Label}" />
+    <Setter Property="FontWeight" Value="{DynamicResource Autonogrammer.Font.Weight.Medium}" />
+  </Style>
+
+  <!-- The rail is 240 px wide below the wide layout and 280 px from 1200 px up. MainView.axaml.cs sets the wide class. -->
+  <Style Selector="Border.rail">
+    <Setter Property="Width" Value="{DynamicResource Autonogrammer.Size.SessionListWidth}" />
+  </Style>
+  <Style Selector="Border.rail.wide">
+    <Setter Property="Width" Value="{DynamicResource Autonogrammer.Size.AgentRailWidth}" />
+  </Style>
+
+  <!-- The rail region: the sunken column at the left, a hairline at its right, padded a step in and open at the foot,
+       where the footer bleeds back out to the edges. -->
+  <Style Selector="Border.shell-rail">
+    <Setter Property="Background" Value="{DynamicResource Autonogrammer.Color.SurfaceSunken}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Autonogrammer.Color.Border}" />
+    <Setter Property="BorderThickness" Value="0,0,1,0" />
+    <Setter Property="Padding" Value="8,8,8,0" />
+  </Style>
+
+  <!-- A group heading of the rail's Tools view: a small medium label in the secondary tone. -->
+  <Style Selector="TextBlock.tool-group">
+    <Setter Property="FontSize" Value="{DynamicResource Autonogrammer.Font.Size.Small}" />
+    <Setter Property="FontWeight" Value="{DynamicResource Autonogrammer.Font.Weight.Medium}" />
+    <Setter Property="Foreground" Value="{DynamicResource Autonogrammer.Color.TextSecondary}" />
+    <Setter Property="Margin" Value="8,12,8,4" />
+  </Style>
+
+  <!-- The rail footer: the row under the session list, over a hairline, at the title-bar height. -->
+  <Style Selector="Border.shell-rail-footer">
+    <Setter Property="Margin" Value="-8,0" />
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="MinHeight" Value="{DynamicResource Autonogrammer.Size.TitleBarHeight}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Autonogrammer.Color.Border}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+  </Style>
+
+  <!-- The thread region: the conversation's own surface, never narrower than the thread minimum. -->
+  <Style Selector="Border.shell-thread">
+    <Setter Property="Background" Value="{DynamicResource Autonogrammer.Color.Surface}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Autonogrammer.Size.ThreadMinWidth}" />
+  </Style>
+
+  <!-- The header of an open tool: a sunken strip over a hairline, its name at the thread's inset. -->
+  <Style Selector="Border.shell-tool-header">
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="Background" Value="{DynamicResource Autonogrammer.Color.SurfaceSunken}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Autonogrammer.Color.Border}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="16,0" />
+  </Style>
+
+  <!-- The panel states of the thread (PanelStateView): one centred column of at most 420 px, a step of margin around it. -->
+  <Style Selector="StackPanel.shell-state">
+    <Setter Property="Margin" Value="{DynamicResource Autonogrammer.Space.Md}" />
+    <Setter Property="MaxWidth" Value="420" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Spacing" Value="{DynamicResource Autonogrammer.Gap.Cozy}" />
+  </Style>
+
+  <!-- The loading state as a designed block: a raised card with a hairline and a large radius, where the error state
+       beside it is a banner. The copy stays static text - never a spinner. -->
+  <Style Selector="Border.shell-state-loading">
+    <Setter Property="Background" Value="{DynamicResource Autonogrammer.Color.SurfaceRaised}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Autonogrammer.Color.Border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Autonogrammer.Radius.Lg}" />
+    <Setter Property="Padding" Value="{DynamicResource Autonogrammer.Space.Lg}" />
   </Style>
 
 </Styles>

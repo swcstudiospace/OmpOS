@@ -35,6 +35,7 @@
     <!-- The shared control library: buttons, inputs, tabs, rows, menus, chips, the focus rule and the reduced-motion overrides. -->
     <StyleInclude Source="avares://Autonogrammer.Native.Views/Themes/AutonogrammerControls.axaml" />
     <StyleInclude Source="avares://Autonogrammer.Native.Views/Themes/MotionStyles.axaml" />
+    <StyleInclude Source="avares://Autonogrammer.Native.Views/Views/Shell/SurfaceStyles.axaml" />
   </Application.Styles>
 
 </Application>

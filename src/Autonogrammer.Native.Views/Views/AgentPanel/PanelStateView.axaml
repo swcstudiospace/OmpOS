@@ -11,11 +11,7 @@
 
   <!-- The thread block of the panel states Loading and Error (46-UI-SPEC, States; spec 4.8). Empty and Ready draw nothing: with no session
        selected the Code landing takes the place of the empty state. Each state is one centred column of at most 420 px with 12 px gaps. -->
-  <StackPanel Margin="16"
-              MaxWidth="420"
-              HorizontalAlignment="Center"
-              VerticalAlignment="Center"
-              Spacing="{DynamicResource Autonogrammer.Gap.Cozy}">
+  <StackPanel Classes="shell-state">
 
     <!-- Panel error: a failed catalog load. Assertive, because the user has to act. -->
     <Border x:Name="PanelError"
@@ -56,6 +52,7 @@
 
     <!-- Loading: static text, never a spinner. -->
     <Border x:Name="LoadingBlock"
+            Classes="shell-state-loading"
             IsVisible="False"
             HorizontalAlignment="Center">
       <StackPanel Spacing="{DynamicResource Autonogrammer.Gap.Sm}">

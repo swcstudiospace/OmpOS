@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:panel="clr-namespace:Autonogrammer.Presentation.AgentPanel;assembly=Autonogrammer.Presentation"
              x:Class="Autonogrammer.Native.Views.ConversationSearchView"
+             Classes="motion-dialog"
              AutomationProperties.Name="{x:Static panel:ConversationSearchCopy.DialogName}"
              IsVisible="False">
 
@@ -14,7 +15,8 @@
   </UserControl.Styles>
 
   <!-- The conversation search overlay of the Agents rail (Cmd/Ctrl+K): a query box over a list of the conversations whose title or messages match, each with a snippet of the
-       first match. The count line is the live region. The overlay has no animation, so reduced motion needs no class here. -->
+       first match. The count line is the live region. The overlay arrives on the catalogue's dialog transition (the view settles it in when it opens); the catalogue's
+       reduced-motion override empties that transition, so under reduced motion the overlay simply appears. -->
   <Border Classes="card"
           Padding="8">
     <Grid RowDefinitions="Auto,Auto,Auto,Auto"

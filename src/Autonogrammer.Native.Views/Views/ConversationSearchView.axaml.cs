@@ -4,6 +4,8 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 namespace Autonogrammer.Native.Views;
@@ -124,10 +126,25 @@ internal partial class ConversationSearchView : UserControl
 
         if (open && !_wasOpen)
         {
+            SettleIn();
             QueryInput.FocusWhenReady();
         }
 
         _wasOpen = open;
+    }
+
+    // The palette arrives on the catalogue's dialog transition (Phase 83-02): it starts faded and a touch small, and
+    // the posted restore lets the motion-dialog transitions settle it to rest. Under reduced motion the catalogue's
+    // override empties those transitions, so the same two values land at once and the palette simply appears.
+    private void SettleIn()
+    {
+        Opacity = 0;
+        RenderTransform = new ScaleTransform(0.98, 0.98);
+        Dispatcher.UIThread.Post(() =>
+        {
+            Opacity = 1;
+            RenderTransform = new ScaleTransform(1, 1);
+        });
     }
 
     private void OnQueryPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)

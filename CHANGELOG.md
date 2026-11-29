@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+## [0.20.34] - 2026-11-30
+
+### Changed
+
+- Theme activation and Shell polish (Phase 83-02): the desktop application markup no longer hardcodes the Light theme variant - the head applies the saved `ThemePreference` (Light, Dark or System) when it opens the window and live when the saved choice changes, so a saved Dark is what the first frame shows; the saved default stays Light. The Shell chrome (top bar, workspace label, rail and its footer, thread, tool header) is styled from the tokens by the shell sheet `Views/Shell/SurfaceStyles.axaml`, now included by both heads, and the panel loading state is a designed raised card beside the error banner. Swapped panes (Kanban board, Agents view, tools, thread) fade in on the catalogue's pane transition and the conversation search palette settles in on the dialog transition, both emptied under reduced motion. Pinned by `ShellThemeMotionTests` plus the updated theme-default contract tests.
 ## [0.20.33] - 2026-11-30
 
 ### Added
@@ -740,6 +745,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.31]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.30...v0.20.31
 [0.20.32]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.31...v0.20.32
 [0.20.33]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.32...v0.20.33
+[0.20.34]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.33...v0.20.34
 [0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
 [0.20.17]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.16...v0.20.17
 [0.20.16]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.15...v0.20.16
