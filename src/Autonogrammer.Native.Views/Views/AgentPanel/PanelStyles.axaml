@@ -43,7 +43,7 @@
   <!-- The Running glyph pulses only while motion is full: the view adds the class in code and never adds it under reduced motion. -->
   <Style Selector="Path.running-pulse">
     <Style.Animations>
-      <Animation Duration="0:0:1.2" IterationCount="INFINITE">
+      <Animation Duration="{DynamicResource Autonogrammer.Motion.Duration.RunningPulse}" IterationCount="INFINITE">
         <KeyFrame Cue="0%">
           <Setter Property="Opacity" Value="1" />
         </KeyFrame>
