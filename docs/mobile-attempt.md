@@ -41,9 +41,9 @@ pattern), `docs/runbooks/android-ios-terminals.md`, `.planning/phases/24-ios-and
 
 ### Outcome
 
-Artifact (host-local, NOT committed): `/tmp/android-publish/com.swcstudiospace.ompos-Signed.apk`,
-40.4 MiB (41 MiB on disk). Also produced alongside: `com.swcstudiospace.ompos.aab` (40.3 MiB,
-unsigned bundle) and `com.swcstudiospace.ompos-Signed.aab` (40.4 MiB).
+Artifact (host-local, NOT committed): `/tmp/android-publish/com.swcstudiospace.autonogrammer-Signed.apk`,
+40.4 MiB (41 MiB on disk). Also produced alongside: `com.swcstudiospace.autonogrammer.aab` (40.3 MiB,
+unsigned bundle) and `com.swcstudiospace.autonogrammer-Signed.aab` (40.4 MiB).
 `build-tools/36.0.0/apksigner verify` — exit 0, `Signer #1 certificate DN: CN=Android Debug, O=Android, C=US`.
 
 Meaning: an installable-on-device/emulator APK exists, but it is DEBUG-signed. It is NOT a
@@ -51,8 +51,8 @@ release artifact: Play Store upload and production distribution require a releas
 
 ### What unblocks a real release APK/AAB (owner decisions + secrets)
 
-1. Owner decision: where the release keystore lives and who holds it (new keystore vs existing
-   `com.swcstudiospace.ompos` app-signing key; Play App Signing enrollment or not).
+1. Owner decision: where the release keystore lives and who holds it (new keystore vs the existing
+   app-signing key already registered for this app, if any; Play App Signing enrollment or not).
 2. CI secrets (never in the repo): `ANDROID_KEYSTORE_BASE64` (or a keystore file secret),
    `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, passed as
    `/p:AndroidKeyStore=true /p:AndroidSigningKeyStore=<path> /p:AndroidSigningKeyAlias=…`
