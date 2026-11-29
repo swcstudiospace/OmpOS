@@ -17,6 +17,10 @@ internal interface IProviderCardHost
     /// <param name="card">The card whose provider is to be edited.</param>
     void EditRequested(ProviderCardModel card);
 
+    /// <summary>Starts the engine sign-in for an OAuth-only catalogue listing.</summary>
+    /// <param name="card">The card whose provider is to be signed in.</param>
+    void RequestSignIn(ProviderListingCardModel card);
+
     /// <summary>Puts text in the live region.</summary>
     /// <param name="text">The text.</param>
     void Announce(string text);

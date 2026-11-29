@@ -117,6 +117,21 @@ public sealed class ProviderListingCardModel : ObservableModel
     /// <summary>Gets the sentence for a sign-in listing, or null.</summary>
     public string? SignInText => IsSignInOnly ? ProviderListingCopy.SignInText(_listing.LoginCommand!) : null;
 
+    /// <summary>Gets the engine sign-in command, or null when the listing is not sign-in only.</summary>
+    internal string? LoginCommand => IsSignInOnly ? _listing.LoginCommand : null;
+
+    /// <summary>Gets a value indicating whether the card offers engine sign-in.</summary>
+    public bool CanSignIn => IsSignInOnly;
+
+    /// <summary>Asks the host to start the engine sign-in. Nothing happens unless the listing is sign-in only.</summary>
+    public void BeginSignIn()
+    {
+        if (CanSignIn)
+        {
+            _host.RequestSignIn(this);
+        }
+    }
+
     /// <summary>Gets a value indicating whether the listing is a coding plan with terms.</summary>
     public bool HasPlan => _listing.Plan is not null;
 
