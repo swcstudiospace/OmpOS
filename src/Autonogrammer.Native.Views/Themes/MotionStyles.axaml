@@ -1,0 +1,129 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- The central transition catalogue (Phase 83-01). Surfaces add one of these classes; the durations and easings come only
+       from the Autonogrammer.Motion.* tokens in AutonogrammerTokens.axaml, so no surface hand-rolls a timing. Motion never
+       blocks input and never carries meaning alone: every class here only interpolates a property a surface already changes.
+       Easings are read with DynamicResource, not StaticResource: this file is compiled into the views assembly, where a
+       StaticResource cannot see the tokens the head merges at application level. Reduced motion: the overrides at the bottom of this file empty every transition when an ancestor carries the
+       reduced-motion class (the window, or the main view on a head with no window). The one keyframe entry (motion-stream)
+       follows the skeleton-pulse precedent instead: a view adds that class only while motion is full. -->
+
+  <!-- Pane enter/exit: a pane that fades or slides as it opens, closes or is swapped. -->
+  <Style Selector=":is(Control).motion-pane">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity"
+                          Duration="{DynamicResource Autonogrammer.Motion.Duration.Normal}"
+                          Easing="{DynamicResource Autonogrammer.Motion.Easing.EaseOut}" />
+        <TransformOperationsTransition Property="RenderTransform"
+                                       Duration="{DynamicResource Autonogrammer.Motion.Duration.Normal}"
+                                       Easing="{DynamicResource Autonogrammer.Motion.Easing.EaseOut}" />
+      </Transitions>
+    </Setter>
+  </Style>
+
+  <!-- Selection: the fill of a row, tab or chip as the selection moves. TemplatedControl because Background and
+       BorderBrush live there (and on Border, whose surfaces use motion-card for their fades). -->
+  <Style Selector=":is(TemplatedControl).motion-selection">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background"
+                         Duration="{DynamicResource Autonogrammer.Motion.Duration.Fast}"
+                         Easing="{DynamicResource Autonogrammer.Motion.Easing.EaseOut}" />
+        <BrushTransition Property="BorderBrush"
+                         Duration="{DynamicResource Autonogrammer.Motion.Duration.Fast}"
+                         Easing="{DynamicResource Autonogrammer.Motion.Easing.EaseOut}" />
+      </Transitions>
+    </Setter>
+  </Style>
+
+  <!-- Card move: a card gliding to a new place (a transform the surface sets), with its fade. -->
+  <Style Selector=":is(Control).motion-card">
+    <Setter Property="Transitions">
+      <Transitions>
+        <TransformOperationsTransition Property="RenderTransform"
+                                       Duration="{DynamicResource Autonogrammer.Motion.Duration.Normal}"
+                                       Easing="{DynamicResource Autonogrammer.Motion.Easing.EaseInOut}" />
+        <DoubleTransition Property="Opacity"
+                          Duration="{DynamicResource Autonogrammer.Motion.Duration.Normal}"
+                          Easing="{DynamicResource Autonogrammer.Motion.Easing.EaseOut}" />
+      </Transitions>
+    </Setter>
+  </Style>
+
+  <!-- Expand/collapse: a region whose height opens or closes. -->
+  <Style Selector=":is(Control).motion-expand">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Height"
+                          Duration="{DynamicResource Autonogrammer.Motion.Duration.Normal}"
+                          Easing="{DynamicResource Autonogrammer.Motion.Easing.EaseInOut}" />
+        <DoubleTransition Property="Opacity"
+                          Duration="{DynamicResource Autonogrammer.Motion.Duration.Fast}"
+                          Easing="{DynamicResource Autonogrammer.Motion.Easing.EaseOut}" />
+      </Transitions>
+    </Setter>
+  </Style>
+
+  <!-- Dialog: a dialog or popup surface fading in, settling from a 0.98 scale the surface sets as its resting transform. -->
+  <Style Selector=":is(Control).motion-dialog">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity"
+                          Duration="{DynamicResource Autonogrammer.Motion.Duration.Fast}"
+                          Easing="{DynamicResource Autonogrammer.Motion.Easing.EaseOut}" />
+        <TransformOperationsTransition Property="RenderTransform"
+                                       Duration="{DynamicResource Autonogrammer.Motion.Duration.Normal}"
+                                       Easing="{DynamicResource Autonogrammer.Motion.Easing.EaseOut}" />
+      </Transitions>
+    </Setter>
+  </Style>
+
+  <!-- Streaming appearance: a streamed item fading in as it arrives. A keyframe animation, not a transition: the view adds
+       this class only while motion is full (the skeleton-pulse precedent in KanbanStyles), so under reduced motion the class
+       is never present and the item simply appears. -->
+  <Style Selector=":is(Control).motion-stream">
+    <Style.Animations>
+      <Animation Duration="{DynamicResource Autonogrammer.Motion.Duration.Normal}"
+                 Easing="{DynamicResource Autonogrammer.Motion.Easing.EaseOut}"
+                 IterationCount="1"
+                 FillMode="Forward">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- ===== Reduced motion: every catalogue transition is removed when an ancestor carries the class. ===== -->
+  <Style Selector=".reduced-motion :is(Control).motion-pane">
+    <Setter Property="Transitions">
+      <Transitions />
+    </Setter>
+  </Style>
+  <Style Selector=".reduced-motion :is(TemplatedControl).motion-selection">
+    <Setter Property="Transitions">
+      <Transitions />
+    </Setter>
+  </Style>
+  <Style Selector=".reduced-motion :is(Control).motion-card">
+    <Setter Property="Transitions">
+      <Transitions />
+    </Setter>
+  </Style>
+  <Style Selector=".reduced-motion :is(Control).motion-expand">
+    <Setter Property="Transitions">
+      <Transitions />
+    </Setter>
+  </Style>
+  <Style Selector=".reduced-motion :is(Control).motion-dialog">
+    <Setter Property="Transitions">
+      <Transitions />
+    </Setter>
+  </Style>
+
+</Styles>

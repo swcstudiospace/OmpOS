@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
   <!-- Colour roles (20-UI-SPEC.md, Color; docs/plans/ui-parity/cursor-agents-window-parity.md, 2.1). Each role has a Light and a
        Dark value; Avalonia selects the set for the active theme variant. ThemeContrastTests classifies each role by its use and
@@ -418,6 +419,18 @@
       <Thickness x:Key="ListBoxItemPadding">8,4</Thickness>
       <x:Double x:Key="CheckBoxMinHeight">32</x:Double>
       <x:Double x:Key="RadioButtonMinHeight">24</x:Double>
+
+      <!-- Motion (Phase 83-01): the duration and easing scale every transition and animation in the app reads. The values are
+           identical in Light and Dark (motion does not change with the colour variant); they are declared per variant so a
+           DynamicResource lookup succeeds under either variant, like every other token family in this dictionary. -->
+      <sys:TimeSpan x:Key="Autonogrammer.Motion.Duration.Fast">0:0:0.100</sys:TimeSpan>
+      <sys:TimeSpan x:Key="Autonogrammer.Motion.Duration.Normal">0:0:0.200</sys:TimeSpan>
+      <sys:TimeSpan x:Key="Autonogrammer.Motion.Duration.Slow">0:0:0.320</sys:TimeSpan>
+      <sys:TimeSpan x:Key="Autonogrammer.Motion.Duration.SkeletonPulse">0:0:1.6</sys:TimeSpan>
+      <sys:TimeSpan x:Key="Autonogrammer.Motion.Duration.RunningPulse">0:0:1.2</sys:TimeSpan>
+      <CubicEaseOut x:Key="Autonogrammer.Motion.Easing.EaseOut" />
+      <CubicEaseInOut x:Key="Autonogrammer.Motion.Easing.EaseInOut" />
+      <LinearEasing x:Key="Autonogrammer.Motion.Easing.Linear" />
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Dark">
@@ -827,6 +840,18 @@
       <Thickness x:Key="ListBoxItemPadding">8,4</Thickness>
       <x:Double x:Key="CheckBoxMinHeight">32</x:Double>
       <x:Double x:Key="RadioButtonMinHeight">24</x:Double>
+
+      <!-- Motion (Phase 83-01): the duration and easing scale every transition and animation in the app reads. The values are
+           identical in Light and Dark (motion does not change with the colour variant); they are declared per variant so a
+           DynamicResource lookup succeeds under either variant, like every other token family in this dictionary. -->
+      <sys:TimeSpan x:Key="Autonogrammer.Motion.Duration.Fast">0:0:0.100</sys:TimeSpan>
+      <sys:TimeSpan x:Key="Autonogrammer.Motion.Duration.Normal">0:0:0.200</sys:TimeSpan>
+      <sys:TimeSpan x:Key="Autonogrammer.Motion.Duration.Slow">0:0:0.320</sys:TimeSpan>
+      <sys:TimeSpan x:Key="Autonogrammer.Motion.Duration.SkeletonPulse">0:0:1.6</sys:TimeSpan>
+      <sys:TimeSpan x:Key="Autonogrammer.Motion.Duration.RunningPulse">0:0:1.2</sys:TimeSpan>
+      <CubicEaseOut x:Key="Autonogrammer.Motion.Easing.EaseOut" />
+      <CubicEaseInOut x:Key="Autonogrammer.Motion.Easing.EaseInOut" />
+      <LinearEasing x:Key="Autonogrammer.Motion.Easing.Linear" />
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 
