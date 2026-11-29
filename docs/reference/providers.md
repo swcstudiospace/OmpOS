@@ -6,7 +6,7 @@ The Settings > Models page lists 136 providers, aggregators, coding plans and lo
 
 Status: **Verified** = a vendor page showing the base URL and the auth scheme was opened. **Partial** = some fact comes from a search excerpt, a third-party page or an inference. **Unverified** = no usable vendor page: verify before use.
 
-Rows: 49 verified, 52 partial, 35 unverified.
+Rows: 49 verified, 53 partial, 34 unverified.
 
 ## Europe
 
@@ -126,7 +126,6 @@ Rows: 49 verified, 52 partial, 35 unverified.
 | [GitLab Duo CLI](https://docs.gitlab.com/user/gitlab_duo_cli/reference/) (`gitlab-duo`) | - | omp login `None` | omp sign-in (`GITLAB_TOKEN`) | `gitlab-duo` | Unverified (verify before use) (2026-11-18) |
 | [GitLab Duo Agent Platform](https://docs.gitlab.com/user/duo_agent_platform/agents/external/) (`gitlab-duo-agent`) | - | omp login `None` | omp sign-in (`GITLAB_TOKEN`) | `gitlab-duo-agent` | Unverified (verify before use) (2026-11-18) |
 | [GMI Cloud](https://docs.gmicloud.ai/api-reference/introduction) (`gmi-cloud`) | - | omp login `None` | omp sign-in (`GMI_API_KEY`) | `gmi-cloud` | Unverified (verify before use) (2026-11-18) |
-| [Muse Code](https://dev.meta.ai/docs/muse-code/auth) (`muse-code`) | - | omp login `None` | omp sign-in | `muse-code` | Unverified (verify before use) (2026-11-18) |
 | [OpenCode Go](https://opencode.ai/docs/console/go) (`opencode-go`) | - | omp login `None` | omp sign-in (`OPENCODE_API_KEY`) | `opencode-go` | Unverified (verify before use) (2026-11-18) |
 | [OpenCode Console (pay-as-you-go; formerly OpenCode Zen)](https://opencode.ai/docs/console/harnesses) (`opencode-zen`) | - | omp login `None` | omp sign-in (`OPENCODE_API_KEY`) | `opencode-zen` | Unverified (verify before use) (2026-11-18) |
 | [Sakana Fugu](https://github.com/SakanaAI/fugu) (`sakana`) | - | omp login `None` | omp sign-in (`SAKANA_API_KEY`) | `sakana` | Unverified (verify before use) (2026-11-18) |
@@ -156,6 +155,7 @@ Rows: 49 verified, 52 partial, 35 unverified.
 | [Google Antigravity](https://antigravity.google/pricing) (`google-antigravity`) | US | omp login `/login google-antigravity` | omp sign-in | Verified (2026-10-27) |
 | [SuperGrok login](https://docs.x.ai/x-subscription/overview) (`xai-oauth`) | US | omp login `/login xai-oauth` | omp sign-in | Partial (2026-10-27) |
 | [GitHub Copilot](https://docs.github.com/en/copilot/get-started/plans) (`github-copilot`) | US | omp login `/login github-copilot` | omp sign-in | Verified (2026-10-27) |
+| [Muse Code](https://dev.meta.ai/docs/muse-code/auth) (`muse-code`) | - | omp login `/login muse-code` | omp sign-in | Partial (2026-11-29) |
 
 #### ChatGPT sign-in for Codex (`openai-codex`)
 
@@ -212,6 +212,16 @@ Rows: 49 verified, 52 partial, 35 unverified.
 - Note: Credential is the omp OAuth device login (or COPILOT_GITHUB_TOKEN). omp catalogue: https://api.githubcopilot.com. Credits cost $0.01 beyond the pool.
 - Source: https://docs.github.com/en/copilot/get-started/plans
 
+#### Muse Code (`muse-code`)
+
+- Rule: Flat monthly subscription via Meta account; no API key. Five-hour and weekly allowances; monthly billing; cancel keeps access to end of cycle, revocation (non-payment, policy, account loss) ends it immediately.
+- Terms: separate key from the pay-as-you-go key; cloud agents use pay-as-you-go keys.
+- Tiers: Everyday Usage: price unverified (10-50 prompts per 5 hours plus weekly allowance; Ember, Spark, Wonder and image models; voice; web search); High Usage: price unverified (5x Everyday Usage allowances); Power Usage: price unverified (20x Everyday Usage allowances; Wonder Full; early access; higher uploads); Maximum Usage: price unverified (80x Everyday Usage allowances)
+- Plan page: https://dev.meta.ai/docs/muse-code/subscriptions
+- Rule source: https://dev.meta.ai/docs/muse-code/subscriptions
+- Note: Plan tiers/quotas per vendor subscriptions page 2026-11-29 (prices unpublished; region unconfirmed). Models from live omp 19.3.0 vs pin 18.12.x. OAuth via /login muse-code only.
+- Source: https://dev.meta.ai/docs/muse-code/subscriptions
+
 ### Notes (United States and Canada)
 
 - `openai`: Key page https://platform.openai.com/api-keys not verified (answered 403 on 2026-10-22).
@@ -251,7 +261,6 @@ Rows: 49 verified, 52 partial, 35 unverified.
 - `gmi-cloud`: Verify before use: Omp-native: omp owns the endpoints; the key goes to omp by provider id. Region is not confirmed by the vendor page.
 - `kilo`: Verify before use: Omp-native: omp owns the endpoints; the key goes to omp by provider id. Region is not confirmed by the vendor page.
 - `litellm`: Verify before use: Omp-native: omp owns the endpoints; the key goes to omp by provider id. Region is not confirmed by the vendor page.
-- `muse-code`: Verify before use: Vendor describes a subscription plan; plan terms are not verified in this catalogue, so the row is listed as api. Region is not confirmed by the vendor page.
 - `opencode-go`: Verify before use: Vendor describes a subscription plan; plan terms are not verified in this catalogue, so the row is listed as api. Region is not confirmed by the vendor page.
 - `opencode-zen`: Verify before use: Omp-native: omp owns the endpoints; the key goes to omp by provider id. Region is not confirmed by the vendor page.
 - `sakana`: Verify before use: Omp-native: omp owns the endpoints; the key goes to omp by provider id. Region is not confirmed by the vendor page.

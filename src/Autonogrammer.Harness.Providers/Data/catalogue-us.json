@@ -1946,11 +1946,11 @@
       "sourceUrl": "https://dev.meta.ai/docs/muse-code/subscriptions",
       "status": "partial",
       "statusDate": "2026-11-29",
-      "note": "Model list captured from live omp 19.3.0 (repo pins 18.12.x — recheck on bump); plan tiers, prices and region unverified [INFERENCE]. OAuth via /login muse-code only; no API key.",
+      "note": "Plan tiers/quotas per vendor subscriptions page 2026-11-29 (prices unpublished; region unconfirmed). Models from live omp 19.3.0 vs pin 18.12.x. OAuth via /login muse-code only.",
       "loginCommand": "/login muse-code",
       "plan": {
-        "ruleText": "OAuth membership sign-in via Meta account; no API key. Tiers, prices and quota unverified.",
-        "ruleSourceUrl": null,
+        "ruleText": "Flat monthly subscription via Meta account; no API key. Five-hour and weekly allowances; monthly billing; cancel keeps access to end of cycle, revocation (non-payment, policy, account loss) ends it immediately.",
+        "ruleSourceUrl": "https://dev.meta.ai/docs/muse-code/subscriptions",
         "interactiveOnly": false,
         "cloudDefaultPayAsYouGo": true,
         "separateKey": true,
@@ -1958,10 +1958,28 @@
         "validityDays": null,
         "tiers": [
           {
-            "name": "OAuth membership",
+            "name": "Everyday Usage",
             "priceText": "price unverified",
             "priceVerified": false,
-            "quotaText": null
+            "quotaText": "10-50 prompts per 5 hours plus weekly allowance; Ember, Spark, Wonder and image models; voice; web search"
+          },
+          {
+            "name": "High Usage",
+            "priceText": "price unverified",
+            "priceVerified": false,
+            "quotaText": "5x Everyday Usage allowances"
+          },
+          {
+            "name": "Power Usage",
+            "priceText": "price unverified",
+            "priceVerified": false,
+            "quotaText": "20x Everyday Usage allowances; Wonder Full; early access; higher uploads"
+          },
+          {
+            "name": "Maximum Usage",
+            "priceText": "price unverified",
+            "priceVerified": false,
+            "quotaText": "80x Everyday Usage allowances"
           }
         ],
         "listedTools": []
