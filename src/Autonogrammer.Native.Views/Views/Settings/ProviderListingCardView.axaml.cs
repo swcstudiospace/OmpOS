@@ -7,7 +7,7 @@ namespace Autonogrammer.Native.Views.Settings;
 /// <summary>
 /// One provider listing card of the Models page: the provider, its region, kind, country and the vendor's residency statement, its
 /// status with the "verify before use" mark, the plan terms of a coding plan, and the setup form with the masked, write-only key field.
-/// The <see cref="ProviderListingCardModel"/> decides what is possible; this view only draws it and forwards the three clicks.
+/// The <see cref="ProviderListingCardModel"/> decides what is possible; this view only draws it and forwards the four clicks.
 /// </summary>
 /// <remarks>The typed key lives only in the card's <see cref="ApiKeyDraft"/>. No name, tooltip or message the card draws contains it.</remarks>
 internal partial class ProviderListingCardView : UserControl
@@ -23,6 +23,9 @@ internal partial class ProviderListingCardView : UserControl
 
     /// <summary>Gets the Set up button.</summary>
     internal Button Setup => SetupButton;
+
+    /// <summary>Gets the Sign in button.</summary>
+    internal Button SignIn => SignInButton;
 
     /// <summary>Gets the Add provider button of the form.</summary>
     internal Button Add => AddButton;
@@ -49,6 +52,8 @@ internal partial class ProviderListingCardView : UserControl
     internal TextBlock KeyDisabled => KeyDisabledLine;
 
     private void OnSetupClick(object? sender, RoutedEventArgs e) => Card?.BeginSetup();
+
+    private void OnSignInClick(object? sender, RoutedEventArgs e) => Card?.BeginSignIn();
 
     private void OnAddClick(object? sender, RoutedEventArgs e)
     {

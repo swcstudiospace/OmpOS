@@ -126,6 +126,29 @@ public sealed class ModelsListingViewTests
         }, ct).ConfigureAwait(true);
     }
 
+    /// <summary>A sign-in listing offers Sign in; clicking it asks the host to start the engine login, with no key field involved.</summary>
+    [Fact]
+    public async Task ClickingSignInAsksTheHostToStartTheEngineLogin()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var session = TestAppBuilder.StartSession();
+        await session.RunAsync(async () =>
+        {
+            using var fixture = await SettingsFixture.OpenAsync(ct, WithListings).ConfigureAwait(true);
+            var view = (ModelsPageView)fixture.Show(SettingsSection.Models);
+
+            var card = Listing(view, "anthropic-subscription");
+            card.SignIn.IsEffectivelyVisible.ShouldBeTrue();
+            AutomationProperties.GetName(card.SignIn).ShouldBe(ProviderListingCopy.SignInActionName("Claude Pro / Max login"));
+            SignInRequestedEventArgs? asked = null;
+            view.Models!.SignInRequested += (_, request) => asked = request;
+            SettingsTree.Click(fixture.Window, card.SignIn);
+            asked.ShouldNotBeNull();
+            asked.LoginCommand.ShouldBe("/login anthropic");
+            asked.ProviderId.ShouldBe("anthropic-subscription");
+        }, ct).ConfigureAwait(true);
+    }
+
     /// <summary>Set up opens a form with a masked key entry; saving hands the key to omp once, empties the entry and leaves the key in no control or name.</summary>
     [Fact]
     public async Task SettingUpAnOmpNativeProviderHandsTheKeyToOmpAndLeavesNoTrace()

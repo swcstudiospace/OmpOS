@@ -47,6 +47,16 @@ internal partial class TerminalPanelView : UserControl
         Refresh();
     }
 
+    /// <summary>Prefills the command box, for example with an engine sign-in command from Settings. Nothing runs:
+    /// the user still proposes and approves the command through the gate.</summary>
+    /// <param name="command">The command text to suggest.</param>
+    public void SuggestCommand(string command)
+    {
+        ArgumentNullException.ThrowIfNull(command);
+        CommandInput.Text = command;
+        CommandInput.Focus();
+    }
+
     // The terminal control is not styled by the variant: its colours are values, so they are read again whenever the variant changes.
     private void OnThemeVariantChanged(object? sender, EventArgs e)
     {

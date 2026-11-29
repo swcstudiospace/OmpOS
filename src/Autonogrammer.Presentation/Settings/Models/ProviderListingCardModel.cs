@@ -117,6 +117,9 @@ public sealed class ProviderListingCardModel : ObservableModel
     /// <summary>Gets the sentence for a sign-in listing, or null.</summary>
     public string? SignInText => IsSignInOnly ? ProviderListingCopy.SignInText(_listing.LoginCommand!) : null;
 
+    /// <summary>Gets the accessible name of the action that starts sign-in.</summary>
+    public string SignInActionName => ProviderListingCopy.SignInActionName(_listing.DisplayName);
+
     /// <summary>Gets the engine sign-in command, or null when the listing is not sign-in only.</summary>
     internal string? LoginCommand => IsSignInOnly ? _listing.LoginCommand : null;
 

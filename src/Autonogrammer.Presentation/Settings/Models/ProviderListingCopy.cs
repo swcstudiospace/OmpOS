@@ -73,6 +73,9 @@ public static class ProviderListingCopy
     /// <summary>The text of the action that opens the setup form of a listing.</summary>
     public const string SetupActionLabel = "Set up";
 
+    /// <summary>The text of the action that starts an engine sign-in.</summary>
+    public const string SignInActionLabel = "Sign in";
+
     /// <summary>The text of the action that closes the setup form.</summary>
     public const string CancelActionLabel = "Cancel";
 

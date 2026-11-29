@@ -5,6 +5,7 @@ using Autonogrammer.Native.Views.Shell;
 using Autonogrammer.Presentation;
 using Autonogrammer.Presentation.Cloud;
 using Autonogrammer.Presentation.Settings;
+using Autonogrammer.Presentation.Settings.Models;
 using Autonogrammer.Workspace;
 using Avalonia;
 using Avalonia.Controls;
@@ -188,6 +189,7 @@ internal sealed class HeadSettings : IAsyncDisposable
         }
 
         _main = main;
+        _windowOptions.ModelsPageFactory = WithSignInForwarding(_windowOptions.ModelsPageFactory, OnModelsSignInRequested);
         _owner = owner;
         _links.Owner = owner;
         main.TerminalSettingsProvider = () => AgentsSettingsSource.ToTerminalSettings(Store);
@@ -248,6 +250,32 @@ internal sealed class HeadSettings : IAsyncDisposable
     }
 
     private void OnSettingsRequested(object? sender, EventArgs e) => _ = OpenAsync((e as SettingsRequestedEventArgs)?.Section);
+
+    /// <summary>Wraps the Models page factory so sign-in requests open the main terminal with the login command.
+    /// The wrapper is static so page creation stays independent of head lifetime; the handler runs on the head.</summary>
+    private static Func<Autonogrammer.Presentation.Settings.ISettingsPage>? WithSignInForwarding(
+        Func<Autonogrammer.Presentation.Settings.ISettingsPage>? factory,
+        EventHandler<SignInRequestedEventArgs> onSignInRequested)
+    {
+        ArgumentNullException.ThrowIfNull(onSignInRequested);
+        if (factory is null)
+        {
+            return null;
+        }
+
+        return () =>
+        {
+            var page = factory();
+            if (page is ModelsSettingsPage models)
+            {
+                models.SignInRequested += onSignInRequested;
+            }
+
+            return page;
+        };
+    }
+
+    private void OnModelsSignInRequested(object? sender, SignInRequestedEventArgs e) => _main?.OpenTerminal(e.LoginCommand);
 
     private void OnCloudAgentOpenRequested(object? sender, CloudAgentOpenEventArgs e) => CloudAgentOpenRequested?.Invoke(this, e);
 
