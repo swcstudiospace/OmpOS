@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+## [0.20.31] - 2026-11-29
+
+### Added
+
+- Unified wallet authentication (AuthFirst lane): `SignInCoordinator.SignInWithWalletAsync` validates the EVM message/signature pair before session switch, account switching replaces the in-memory and persisted session under the cross-process guard, offline wallet attempts keep non-secret state for retry, and permission-denied stores still sign in in memory. Covered by `UnifiedAuthTests` (227 Accounts tests green).
 ## [0.20.30] - 2026-11-29
 
 ### Added
@@ -722,6 +727,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.28]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.27...v0.20.28
 [0.20.29]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.28...v0.20.29
 [0.20.30]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.29...v0.20.30
+[0.20.31]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.30...v0.20.31
 [0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
 [0.20.17]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.16...v0.20.17
 [0.20.16]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.15...v0.20.16
