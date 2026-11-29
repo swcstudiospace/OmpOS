@@ -539,11 +539,17 @@ internal sealed partial class ModelsSettingsSource : IModelsSettingsSource, IDis
             .Concat(listedOrder.Where(static id => BuiltInProviders.FindLocalRuntime(id) is null))
             .Where(id => !managedIds.Contains(id))
             .Distinct(StringComparer.Ordinal);
+        // omp resolves an unset variable name as a literal key for models.yml env providers, so a listing alone is not
+        // proof for an env-keyed provider whose variable this process cannot see: ask omp instead of assuming Present.
+        var envById = CatalogueRows.All
+            .Where(static row => row.ApiKeyEnv is not null)
+            .ToDictionary(static row => row.Id, static row => row.ApiKeyEnv!, StringComparer.Ordinal);
         foreach (var id in shown)
         {
-            // engine lists only the models of providers it holds a credential for, so a provider in a complete listing needs no question.
-            if (listing.IsComplete && listedOrder.Contains(id, StringComparer.Ordinal))
+            if (listing.IsComplete && listedOrder.Contains(id, StringComparer.Ordinal) && IsEnvSatisfied(envById, id))
             {
+                // engine lists only the models of providers it holds a credential for, so a listed provider with no
+                // missing env key needs no question.
                 presence[id] = OmpCredentialPresence.Present;
             }
             else
@@ -559,6 +565,10 @@ internal sealed partial class ModelsSettingsSource : IModelsSettingsSource, IDis
             async (id, token) => presence[id] = await _omp.Credentials.GetPresenceAsync(id, token).ConfigureAwait(false)).ConfigureAwait(false);
         return presence;
     }
+    /// <summary>Tells whether the listing shortcut may claim presence: providers with no known env key always qualify,
+    /// and env-keyed providers qualify only when this process sees the variable set.</summary>
+    private static bool IsEnvSatisfied(Dictionary<string, string> envById, string id) =>
+        !envById.TryGetValue(id, out var variable) || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable(variable));
 
     private async Task<(IReadOnlyList<CustomProviderDefinition> Details, string? Problem)> ReadDetailsAsync(CancellationToken cancellationToken)
     {
