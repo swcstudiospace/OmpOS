@@ -1,13 +1,13 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-11-29T11:07:16Z",
+    "created": "2026-11-29T19:25:03Z",
     "creators": [
       "Tool: generate-sbom.py"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://github.com/swcstudiospace/OmpOS/sbom/0fb7a2411caf3db1f55a88732ecb04f7e9a9ab6fa2c548e8f0bbc6b0c21a0832",
+  "documentNamespace": "https://github.com/swcstudiospace/OmpOS/sbom/141f2457daa0dff71927e2e3c8090af62654139b53ba630c5429b2682c4c74e4",
   "name": "Autonogrammer",
   "packages": [
     {
@@ -2559,6 +2559,23 @@
       "licenseDeclared": "MIT",
       "name": "System.Diagnostics.EventLog",
       "versionInfo": "6.0.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://www.nuget.org/api/v2/package/System.IO.FileSystem.AccessControl/5.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:nuget/System.IO.FileSystem.AccessControl@5.0.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "System.IO.FileSystem.AccessControl",
+      "versionInfo": "5.0.0"
     },
     {
       "SPDXID": "SPDXRef-Package-System.IO.Hashing-10.0.12",
@@ -6813,6 +6830,11 @@
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Native"
     },
     {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Native"
+    },
+    {
       "relatedSpdxElement": "SPDXRef-Package-System.Security.Cryptography.ProtectedData-10.0.13",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Native"
@@ -7033,6 +7055,11 @@
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Web"
     },
     {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Web"
+    },
+    {
       "relatedSpdxElement": "SPDXRef-Package--oh-my-pi-pi-coding-agent-18.18.1",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-services-Autonogrammer.AgentWorker"
@@ -7238,6 +7265,11 @@
       "spdxElementId": "SPDXRef-Project-services-Autonogrammer.Api"
     },
     {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-services-Autonogrammer.Api"
+    },
+    {
       "relatedSpdxElement": "SPDXRef-Package-System.IO.Hashing-10.0.12",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-services-Autonogrammer.Api"
@@ -7288,6 +7320,11 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Accounts"
     },
     {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Accounts"
+    },
+    {
       "relatedSpdxElement": "SPDXRef-Package-Meziantou.Analyzer-3.0.315",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Accounts.Desktop"
@@ -7314,6 +7351,11 @@
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-Microsoft.VisualStudio.Threading.Analyzers-18.12.1",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Accounts.Desktop"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Accounts.Desktop"
     },
@@ -7699,6 +7741,11 @@
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-Microsoft.VisualStudio.Threading.Analyzers-18.12.1",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Dispatch.Desktop"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Dispatch.Desktop"
     },
@@ -8308,6 +8355,11 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.OmpConfig"
     },
     {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.OmpConfig"
+    },
+    {
       "relatedSpdxElement": "SPDXRef-Package-Meziantou.Analyzer-3.0.315",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.OmpLauncher"
@@ -8538,6 +8590,11 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.Secrets"
     },
     {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.Secrets"
+    },
+    {
       "relatedSpdxElement": "SPDXRef-Package-Meziantou.Analyzer-3.0.315",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.Secrets.Os"
@@ -8564,6 +8621,11 @@
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-Microsoft.VisualStudio.Threading.Analyzers-18.12.1",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.Secrets.Os"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.Secrets.Os"
     },
@@ -9408,6 +9470,11 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Accounts.Desktop.Tests"
     },
     {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Accounts.Desktop.Tests"
+    },
+    {
       "relatedSpdxElement": "SPDXRef-Package-System.Management-6.0.1",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Accounts.Desktop.Tests"
@@ -9599,6 +9666,11 @@
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-System.CodeDom-6.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Accounts.Tests"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Accounts.Tests"
     },
@@ -10248,6 +10320,11 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
     },
     {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
+    },
+    {
       "relatedSpdxElement": "SPDXRef-Package-System.IO.Hashing-10.0.12",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
@@ -10889,6 +10966,11 @@
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-System.CodeDom-6.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.ArchitectureTests"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.ArchitectureTests"
     },
@@ -12738,6 +12820,11 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Dispatch.Desktop.Tests"
     },
     {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Dispatch.Desktop.Tests"
+    },
+    {
       "relatedSpdxElement": "SPDXRef-Package-System.Management-6.0.1",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Dispatch.Desktop.Tests"
@@ -16428,22 +16515,17 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.OmpConfig.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Windows.Console.ConPTY-1.24.260710001",
-      "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.OmpConfig.Tests"
-    },
-    {
-      "relatedSpdxElement": "SPDXRef-Package-Porta.Pty-2.2.3",
-      "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.OmpConfig.Tests"
-    },
-    {
       "relatedSpdxElement": "SPDXRef-Package-Shouldly-4.3.0",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.OmpConfig.Tests"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-System.CodeDom-6.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.OmpConfig.Tests"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.OmpConfig.Tests"
     },
@@ -18169,6 +18251,11 @@
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-System.CodeDom-6.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Secrets.Os.Tests"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Secrets.Os.Tests"
     },
@@ -18359,6 +18446,11 @@
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-System.CodeDom-6.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Secrets.Tests"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Secrets.Tests"
     },
@@ -19369,6 +19461,11 @@
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-System.CodeDom-6.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Native.Tests"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Native.Tests"
     },
@@ -21489,6 +21586,11 @@
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-System.CodeDom-6.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Web.Tests"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-System.IO.FileSystem.AccessControl-5.0.0",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Web.Tests"
     },
