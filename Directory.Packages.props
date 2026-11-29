@@ -69,6 +69,8 @@
     <PackageVersion Include="Microsoft.Extensions.Validation" Version="10.0.13" />
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.13" />
     <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="10.0.13" />
+    <!-- FileSystem.AccessControl ends at 5.0.0 upstream (no 6+ line); the API surface is stable since. Do not "upgrade" to a 10.x line. -->
+    <PackageVersion Include="System.IO.FileSystem.AccessControl" Version="5.0.0" />
   </ItemGroup>
   <ItemGroup Label="Analyzers (every project)">
     <GlobalPackageReference Include="Meziantou.Analyzer" Version="3.0.315" />
