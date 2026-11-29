@@ -32,4 +32,13 @@ internal sealed class ModelsSettingsCompositionOptions
 
     /// <summary>Gets the store that keeps the key of each custom provider, or null for the owner-only file below <see cref="StateRoot"/>.</summary>
     public ISecretStore? SecretStore { get; init; }
+
+    /// <summary>Gets the system secret store provider keys are saved to, or null to build the platform store. Ignored when <see cref="SecretStore"/> is set.</summary>
+    public ISecretStore? ProviderOsStore { get; init; }
+
+    /// <summary>Gets whether provider keys were stored before, so the head reads the system store on startup only when true. Ignored when <see cref="SecretStore"/> is set.</summary>
+    public bool ProviderHasStoredKeys { get; init; }
+
+    /// <summary>Gets whether the person consented to the owner-only file fallback for provider keys. Ignored when <see cref="SecretStore"/> is set.</summary>
+    public bool ProviderAllowFileSecretStore { get; init; }
 }
