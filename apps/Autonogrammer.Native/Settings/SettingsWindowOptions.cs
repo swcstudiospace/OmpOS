@@ -27,9 +27,9 @@ internal sealed class SettingsWindowOptions
 
     /// <summary>
     /// Gets how the Models page is built, or null for a window without one. It is called once for each window that opens, so the page
-    /// starts from what omp holds then.
+    /// starts from what omp holds then. Settable (not init-only) so the head can wrap it once at attach time to observe page events.
     /// </summary>
-    public Func<ISettingsPage>? ModelsPageFactory { get; init; }
+    public Func<ISettingsPage>? ModelsPageFactory { get; set; }
 
     /// <summary>Gets the source of the Network page's diagnostics, or null for one over the provider catalogue alone, with no managed provider. A run happens only when the user asks.</summary>
     public INetworkDiagnosticsSource? NetworkSource { get; init; }

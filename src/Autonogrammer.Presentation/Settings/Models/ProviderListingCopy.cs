@@ -73,6 +73,9 @@ public static class ProviderListingCopy
     /// <summary>The text of the action that opens the setup form of a listing.</summary>
     public const string SetupActionLabel = "Set up";
 
+    /// <summary>The text of the action that starts an engine sign-in.</summary>
+    public const string SignInActionLabel = "Sign in";
+
     /// <summary>The text of the action that closes the setup form.</summary>
     public const string CancelActionLabel = "Cancel";
 
@@ -213,7 +216,12 @@ public static class ProviderListingCopy
     /// <param name="command">The sign-in command the engine uses.</param>
     /// <returns>The sentence.</returns>
     public static string SignInText(string command) =>
-        $"Sign in inside the engine with {command}. Autonogrammer never stores this credential and shows no key field for it.";
+        $"Sign in inside the embedded terminal with {command}. Autonogrammer never stores this credential and shows no key field for it.";
+
+    /// <summary>Returns the accessible name of the sign in action.</summary>
+    /// <param name="providerName">The provider's display name.</param>
+    /// <returns>The name.</returns>
+    public static string SignInActionName(string providerName) => $"Sign in to {providerName} in a terminal";
 
     /// <summary>Returns the accessible name of the set up action.</summary>
     /// <param name="providerName">The provider's display name.</param>

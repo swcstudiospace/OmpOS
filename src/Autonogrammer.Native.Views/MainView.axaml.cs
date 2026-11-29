@@ -1484,6 +1484,23 @@ public partial class MainView : UserControl, IDisposable
         TranscriptHost.IsVisible = true;
     }
 
+    /// <summary>Opens the terminal tool and prefills a command without running it. Settings sign-in uses this to place
+    /// an <c>omp login</c> command; proposing and approving it still happens in the terminal.</summary>
+    /// <param name="suggestedCommand">The command text to prefill, or null to only open the terminal.</param>
+    public void OpenTerminal(string? suggestedCommand = null)
+    {
+        if (_terminalTool is not { } tool)
+        {
+            return;
+        }
+
+        tool.Toggle.IsChecked = true;
+        if (suggestedCommand is not null && tool.View is TerminalPanelView view)
+        {
+            view.SuggestCommand(suggestedCommand);
+        }
+    }
+
     private void SetToolChecked(ToolEntry tool, bool isChecked)
     {
         _syncingTools = true;

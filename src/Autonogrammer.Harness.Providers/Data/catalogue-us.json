@@ -1936,7 +1936,7 @@
       "region": "us",
       "country": null,
       "residencyNote": null,
-      "kind": "api",
+      "kind": "codingPlan",
       "ompProviderId": "muse-code",
       "apiKeyEnv": null,
       "routes": [],
@@ -1944,11 +1944,46 @@
       "docsUrl": "https://dev.meta.ai/docs/muse-code/auth",
       "keyPageUrl": null,
       "sourceUrl": "https://dev.meta.ai/docs/muse-code/subscriptions",
-      "status": "unverified",
-      "statusDate": "2026-11-18",
-      "note": "Verify before use: Vendor describes a subscription plan; plan terms are not verified in this catalogue, so the row is listed as api. Region is not confirmed by the vendor page.",
-      "loginCommand": null,
-      "plan": null
+      "status": "partial",
+      "statusDate": "2026-11-29",
+      "note": "Plan tiers/quotas per vendor subscriptions page 2026-11-29 (prices unpublished; region unconfirmed). Models from live omp 19.3.0 vs pin 18.12.x. OAuth via /login muse-code only.",
+      "loginCommand": "/login muse-code",
+      "plan": {
+        "ruleText": "Flat monthly subscription via Meta account; no API key. Five-hour and weekly allowances; monthly billing; cancel keeps access to end of cycle, revocation (non-payment, policy, account loss) ends it immediately.",
+        "ruleSourceUrl": "https://dev.meta.ai/docs/muse-code/subscriptions",
+        "interactiveOnly": false,
+        "cloudDefaultPayAsYouGo": true,
+        "separateKey": true,
+        "planUrl": "https://dev.meta.ai/docs/muse-code/subscriptions",
+        "validityDays": null,
+        "tiers": [
+          {
+            "name": "Everyday Usage",
+            "priceText": "price unverified",
+            "priceVerified": false,
+            "quotaText": "10-50 prompts per 5 hours plus weekly allowance; Ember, Spark, Wonder and image models; voice; web search"
+          },
+          {
+            "name": "High Usage",
+            "priceText": "price unverified",
+            "priceVerified": false,
+            "quotaText": "5x Everyday Usage allowances"
+          },
+          {
+            "name": "Power Usage",
+            "priceText": "price unverified",
+            "priceVerified": false,
+            "quotaText": "20x Everyday Usage allowances; Wonder Full; early access; higher uploads"
+          },
+          {
+            "name": "Maximum Usage",
+            "priceText": "price unverified",
+            "priceVerified": false,
+            "quotaText": "80x Everyday Usage allowances"
+          }
+        ],
+        "listedTools": []
+      }
     },
     {
       "id": "opencode-go",

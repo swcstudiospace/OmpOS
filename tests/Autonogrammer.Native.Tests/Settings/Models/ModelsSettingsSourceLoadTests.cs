@@ -12,6 +12,7 @@ namespace Autonogrammer.Native.Tests.Settings.Models;
 /// through <c>engine token</c> for the providers that are shown, the default model, the templates and the warnings. engine is a shell
 /// script; no real engine, model or network is involved.
 /// </summary>
+[Collection(EnvVarIsolation.Name)]
 public sealed class ModelsSettingsSourceLoadTests
 {
     private static CancellationToken Token => TestContext.Current.CancellationToken;
@@ -20,6 +21,7 @@ public sealed class ModelsSettingsSourceLoadTests
     public async Task ListedProvidersArePresentWithoutAQuestionAndTheOthersAreAskedThroughToken()
     {
         SkipUnlessLinux();
+        using var _ = EnvVarScope.Set(("OPENAI_API_KEY", "test-not-a-key"), ("ANTHROPIC_API_KEY", "test-not-a-key"));
         using var fake = new ModelsFakeOmp();
         fake.SetModels(
             ModelsFakeOmp.Row("openai", "gpt-x"),
@@ -58,6 +60,11 @@ public sealed class ModelsSettingsSourceLoadTests
         snapshot.Warning.ShouldBeNull();
         snapshot.DefaultModel.ShouldBeNull();
 
+        AssertTokenQuestions(fake);
+    }
+
+    private static void AssertTokenQuestions(ModelsFakeOmp fake)
+    {
         var asked = fake.Calls().Where(call => string.Equals(call.Arguments[0], "token", StringComparison.Ordinal)).Select(call => call.Arguments[1]).Order(StringComparer.Ordinal).ToArray();
         asked.ShouldNotContain("openai", StringComparer.Ordinal);
         asked.ShouldNotContain("anthropic", StringComparer.Ordinal);

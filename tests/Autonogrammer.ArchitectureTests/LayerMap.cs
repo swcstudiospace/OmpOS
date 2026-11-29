@@ -102,6 +102,8 @@ internal static class LayerMap
         ("Autonogrammer.Harness.OmpConfig", "Autonogrammer.Harness.Secrets"),
         // intentional: the OmpConfig client writes the provider catalogue's rows into omp's models.yml
         ("Autonogrammer.Harness.OmpConfig", "Autonogrammer.Harness.Providers"),
+        // intentional: the RPC session maps prompt failures through the provider error mapper
+        ("Autonogrammer.Harness.Rpc", "Autonogrammer.Harness.Providers"),
         // intentional: the remote transport speaks ACP and materialises the AgentLoop launch plan on the remote host
         ("Autonogrammer.Harness.Remote", "Autonogrammer.Harness.Acp"),
         ("Autonogrammer.Harness.Remote", "Autonogrammer.Harness.AgentLoop"),

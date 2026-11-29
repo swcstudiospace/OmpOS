@@ -97,7 +97,7 @@ public sealed class ProviderListingCardTests
         var (_, _, card) = await OpenAsync("anthropic-subscription").ConfigureAwait(true);
 
         card.IsSignInOnly.ShouldBeTrue();
-        card.SignInText.ShouldBe("Sign in inside the engine with /login anthropic. Autonogrammer never stores this credential and shows no key field for it.");
+        card.SignInText.ShouldBe("Sign in inside the embedded terminal with /login anthropic. Autonogrammer never stores this credential and shows no key field for it.");
         card.CanSetUp.ShouldBeFalse();
         card.CanBeginSetup.ShouldBeFalse();
         card.TakesKey.ShouldBeFalse();

@@ -308,6 +308,19 @@ public sealed class ModelsSettingsPage : ObservableModel, ISettingsPage, IProvid
         }
     }
 
+    /// <summary>Raised when a sign-in card asks the host to start the engine sign-in in a terminal.</summary>
+    public event EventHandler<SignInRequestedEventArgs>? SignInRequested;
+
+    /// <inheritdoc/>
+    void IProviderCardHost.RequestSignIn(ProviderListingCardModel card)
+    {
+        ArgumentNullException.ThrowIfNull(card);
+        if (card.LoginCommand is { } command)
+        {
+            SignInRequested?.Invoke(this, new SignInRequestedEventArgs(card.Id, card.DisplayName, command));
+        }
+    }
+
     /// <inheritdoc/>
     void IProviderCardHost.Announce(string text) => Announce(text);
 

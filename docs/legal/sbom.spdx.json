@@ -1,13 +1,13 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-11-26T18:34:11Z",
+    "created": "2026-11-29T11:07:16Z",
     "creators": [
       "Tool: generate-sbom.py"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://github.com/swcstudiospace/OmpOS/sbom/4375878e2482f1fb5e571fa9af824fd3d2a13b0a066a3248f05b91a72e38c7c0",
+  "documentNamespace": "https://github.com/swcstudiospace/OmpOS/sbom/0fb7a2411caf3db1f55a88732ecb04f7e9a9ab6fa2c548e8f0bbc6b0c21a0832",
   "name": "Autonogrammer",
   "packages": [
     {
@@ -10178,11 +10178,6 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Windows.Console.ConPTY-1.24.260710001",
-      "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
-    },
-    {
       "relatedSpdxElement": "SPDXRef-Package-Npgsql-10.0.3",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
@@ -10219,11 +10214,6 @@
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-OpenTelemetry.Instrumentation.AspNetCore-1.20.0",
-      "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
-    },
-    {
-      "relatedSpdxElement": "SPDXRef-Package-Porta.Pty-2.2.3",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
     },
