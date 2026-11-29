@@ -3,8 +3,8 @@ using System.Globalization;
 namespace Autonogrammer.Presentation.Settings;
 
 /// <summary>
-/// Every text the settings window shows outside the model providers and customize pages, in one place so a view carries no
-/// literal. Accessible names are plain sentences a screen reader can speak.
+/// The shared text of the settings window: its title, the navigation labels and the General page. A page with its own copy class (Privacy, Network and
+/// others) keeps its text there, so a view carries no literal. Accessible names are plain sentences a screen reader can speak.
 /// </summary>
 public static class SettingsCopy
 {
@@ -58,6 +58,9 @@ public static class SettingsCopy
 
     /// <summary>The limit on the Bundles screen. Hooks are listed and never run.</summary>
     public const string BundlesLimit = "hooks listed, not run";
+
+    /// <summary>The notice on a project-scope bundle that the user has not turned on for this project.</summary>
+    public const string BundleProjectScopeOff = "This bundle is off for this project. Turn it on to use its items.";
 
     /// <summary>The limit on the Connectors screen.</summary>
     public const string ConnectorsLimit = "Auto does not trust readOnlyHint";
@@ -192,30 +195,17 @@ public static class SettingsCopy
     /// <summary>The description of the choice that keeps all motion.</summary>
     public const string MotionFullDescription = "Keep every transition and animation.";
 
-    /// <summary>The heading of the privacy statement.</summary>
-    public const string PrivacyHeading = "Privacy";
-
-    /// <summary>The privacy statement. It is text only: there is no telemetry and so no telemetry switch.</summary>
-    public const string PrivacyStatement =
-        "Autonogrammer sends nothing anywhere itself. Requests to model providers are made by omp, with the providers and credentials you configure for omp.";
-
     /// <summary>The heading of the Agents page.</summary>
     public const string AgentsHeading = "Agents";
 
     /// <summary>The sentence under the title of the Agents page.</summary>
     public const string AgentsDescription = "How Autonogrammer runs the terminal commands an agent proposes.";
 
-    /// <summary>The label of the terminal auto-run switch.</summary>
-    public const string AutoRunLabel = "Run terminal commands without asking";
+    /// <summary>The one-time announcement that the terminal auto-run switch was removed: every proposed shell-terminal command now waits for an approval.</summary>
+    public const string AutoRunRemovedNote = "Terminal auto-run was removed. Every terminal command an agent proposes now waits for your approval.";
 
-    /// <summary>The help text of the terminal auto-run switch.</summary>
-    public const string AutoRunHelp = "Off by default. When off, every terminal command an agent proposes waits for your approval. Changing it takes effect when you save.";
-
-    /// <summary>The warning shown while the terminal auto-run switch is on.</summary>
-    public const string AutoRunWarning = "Terminal commands an agent proposes will run as soon as it proposes them.";
-
-    /// <summary>The note that every tool call follows omp's approval policy.</summary>
-    public const string ApprovalPolicyNote = "Every tool call follows omp's approval policy. This page only changes how Autonogrammer runs terminal commands it proposes.";
+    /// <summary>The note that every tool call follows the engine's approval policy.</summary>
+    public const string ApprovalPolicyNote = "Every tool call follows the engine's approval policy. Every terminal command an agent proposes waits for your approval.";
 
     /// <summary>The heading of the Tab page.</summary>
     public const string TabHeading = "Tab";
@@ -242,11 +232,11 @@ public static class SettingsCopy
     public const string PluginsHeading = "Plugins";
 
     /// <summary>The sentence under the title of the Plugins page.</summary>
-    public const string PluginsDescription = "The plugins Autonogrammer connects to every omp process it starts.";
+    public const string PluginsDescription = "The plugins Autonogrammer connects to every engine process it starts.";
 
     /// <summary>The line that explains why there is no switch (OQ-80).</summary>
     public const string PluginsAlwaysOnNote =
-        "These plugins are connected to every omp process Autonogrammer starts. There is deliberately no switch to turn one off.";
+        "These plugins are connected to every engine process Autonogrammer starts. There is deliberately no switch to turn one off.";
 
     /// <summary>The text shown when the plugin list is empty.</summary>
     public const string PluginsEmpty = "No plugins were reported.";

@@ -1,8 +1,8 @@
 using Autonogrammer.Contracts.Agents;
+using Autonogrammer.Contracts.Ui;
 using Autonogrammer.Harness.Abstractions;
 using Autonogrammer.Harness.AgentLoop.Steering;
 using Autonogrammer.Native.Engine;
-using Autonogrammer.Native.Views.Terminal;
 using Autonogrammer.Presentation;
 using Autonogrammer.Presentation.AgentPanel;
 using Autonogrammer.Presentation.Approvals;
@@ -58,12 +58,6 @@ public sealed class AgentSessionRuntimeOptions
     /// during a run for the end of the turn. In a terminal runtime it is the only way the composer reaches omp.
     /// </summary>
     public ISteeringChannel? Steering { get; init; }
-
-    /// <summary>
-    /// Gets the starter of the omp terminal of the session. Non-null makes a terminal runtime: its <see cref="AgentSessionRuntime.Kind"/> is
-    /// <see cref="SessionKind.Terminal"/>, the thread shows the terminal view, and <see cref="Prompts"/> is an <see cref="UnconnectedPromptChannel"/>.
-    /// </summary>
-    public IOmpTerminalStarter? TerminalStarter { get; init; }
 
     /// <summary>
     /// Gets the control that reads the models of the session's engine and switches the current one, or null when the session offers none.
@@ -139,4 +133,10 @@ public sealed class AgentSessionRuntimeOptions
     /// session read and write through it.
     /// </summary>
     public Func<CancellationToken, Task<IAsyncWorkspaceFileSystem>>? RemoteFiles { get; init; }
+
+    /// <summary>
+    /// Gets the callback that delivers an artifact card to the artifact panel. It returns true when the panel shows the version the card names,
+    /// or null when no panel is bound. The runtime reports a card the panel does not show.
+    /// </summary>
+    public Func<ArtifactBlock, CancellationToken, Task<bool>>? ArtifactDelivered { get; init; }
 }

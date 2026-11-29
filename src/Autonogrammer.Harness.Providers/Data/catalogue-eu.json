@@ -77,8 +77,8 @@
       "country": "FR",
       "residencyNote": null,
       "kind": "codingPlan",
-      "ompProviderId": null,
-      "apiKeyEnv": "MISTRAL_API_KEY",
+      "ompProviderId": "mistral",
+      "apiKeyEnv": null,
       "routes": [
         {
           "id": "openai",
@@ -246,8 +246,8 @@
       "country": "FR",
       "residencyNote": "EU data centres (Paris region)",
       "kind": "api",
-      "ompProviderId": null,
-      "apiKeyEnv": "SCALEWAY_API_KEY",
+      "ompProviderId": "scaleway",
+      "apiKeyEnv": "SCW_SECRET_KEY",
       "routes": [
         {
           "id": "openai",
@@ -777,6 +777,26 @@
       "status": "partial",
       "statusDate": "2026-10-27",
       "note": "Host is model-<name>-<project-id>-<account-id>.ai.gcore.dev; X-API-Key auth is off by default. Models list not confirmed: enter a model id.",
+      "loginCommand": null,
+      "plan": null
+    },
+    {
+      "id": "helmcode",
+      "displayName": "Helmcode",
+      "region": "eu",
+      "country": null,
+      "residencyNote": null,
+      "kind": "api",
+      "ompProviderId": "helmcode",
+      "apiKeyEnv": "HELMCODE_API_KEY",
+      "routes": [],
+      "urlVariables": [],
+      "docsUrl": "https://helmcode.com/docs",
+      "keyPageUrl": "https://cloud.helmcode.com",
+      "sourceUrl": "https://helmcode.com/docs",
+      "status": "unverified",
+      "statusDate": "2026-11-18",
+      "note": "Verify before use: Omp-native: omp owns the endpoints; the key goes to omp by provider id.",
       "loginCommand": null,
       "plan": null
     }

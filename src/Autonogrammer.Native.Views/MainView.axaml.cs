@@ -77,6 +77,9 @@ public partial class MainView : UserControl, IDisposable
     /// <summary>The status line text prefix after a composer action faults. The fault's own message follows it.</summary>
     public const string FaultedStatus = "Something went wrong.";
 
+    /// <summary>The status line text when a running agent cannot be closed because it did not open, so it has no confirmation to show.</summary>
+    public const string UnopenedRunningStatus = "This running agent did not open, so it stays open.";
+
     /// <summary>The status line text prefix after a workspace tool cannot open. The tool's name and the reason follow it.</summary>
     public const string ToolFailedStatus = "Could not open";
 
@@ -201,7 +204,6 @@ public partial class MainView : UserControl, IDisposable
         _rail = (AgentRailView)ViewMapping.Create(panel.Catalog);
         _rail.Panel = panel;
         _rail.NewAgentCompleted += OnNewAgentCompleted;
-        _rail.NewTerminalCompleted += OnNewAgentCompleted;
         _rail.RowActivated += OnRowActivated;
         _rail.CloseRequested += OnRailCloseRequested;
         RailHost.Content = _rail;
@@ -480,14 +482,19 @@ public partial class MainView : UserControl, IDisposable
 
         _current = viewModel is null ? null : GetPane(viewModel);
         var pane = _current;
+        if (IsStaleDiffReview(_reviewPane, pane))
+        {
+            ClearDiffReview();
+        }
+
         ThreadHeaderHost.Content = pane?.Header;
-        TranscriptHost.Content = pane is null ? _landingView : pane.TerminalView ?? (Control)pane.Transcript;
+        TranscriptHost.Content = pane is null ? _landingView : (Control)pane.Transcript;
         PipelineHost.Content = pane?.Strip;
         SearchHost.Content = pane?.SearchView;
         SearchHost.IsVisible = pane is { SearchOpen: true };
         RunControlsHost.Content = pane?.RunControls;
         ConfirmBarHost.Content = pane?.ConfirmBar;
-        ComposerHost.Content = pane is null ? null : pane.SteerView ?? (Control)pane.Composer;
+        ComposerHost.Content = pane is null ? null : (Control)pane.Composer;
         SideChatHost.Content = pane?.SideChatView;
         ChangesHost.Content = pane?.ChangesView;
         CheckpointsHost.Content = pane?.CheckpointsView;
@@ -522,15 +529,17 @@ public partial class MainView : UserControl, IDisposable
         }
     }
 
-    // A closed or lost session has no engine to send to: the composer hides and the closed notice shows instead.
+    // A closed or lost session has no engine to send to: the composer hides and the closed notice shows instead. A retired terminal record
+    // (Phase 81) reuses the same banner with the retired copy: no composer, no steer input, and nothing was ever started.
     private void RefreshAvailability()
     {
         var viewModel = _current?.ViewModel;
-        var unavailable = viewModel is { IsClosed: true } or { IsLost: true };
+        var retired = _current?.IsRetiredTerminal == true;
+        var unavailable = viewModel is { IsClosed: true } or { IsLost: true } || retired;
         ComposerHost.IsVisible = viewModel is not null && !unavailable;
-        ClosedNotice.IsVisible = viewModel is { IsClosed: true };
-        ClosedHeading.Text = AgentPanelCopy.ClosedHeading;
-        ClosedBody.Text = AgentPanelCopy.ClosedBody;
+        ClosedNotice.IsVisible = retired || viewModel is { IsClosed: true };
+        ClosedHeading.Text = retired ? AgentPanelCopy.RetiredTerminalHeading : AgentPanelCopy.ClosedHeading;
+        ClosedBody.Text = retired ? AgentPanelCopy.RetiredTerminalBody + " " + AgentPanelCopy.RetiredTerminalSteeringUnavailable : AgentPanelCopy.ClosedBody;
     }
 
     private SessionPane GetPane(AgentSessionViewModel viewModel)
@@ -555,23 +564,43 @@ public partial class MainView : UserControl, IDisposable
         var live = _panel.Catalog.Sessions.Select(row => row.Id).ToHashSet(StringComparer.Ordinal);
         foreach (var id in _panes.Keys.Where(known => !live.Contains(known) && !ReferenceEquals(_panes[known], _current)).ToList())
         {
+            if (ReferenceEquals(_panes[id], _reviewPane))
+            {
+                ClearDiffReview();
+            }
+
             _panes[id].Dispose();
             _panes.Remove(id);
         }
     }
 
-    // A terminal session shows omp in the thread and steers it from a steer-only composer. The views are kept with the pane, so
-    // another tab or session never restarts omp: the runtime keeps omp running and stops it when the session closes.
-    private void WireTerminal(SessionPane pane, AgentSessionRuntime? runtime, AgentSessionViewModel viewModel)
+    // The Diff review tool shows the review of one session's changes. It is emptied when another session is shown or that session's pane
+    // is disposed, so Apply cannot write the hunks of a session that is not on screen.
+    private void ClearDiffReview()
     {
-        if (runtime?.Terminal is not { } terminal)
+        _reviewPane = null;
+        if (_diffTool?.View is DiffReviewView view)
         {
-            return;
+            view.ReviewPath = null;
+            view.DataContext = null;
+            view.ShowResult(string.Empty);
         }
+    }
 
-        pane.TerminalView = (OmpTerminalView)ViewMapping.Create(terminal);
-        pane.SteerView = new TerminalSteerView { DataContext = viewModel };
-        pane.SteerView.StatusMessage += (_, e) => ReportFor(pane, e.Message);
+    /// <summary>Tells whether the Diff review shown for <paramref name="reviewPane"/> must be cleared now that <paramref name="shownPane"/> is the selected pane.</summary>
+    /// <param name="reviewPane">The pane whose changes the Diff review holds, or null when it holds none.</param>
+    /// <param name="shownPane">The pane the thread shows, or null when none is shown.</param>
+    /// <returns>True when the review belongs to a pane other than the shown one, so Apply would write another session's hunks.</returns>
+    internal static bool IsStaleDiffReview(object? reviewPane, object? shownPane) => reviewPane is not null && !ReferenceEquals(reviewPane, shownPane);
+
+    // A persisted terminal record is retired (Phase 81): the pane marks it retired and the closed-notice banner carries the retired copy.
+    // No terminal view and no steer view exist any more: the thread always shows the transcript.
+    private static void WireTerminal(SessionPane pane, AgentSessionRuntime? runtime, AgentSessionViewModel viewModel)
+    {
+        if (runtime?.IsRetiredTerminal == true)
+        {
+            pane.IsRetiredTerminal = true;
+        }
     }
 
     private SessionPane CreatePane(AgentSessionViewModel viewModel)
@@ -720,13 +749,50 @@ public partial class MainView : UserControl, IDisposable
     // Delete on a row and the menu's Close agent land here. A running agent asks first; a quiet one closes at once.
     private void OnRailCloseRequested(object? sender, AgentRowEventArgs e)
     {
-        var sessionId = e.SessionId;
-        if (!string.Equals(_panel.Selected?.Id, sessionId, StringComparison.Ordinal))
+        if (string.Equals(_panel.Selected?.Id, e.SessionId, StringComparison.Ordinal))
         {
-            _ = CloseUnselectedAsync(sessionId);
+            CloseSelected();
             return;
         }
 
+        _ = SelectToCloseAsync(e.SessionId);
+    }
+
+    // The confirmation bar belongs to its session's thread, so a session that is not shown is selected first. The panel publishes its
+    // selection once the session opens, so the catalog can hold the selection while the panel still reports none.
+    private async Task SelectToCloseAsync(string sessionId)
+    {
+        if (!_panel.SelectSession(sessionId))
+        {
+            return;
+        }
+
+        var load = _panel.SelectionLoad;
+        await load.WaitAsync(CancellationToken.None).ConfigureAwait(true);
+        if (_closed)
+        {
+            return;
+        }
+
+        if (string.Equals(_panel.Selected?.Id, sessionId, StringComparison.Ordinal))
+        {
+            CloseSelected();
+            return;
+        }
+
+        // A session that did not open has no confirmation bar. A running one stays open rather than closing unasked.
+        var row = _panel.Catalog.Sessions.FirstOrDefault(candidate => string.Equals(candidate.Id, sessionId, StringComparison.Ordinal));
+        if (row is { Group: AgentRowGroup.Running or AgentRowGroup.NeedsYou })
+        {
+            SetStatus(UnopenedRunningStatus);
+            return;
+        }
+
+        await CloseUnopenedAsync(sessionId).ConfigureAwait(true);
+    }
+
+    private void CloseSelected()
+    {
         if (_current is not { } pane)
         {
             return;
@@ -742,7 +808,7 @@ public partial class MainView : UserControl, IDisposable
         }
     }
 
-    private async Task CloseUnselectedAsync(string sessionId)
+    private async Task CloseUnopenedAsync(string sessionId)
     {
         try
         {
@@ -778,15 +844,7 @@ public partial class MainView : UserControl, IDisposable
 
         if (_current is { } pane)
         {
-            if (pane.TerminalView is null)
-            {
-                pane.Transcript.FocusTranscript();
-            }
-            else
-            {
-                FocusThread();
-            }
-
+            pane.Transcript.FocusTranscript();
             return;
         }
 
@@ -810,10 +868,6 @@ public partial class MainView : UserControl, IDisposable
             case Key.N when control && !shift:
                 e.Handled = true;
                 _ = StartNewAgentAsync();
-                break;
-            case Key.T when control && shift:
-                e.Handled = true;
-                _ = StartNewTerminalAsync();
                 break;
             case Key.K when control && shift && _boardView is not null:
                 e.Handled = true;
@@ -911,7 +965,6 @@ public partial class MainView : UserControl, IDisposable
         HandOffToCloud = HandOffToCloudAsync,
         Handlers = CreateHandlers(pane),
         NewChat = _ => StartNewAgentAsync(),
-        NewTerminal = _ => StartNewTerminalAsync(),
     };
 
     private async Task StartNewAgentAsync()
@@ -939,13 +992,6 @@ public partial class MainView : UserControl, IDisposable
         await _selectionFocusCommand.ExecuteAsync(null).ConfigureAwait(true);
     }
 
-    private async Task StartNewTerminalAsync()
-    {
-        ShowAgentsTab();
-        ShowThread();
-        await _panel.NewTerminalCommand.ExecuteAsync(null).ConfigureAwait(true);
-        await _selectionFocusCommand.ExecuteAsync(null).ConfigureAwait(true);
-    }
 
     // The top-level tabs. Selecting the Kanban tab hides the rail and the thread, which keep their state, and shows the board in their place.
     private void SetKanbanShown(bool shown)
@@ -1044,7 +1090,7 @@ public partial class MainView : UserControl, IDisposable
 
     private void OpenSearch()
     {
-        if (_current is not { } pane || pane.TerminalView is not null || _kanbanShown || _openTool is not null || AgentsToggle.IsChecked == true)
+        if (_current is not { } pane || _kanbanShown || _openTool is not null || AgentsToggle.IsChecked == true)
         {
             return;
         }
@@ -1174,11 +1220,7 @@ public partial class MainView : UserControl, IDisposable
     {
         if (_current is { } pane)
         {
-            if (pane.TerminalView is { } terminalView)
-            {
-                terminalView.FindControl<Control>("Output").FocusWhenReady();
-            }
-            else if (ComposerHost.IsVisible)
+            if (ComposerHost.IsVisible)
             {
                 pane.Composer.FocusPrompt();
             }
@@ -1442,6 +1484,23 @@ public partial class MainView : UserControl, IDisposable
         TranscriptHost.IsVisible = true;
     }
 
+    /// <summary>Opens the terminal tool and prefills a command without running it. Settings sign-in uses this to place
+    /// an <c>omp login</c> command; proposing and approving it still happens in the terminal.</summary>
+    /// <param name="suggestedCommand">The command text to prefill, or null to only open the terminal.</param>
+    public void OpenTerminal(string? suggestedCommand = null)
+    {
+        if (_terminalTool is not { } tool)
+        {
+            return;
+        }
+
+        tool.Toggle.IsChecked = true;
+        if (suggestedCommand is not null && tool.View is TerminalPanelView view)
+        {
+            view.SuggestCommand(suggestedCommand);
+        }
+    }
+
     private void SetToolChecked(ToolEntry tool, bool isChecked)
     {
         _syncingTools = true;
@@ -1513,7 +1572,7 @@ public partial class MainView : UserControl, IDisposable
     // own terminal, and no transcript block reports the edit. Without an existing workspace folder there is nothing to read or write.
     private ChangeSetModel? CreateChangeSet(SessionPane pane, AgentSessionRuntime? runtime)
     {
-        if (runtime?.Terminal is not null)
+        if (runtime?.IsRetiredTerminal == true)
         {
             return null;
         }
@@ -1640,7 +1699,6 @@ public partial class MainView : UserControl, IDisposable
         _keyHost?.RemoveHandler(KeyDownEvent, OnKeyDownTunnel);
         _keyHost = null;
         _rail.NewAgentCompleted -= OnNewAgentCompleted;
-        _rail.NewTerminalCompleted -= OnNewAgentCompleted;
         _rail.RowActivated -= OnRowActivated;
         _rail.CloseRequested -= OnRailCloseRequested;
         CloseShell();
@@ -1746,11 +1804,8 @@ public partial class MainView : UserControl, IDisposable
         /// <summary>Gets or sets whether the transcript search is open for this session.</summary>
         public bool SearchOpen { get; set; }
 
-        /// <summary>Gets or sets the omp terminal view of a terminal session, or null for a chat. It is kept while another tab or session is shown.</summary>
-        public OmpTerminalView? TerminalView { get; set; }
-
-        /// <summary>Gets or sets the steer-only composer of a terminal session, or null for a chat.</summary>
-        public TerminalSteerView? SteerView { get; set; }
+        /// <summary>Gets or sets whether this pane shows a persisted terminal record, which is retired (Phase 81): no terminal engine, no steer view and no composer input.</summary>
+        public bool IsRetiredTerminal { get; set; }
 
         /// <summary>Gets or sets the action that unsubscribes the pane from its runtime.</summary>
         public Action? Detach { get; set; }
@@ -1799,7 +1854,6 @@ public partial class MainView : UserControl, IDisposable
         {
             Detach?.Invoke();
             Detach = null;
-            TerminalView?.Release();
             Search.Dispose();
             Changes?.Dispose();
             CheckpointRecorder?.Dispose();

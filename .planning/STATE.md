@@ -2,21 +2,21 @@
 gsd_state_version: "1.0"
 milestone: v0.16.0
 milestone_name: "Autonogrammer: accounts, Cowork and Dispatch (planned, added 2026-10-28)"
-current_phase: "74.1"
-current_phase_name: Durable account-scoped memory idempotency migration and atomic replay
-status: blocked
-stopped_at: "Phase 74.1 plan 03 awaiting independent human runbook review; 75-12 held"
- last_updated: "2026-11-16T22:52:57Z"
- last_activity: 2026-11-16
- last_activity_desc: "Phase 74.1 local checks passed but human runbook review remains pending. Merged PR #13 (feat/autonogrammer-integration to main) via gh, tagged v0.17.0 release. Independent account-default, Cowork notice and Chromium pipe fixes received focused verification; guarded browsing and release gates remain open."
- state_head: bcbb5658e2d68ab32e1d48e51ca1ba1b26b062b8
+current_phase: "78"
+current_phase_name: Desktop release pipeline and per-machine Windows installer
+status: executing
+stopped_at: "T8783 verifier re-runs 2026-11-22 (52eb2c55, 0.20.14): 67/69/70/78 VERIFICATIONs refreshed, 66 YAML fix committed; 70 passed 5/5, 67/69 human_needed, 78 gaps_found SC6-only; version bumped to 0.20.14; PR pending CI."
+last_updated: "2026-11-22"
+last_activity: 2026-11-22
+last_activity_desc: "T8783 re-runs: 67/69/70/78 refreshed at 52eb2c55, 66 YAML fix parseable, 78 gaps_found SC6-only (SC1-5 re-proven); digests v1:sha256; 0.20.14 bump; no product code."
+state_head: 52eb2c55
 progress:
-  total_phases: 17
-  completed_phases: 11
-  total_plans: 111
-  completed_plans: 85
-  percent: 65
-current_plan: 3
+  total_phases: 18
+  completed_phases: 0
+  total_plans: 155
+  completed_plans: 82
+  percent: 53
+current_plan: 6
 ---
 
 # Project State
@@ -26,13 +26,39 @@ current_plan: 3
 See: .planning/PROJECT.md (updated 2026-10-21)
 
 **Core value:** A prompt typed on any surface becomes an omp session whose streamed events render as live Generative UI — reliably, resumably, and inside an isolation boundary the operator controls.
+**Current focus (2026-11-26, Phase 84 cutover):** The default local adapter is now `Rpc` (Phase 84 flip landed 2026-11-26: `Harness:Adapter` / `EngineTransport` defaults flipped Acp→Rpc at F1-F5, ADR-0038 Accepted same commit; `Harness:Adapter=Acp` remains the supported rollback and remote boundary). Owner decisions recorded 2026-11-26 (Task 4): OQ-528 closed (realm `init`, already initialised at `f28a3acc`), ADR-0039 Gate A=A1 + Gate B=B4 decided (status stays Proposed; 71-08 Tasks 2/3 code unblocks under these calls). SEC-77-01 carried open at 0 waivers. Evidence: `docs/runbooks/evidence/phase-84-cutover-2026-11-26/` and `.planning/phases/84-sota-quality-and-cutover-gate/84-VERIFICATION.md`.
+**Current focus (2026-11-27, v0.17.0 section complete):** Phases 79–84 (RPC engine rearchitecture) closed as a ROADMAP section per owner call (no `milestone complete` — tracked milestone stays v0.16.0). Default local adapter is `Rpc` (flip `69b844f0`, ADR-0038 Accepted); integration audit found + fixed two flip breaks (remote composition, approval-capable default) via capability-based transport fallback + approval-site ACP pins (Cowork 66/66, SessionEngineSet 15/15, build 0/0). Audit `.planning/v0.17.0-MILESTONE-AUDIT.md` (tech_debt): 21/23 requirements satisfied; RPC-84-2/RPC-84-4 partial; OQ-529 + OQ-526-83 open. Next: `/gsd-validate-phase <N>` to reconcile Nyquist coverage; tracker payloads (6/Linear) unsent; v0.16.0 remains tracked with 17 open verification gaps (scoped 2026-11-26 — P4.1 scopes those reruns).
+**Current focus (2026-11-28, v0.16.0 archived):** Milestone v0.16.0 closed as `tech_debt` (audit `.planning/milestones/v0.16.0-MILESTONE-AUDIT.md`): 18/18 phases executed; requirements 2/18 satisfied, 16 partial; 28 residuals (R-01-R-28) carried as named tech debt (13 code-debt/host-proof, 5 re-run-budget, 10 owner/human items; SEC-77-04 open at 0 waivers). Archive in `.planning/milestones/` (v0.16.0-ROADMAP.md, v0.16.0-REQUIREMENTS.md, v0.16.0-MILESTONE-AUDIT.md); phase dirs 66-78 remain in `.planning/phases/`; tagged `v0.16.0` on the archive commit. v0.17.0 stays section-complete; next milestone pending.
+**Current focus (2026-11-23, T9013-arch v0.17.0 planning):** Milestone v0.17.0 "Omp RPC engine rearchitecture" planned as phases 79-84 in ROADMAP.md with requirements RPC-79-* to RPC-84-*; ADR-0038 Proposed (RPC primary local transport behind `IOmpSession`, ACP retained remote, PTY terminal + Herdr retire Phase 81; ADR accepted only at the Phase 84 cutover gate); phase contexts 79-84 and plan 79-01 authored; blueprint `docs/architecture/v0170-transport-retirement-blueprint-T9013-arch.md`; OQ-520 to OQ-528 opened (ready frame, negotiate v2, chunk caps, command delta, --no-ui, RPC approvals, plugin loading, persisted terminals, realm). Wave 1 executes Phase 79 only (protocol re-verification, no live model turn, OD-07); phases 80-84 plan-and-return. v0.16.0 not archived; current phase stays 78 executing until sequenced; no product code changed. Carried forward unchanged: deferred-human 66.1-66.4 and 69, paused 68 (68-09 SEC-77-07), 74.1 review, 75-12 hold, SEC-77-01 blocker.
+**Current focus (2026-11-22, T8783 re-runs 0.20.14):** 67/69/70/78 VERIFICATIONs refreshed at 52eb2c55 (SDK 10.0.402) plus the 66 YAML frontmatter fix (now parseable): 70 passed 5/5; 67/69 stay human_needed; 78 stays gaps_found with SC6-only human checklist gaps (SC1-5 re-proven); all covered_digests recomputed to v1:sha256 64-hex. Version bumped 0.20.13 to 0.20.14; docs-only (src/services/apps unchanged); PR merges only on all-Green CI.
+**Current focus (2026-11-22, T855b-be refresh 0.20.13):** 16 VERIFICATIONs (66, 66.2, 66.3, 66.4, 67, 68, 69, 70, 71, 72, 73, 74, 74.1, 75, 76, 77) refreshed from fresh targeted evidence at b46fd81f (SDK 10.0.402): 70 upgraded to passed (5/5 ROADMAP criteria executed); 67/69 stay human_needed; the rest stay gaps_found with exact closing steps (full Linux suite, web-smoke bundles, prod wiring 72/73, 74-11, 74.1-03, SEC-77 findings, missing runbooks/elevation); all covered_digests recomputed to v1:sha256 64-hex; 77 PLAN/SUMMARY verified 11/11 (no new SUMMARY; only 72-10 lacks a SUMMARY by supersession). Tree now 194 SUMMARYs, 47 VERIFICATIONs, 179 PLANs. Version bumped 0.20.12 to 0.20.13; docs-only (src/services/apps unchanged); PR merges only on all-Green CI.
+**Current focus (retained 2026-11-21 T77d9 text):** T77d9 wave merged to main at 0.20.9: PR #28 (FE, aa4e184b: preserved dirty auth/secrets, gweb lang=en, ArtifactBody a11y, M0015, docs) + PR #29 (BE, 96ccf540: GAP-OP-1 80 operationIds, contract 1.1.0, JwtBearerSetup dup fix, 0.20.9 bump). CI green on both PR runs (build-test/desktop/android SUCCESS; image-scan skipped on PR runs). SDK 10.0.402 installed (verified). Linear map 66-78 + AC-101..AC-122 on main. Human L4 accept-risk merge-ci: local QA infra fails (QF-001/QF-101/Dragonfly + 198 workspace security findings, 0 in-diff) waived as CI evidence. Phase 78 plan 78-06 since completed (rehearsal 44524125822, 0.20.11).
+
+**Current focus (retained 2026-11-19 text):** Phase 78 (desktop release pipeline and per-machine Windows installer; milestone v0.16.0, release 0.20.0) in the worktree `/root/src/worktrees/ag-plugin-connector` on `fix/phase35-review-closure`. PRs #16 and #17 are merged to main (main is 0.19.2; this branch carries 0.20.0). The Phase 78 code (installer, installer smoke test, app readiness for Program Files, workflows, asset verifier, plugin pins, docs, changelog) is written and reviewed but no CI run has proven it; the next step is plan 78-06 (PR, dispatch rehearsal, tag `v0.20.0-rc.1`, release asset check). On 2026-11-19 a reconciliation of phases 66 to 77 against the current tree and CI replaced the older reading that stopped at a blocked Phase 74.1; see "Reconciliation 2026-11-19" below. No phase is verified by a gate run. The frontmatter counts are plans reconciled as done (82 of 155: the 149 plans of phases 66 to 77 plus the six Phase 78 plans, none of which is done), not verified completion; `completed_phases` is 0 because no VERIFICATION file says passed.
+
+## Current Position
+
+Phase: 78 (Desktop release pipeline and per-machine Windows installer)
+Plan: 06 is next (integration); 01 to 05 are written and reviewed in the worktree, none has run in CI
+Status: executing; no tag, release or publish has been made for 0.20.0. Linear umbrella SPE-34831.
+
+The branch `fix/phase35-review-closure` is at `9e45b82e` (pins `agent-swarm` and `agent-substrate` to commits that carry the AGPL-3.0-or-later LICENSE). Phase 74.1's independent human runbook review is still not recorded; the hold text written on 2026-11-16 is kept under History.
+
+### History
+
+The text below is kept as written before 2026-11-19. It names `/root/src/repos/autonogrammer`, `/root/src/repos/ompos` and the branch `feat/autonogrammer-integration`, which are not the current workspace, and reads Phase 74.1 as blocked. It is provenance, not current-tree proof.
+
+Previous current focus (as written 2026-11-16):
+
 **Current focus:** v0.16.0 in `/root/src/repos/autonogrammer` on `feat/autonogrammer-integration`. Phase 74.1 is implementing durable memory idempotency; 75-12 is held until its verification. Phase 72's locked browser restrictions and the final security and integration gates remain open. Generated frontmatter counts summarize artifact inventory, not verified phase completion; the current-tree completion count is not established.
+
+Previous frontmatter state (as written 2026-11-16 on the `phase83/muse-grade-ui` branch base, commit `9f22f50d`; superseded by the 2026-11-22 frontmatter above): current_phase "74.1" (Durable account-scoped memory idempotency migration and atomic replay), status blocked, stopped_at "Phase 74.1 plan 03 awaiting independent human runbook review; 75-12 held", last_updated "2026-11-16T22:52:57Z", last_activity 2026-11-16: "Phase 74.1 local checks passed but human runbook review remains pending. Merged PR #13 (feat/autonogrammer-integration to main) via gh, tagged v0.17.0 release. Independent account-default, Cowork notice and Chromium pipe fixes received focused verification; guarded browsing and release gates remain open." state_head: bcbb5658e2d68ab32e1d48e51ca1ba1b26b062b8.
 
 ### Historical focus (v0.15.0; retained provenance, not current-tree proof)
 
 **Current focus:** Milestone v0.15.0, Cursor completeness, brand and public launch (Phases 51 to 65), released 2026-10-28 as v0.15.0: `./bootstrap.sh` passed on a clean worktree of `e24e6851` (12215 tests, 0 failed, 2 skipped), `origin/main` was fast-forwarded to `9d4e0075`, the tag `v0.15.0` and the GitHub Release exist (https://github.com/swcstudiospace/OmpOS/releases/tag/v0.15.0). Five phases are complete (52, 53, 58, 64, 65; 52, 58, 64 and 65 with caveats), ten are Partial, and none is claimed that needs a live model turn, Windows, macOS, Android, a Railway deploy of the API or of a cloud agent, the sign-in authority or a GitBook publish (after the release a staged private worker was deployed to Railway and handshaken; see "Final position 2026-10-28"). The GitHub `ci` workflow failed for both release pushes at 'Start test services' (OQ-168); the local gate is the gate of record. The previous focus, v0.14.0 (audited at `d75fd88` on 2026-10-27), is in the section "Final position 2026-10-27". The audit of the final tree is `docs/quality/cursor-parity-audit-2026-10-28.md` (re-graded at `7535859`); the records are `.planning/phases/51-*` to `65-*`.
 
-## Current Position
+### Previous Current Position (as written 2026-11-16; historical)
 
 Phase: 74.1 (Durable account-scoped memory idempotency migration and atomic replay)
 Plan: 03 awaiting independent human runbook review; 01, 02 and 04 passed focused and integrated local checks
@@ -45,6 +71,28 @@ Phase 76: the Bubblewrap namespace probe was corrected and its unit class passed
 The following milestone-scope paragraph and consolidation record are historical provenance, not current-tree acceptance evidence. See the current focus above and the phase verification files for present blockers.
 
 Milestone scope: v0.16.0 (66 complete via 66-08 gap closure with SOTA a11y security states + C3 first-attempt smoke fix; 66.1 deferred human; 67-77). Phase 67 executed per assignment: library tests (Accounts), OS stores/keyring (Secrets.Os), API endpoints, account surfaces (UI/Web/Native), architecture, build, restore. Canonical `/root/src/repos/ompos` on `feat/autonogrammer-integration`. 66-08-SUMMARY created; 66-VERIFICATION ready. Artifact inventory 76/90. No VERIFICATION for 67 yet. Phase 69 SOTA update executed: 69-SOTA-SURFACE-SWITCH-AND-COWORK-SESSIONS.md (explicit states per 66-SOTA, security isolation gates + behavioral, first-attempt clean per VERIF, graceful degradation) created as post-plan overlay; 6/6 plans summarized; VERIF 7/7 truths + 3 human_needed (a11y/visual/shortcuts) noted. Phase 77 SOTA update executed: 77-SOTA-HARDENING-DOCS-INTEGRATION.md created (explicit states/edge/first-attempt/fail-closed/graceful/a11y/operational applied to hardening/docs/parity/security/a11y/gate/integration per 66-SOTA + 77-VALIDATION/CONTEXT); 77-01 summarized, 02-08 pending full execution + gate; criteria 1-8 referenced in SOTA record; committed. Refs 77.
+
+## Reconciliation 2026-11-19
+
+A pool of reconciliation workers checked every plan of phases 66 to 77 (17 phases, 149 plans) against the current tree, the CI record of main (run on `e75db65f`, 2026-11-18) and each phase's own VERIFICATION file. For each phase they recorded a verdict, the outstanding and blocked items, the planning assumptions that are now obsolete, and the Linear issues to open. The verdicts are reconciliation records, not gate results.
+
+| Verdict | Phases |
+|---------|--------|
+| complete | 66.1, 69 |
+| substantially complete | 66, 66.2, 66.3, 66.4, 67, 68, 74.1 |
+| partial | 70, 71, 73, 74, 75, 76, 77 |
+| blocked on an owner action | 72 |
+
+Totals: 17 phases and 149 plans (82 done, 41 partial, 10 obsolete, 8 blocked, 8 not started); 107 outstanding items and 64 blocked items. Each phase's obsolete assumptions are in a "Reconciliation note 2026-11-19" line under its entry in `.planning/ROADMAP.md`, and the Progress (v0.16.0) table there carries the status and Linear parent of every phase.
+
+Linear: the map is `.planning/LINEAR-MAP.md` (project "Autonogrammer GSD roadmap (v0.16.0 phases 66-77)"). The owner decisions and credentials register is SPE-34972 (https://linear.app/swcstudio/issue/SPE-34972/owner-decisions-and-credentials-needed-by-the-v0160-phases). Phase 78 has the umbrella issue SPE-34831.
+
+Explicitly NOT done by this reconciliation:
+- No phase is verified by a gate run; `completed_phases` stays 0.
+- No VERIFICATION file was written or refreshed, and no Linear issue was moved to Done (an issue moves to Done only after the phase's VERIFICATION says passed).
+- Phase 78 has not run in CI: no rehearsal, no `v0.20.0-rc.1` tag and no release page exist yet, and the Windows and macOS installs have not been checked by a person.
+- The obsolete assumptions were recorded, not rewritten into the phase goals or plans.
+
 
 ## Consolidation record (2026-11-01)
 
@@ -1105,3 +1153,7 @@ Pending pause (GREY, this packet): (1) uplift scope: audit first, fix phases now
 - Decision needed from owner: approve the 68-09 architecture (all-writer fence design and reserved migration version, M0012 conditional on review), or defer phase 68 with the SEC-77-07 gap recorded.
 - Dependent phases: 74.1 human review and 75-12 hold remain in force.
 - No code changed in this pass.
+
+- [pstack] degraded: `gsd-autonomous` §4 continuous-lifecycle gate (after `discover_phases`, before first discuss), run 2026-11-23: background host unavailable in this repository (no `src/pstack/background-host.ts`; `ULTRATHINK_PSTACK` unset, not strict-armed, advisory) -> legacy discuss→plan→execute loop runs unchanged; next action: none.
+- Owner decisions 2026-11-24 (ultrathink graph ut-128b47b0db-265a9c75 clarifications): q1 = GSD planning files (.planning/ROADMAP.md + STATE.md) are the source of truth driving idempotent Linear Issues/Sub Issues + Notion mirror; q2 = slice single, design multi (prove one RPC session first, contracts allow many, terminal path stays until multi-session parity checked). Non-blocking defaults applied: q3 outstanding milestones kept intact with RPC-affected flagged, nothing closed/reordered without owner sign-off; q4 unlocatable plugins marked unavailable, only evidenced entry points wired. Swarm T9013 Wave 1 committed at c45537c4 after parent re-verification (Harness.Rpc.Tests 65 passed/1 live-skip, Harness.Acp.Tests 277 passed); A01 run itself died on a model-quota 429 mid-rework — Lane B (tracker programming for 79-84) and Waves 2+ remain to dispatch. OQ-520/521/524 closed, OQ-522 partial, per Phase 79 evidence.
+- Clarifications settled 2026-11-25 (ultrathink re-plan graph ut-128b47b0db-38724e9e q1-q4) from repo evidence + 2026-11-24 owner answers, no re-ask: target host = desktop local first (ADR-0038: EngineHost/Native RPC done, Api opt-in, Android/remote untouched); issue authority = GSD files → Linear authoritative + Notion mirror (P-SPE-2/3 + Notion tracker already programmed); Omp lifecycle = managed child first (`OmpRpcProcess` owns the child, external-attach deferred); plugin order = Ultrathink first (non-blocking default; 82-01-PLAN sequences per-plugin proofs accordingly). ultrathink-kickoff skipped: blocking decisions were already settled before this graph was planned.

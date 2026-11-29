@@ -7,6 +7,311 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+## [0.20.32] - 2026-11-29
+
+### Added
+
+- Muse Code provider truth (Phase 78, PR #52): `muse-code` catalogue row promoted to `codingPlan` with `/login muse-code` and vendor-verified plan tiers; catalogue↔Settings contract tests; `omp models muse-code` golden fixture; sign-in button on OAuth listings that opens the embedded terminal with the login command (approval still required); RPC `prompt_result` errors route through the provider error mapper; env-keyed presence no longer assumed from a listing alone. Phases 78-2/78-3/78-4-model/78-5/78-6 green; Expired-state usage probe tracked as follow-up.
+## [0.20.31] - 2026-11-29
+
+### Added
+
+- Unified wallet authentication (AuthFirst lane): `SignInCoordinator.SignInWithWalletAsync` validates the EVM message/signature pair before session switch, account switching replaces the in-memory and persisted session under the cross-process guard, offline wallet attempts keep non-secret state for retry, and permission-denied stores still sign in in memory. Covered by `UnifiedAuthTests` (227 Accounts tests green).
+## [0.20.30] - 2026-11-29
+
+### Added
+
+- Orchestration discovery record (PR #50): `docs/discovery-map.md` (repo inventory, Omp RPC boundary, auth surface, CI gates), `docs/plugin-roster.md` (per-plugin pin/load/verification status), `docs/release-audit.md` (release health, desktop + mobile gaps with severity), `docs/milestone-phases.md` (phase inventory across milestones). Read-only evidence; no product code changed.
+## [0.20.29] - 2026-11-28
+
+### Added
+
+- Mobile packaging attempt record (PR #49): Android debug-signed APK builds and verifies (`apksigner`, debug cert) — release signing via owner keystore still required; iOS recorded as blocked (no in-repo head project, needs Mac/Xcode plus Apple signing credentials). No product code changed.
+## [0.20.28] - 2026-11-28
+
+### Fixed
+
+- Computer Use app catalogue ships beside the application (PR #48): `computer-use-apps.json` is now a `Content` item copied to the output directory, so installed layouts resolve it via `AppCatalogue.FindCatalogueFile`'s side-by-side branch. Without it the installed desktop head crashed at startup on first launch ("computer-use-apps.json was not found", v0.20.26 installer smoke test). Pinned by `ComputerUseAppCatalogueIsCopiedToTheOutputDirectory`.
+## [0.20.27] - 2026-11-28
+
+### Fixed
+
+- Startup composition failure is now duplicated to standard error (PR #47): the desktop trace listener writes to a log file the installer smoke test does not collect, so a head-composition failure surfaced only as a dispatcher-shutdown crash. The failure text is now also written to stderr, which redirected runs (CI smoke logs) capture; a WinExe without redirection discards it without a window. No behavior change otherwise.
+## [0.20.26] - 2026-11-28
+
+### Changed
+
+- Dependabot actions group bump with 5 updates (PR #36): `actions/*` pins in `ci.yml`, `codeql.yml`, `desktop-release.yml`, `release.yml` and `scorecard.yml`. No product code changed.
+## [0.20.25] - 2026-11-28
+
+### Added
+
+- Orchestration discovery record for graph ut-ddd5efa633 (EMPTY verdict): `.planning/discovery-report.md` (no ordered outstanding phase under any active milestone), `.planning/ci-protection-snapshot.md` (Main unprotected, required checks named, Greptile not a check), `.planning/quality-patterns.md` (options A-D), `.planning/ambiguity-register.md`. No product code changed; no new scope created.
+## [0.20.24] - 2026-11-28
+
+### Changed
+
+- Wave 2 verification refresh leftovers (phases 67, 68, 76): the Refresh sections missed PR #43 by landing in the worktree after its head commit. 67 human-only items re-recorded on current HEAD; 68 full-set gap closed by the PR #42 full gate (live Greptime + erasure e2e remain); 76 live isolation 31/31 incl. live Bubblewrap probe (auto-mode live model + held parity rows remain). No product code changed; no verdict flips.
+## [0.20.23] - 2026-11-28
+
+### Added
+
+- Milestone archive for v0.16.0 closed as tech_debt (audit `.planning/milestones/v0.16.0-MILESTONE-AUDIT.md`; 28 residuals R-01-R-28): archived roadmap section `.planning/milestones/v0.16.0-ROADMAP.md`, archived requirements snapshot `.planning/milestones/v0.16.0-REQUIREMENTS.md`; milestone tagged `v0.16.0` on the archive commit.
+
+### Changed
+
+- Planning surfaces mark v0.16.0 shipped: ROADMAP compact Milestone v0.16.0 section replaces the 1435-1960 planning section (registry updated); PROJECT.md current-milestone pointer marks v0.16.0 shipped (next milestone pending); REQUIREMENTS.md ticks the AG set to Complete (2/18: AG-SC, AG-70) / Partial (16/18) per the audit; STATE.md archive record appended. No product code changed.
+
+### Verified
+
+- `bash scripts/ci/check-changelog.sh` passes.
+
+## [0.20.22] - 2026-11-28
+
+### Changed
+
+- Wave 2 verification refresh (PR #43): the eleven still-open v0.16.0 phases (67, 68, 69, 71, 72, 73, 74, 74.1, 75, 76, 78) receive Refresh sections with fresh current-HEAD evidence. Closures on evidence: phase 68's full-set gap (PR #42 full gate 47m14s), phase 75 SEC-77-02 (fixed in the security register) and Memory.Postgres depth (37/37 vs throwaway DB), phase 76 live isolation (31/31 incl. live Bubblewrap probe, bubblewrap 0.9.0). The v0.20.0 desktop assets re-check: per-platform sha256 all OK; the platform-all expected-set flags the extra image assets (recorded honestly, not repaired). Live CDP genuinely fails on this host (both live BrowserUse test classes fail to spawn the browser), so phase 72's gap stands. No verdict flips this wave; unshipped plans, live models, and human checklists remain open.
+## [0.20.21] - 2026-11-28
+
+### Changed
+
+- Phase 77 Wave 1 verification refresh (PR #42): 77-VERIFICATION.md records fresh current-HEAD evidence (CoworkAudit 16/16, StyleAccessibility 17/17, parity counts OK, docs gate 0 errors, API-half a11y HEAD bundle success with 0 errors) under `docs/runbooks/evidence/web-accessibility-2026-11-28/`. Gaps narrowed from 4 to 2: SEC-77-01/02 now fixed (SEC-77-04 still open, needs the Phase 74.1 review); all five Cowork runbooks exist and pass audit; the parity-audit elevation page with its SOTA section exists. Verdict stays `gaps_found` while SEC-77-04 and the human a11y items remain.
+
+## [0.20.20] - 2026-11-28
+### Fixed
+
+- Desktop app opens standalone with no console window (PR #41): `apps/Autonogrammer.Native` built as a console-subsystem PE (`OutputType Exe`), so Windows allocated a console window on every launch. Flipped to `WinExe` (GUI subsystem); the startup trace listener now writes to `%LocalAppData%/Autonogrammer/logs/autonogrammer-<date>.log` instead of `Console.Error`, installed at most once per process and disposed (with its writer) when replaced.
+## [0.20.19] - 2026-11-27
+
+### Changed
+
+- v0.17.0 Omp RPC engine rearchitecture (Phases 79-84, PR #40): RPC (`omp --mode rpc`) is now the primary local engine transport behind `IOmpSession` (default flipped Acp→Rpc at the Phase 84 cutover gate, ADR-0038 Accepted same commit; `Harness:Adapter=Acp` remains the supported rollback and remote boundary). Capability-based transport fallback: remote/approval-capable/MCP compositions stay on ACP per OQ-525; deny-by-default sessions compose over RPC by default (integration-audit fixes: remote composition + approval-capable default + approval-site ACP pins, all regression-pinned).
+- Terminal engine retired (Phase 81): omp-TUI-in-PTY removed, `Harness.Herdr` deleted (provisioning `OmpManagedInstaller`/`OmpLocator` kept), `TerminalAutoRun` removed; persisted terminal records render retired/read-only in both heads (OQ-527 closed).
+- Plugin code-connectivity (Phase 82): launch-plan byte parity, per-plugin command parity (Ultrathink first), realm initialised at `f28a3acc` (OQ-528 closed); MCP/wrapper/gate remain refusals (no observed RPC channel, OQ-526/OQ-526-83 open).
+- ACP/RPC boundary (Phase 83): `Harness.Remote` ACP-only, `DirectSessionRunner` transport-agnostic, SSE serializer parity + Last-Event-ID resume; end-to-end PayloadJson mapper-shape divergence named as OQ-529 (open).
+
+### Changed (tracked milestone; v0.16.0 stays tracked)
+
+- Milestone audit `.planning/v0.17.0-MILESTONE-AUDIT.md` (tech_debt): 21/23 requirements satisfied; RPC-84-2/RPC-84-4 partial (bootstrap/web-smoke/secret-scan host-gated; tracker payloads posted to Linear but born as authored-only files). Owner decisions 2026-11-26: realm init, ADR-0039 Gate A=A1 + Gate B=B4. SEC-77-01 open at 0 waivers.
+
+## [0.20.18] - 2026-11-23
+
+### Changed
+
+- Browser Use enablement wiring (phase 72, GSD v0.16.0 autonomous wave 3, stacked on PR #38): `BrowserUseSettingsValues` gains `Enabled` (default false), the Browser settings page edits it, values persist under `browserUse` in `settings.json` (bad enum names fail named), saves persist before mutating live options, and both `AgentHead` paths pass `Configure` from the persisted values so `browser_*` tools are offered only when the person turned Browser Use on and a Chromium binary is located. Live page/egress wiring stays gated (D-12/D-13, live CDP unproven); no live claim. Tests: Browser 23/23, Presentation Browser 15/15, Native Settings 451/452 (1 skipped).
+
+## [0.20.17] - 2026-11-23
+
+### Changed
+
+- Phase 77 docs closeout (GSD v0.16.0 autonomous wave 2, stacked on PR #37): new runbooks `docs/runbooks/cowork.md`, `docs/runbooks/computer-use.md` and `docs/runbooks/v0.16.0-owner-actions.md` (every owner action in ADR-0030 form; Linear register SPE-34972), plus `docs/quality/v0.16.0-parity-audit-elevation.md` (SOTA record for the parity gate); all four listed in `docs/SUMMARY.md`. Docs-only, no product code under src/services/apps and no new tag.
+
+## [0.20.16] - 2026-11-23
+
+### Changed
+
+- Refreshed `deploy/omp-deps.lock.json` (`@babel/parser` 7.29.14 to 7.29.15) via the sanctioned `OMP_DEPS_MODE=write` snapshot (PR #37, GSD v0.16.0 autonomous wave 1) so the push-only image-scan job can pass; verified locally with `snapshot-omp-deps: ok` in check mode and a full `deploy/api.Containerfile` build. No product code under src/services/apps and no new tag.
+
+## [0.20.15] - 2026-11-22
+
+### Changed
+- Plugin boundary + Settings providers (Tc00c, PR #35): frontend confines Omp to backend (ADR-0001, PluginFrontendBoundaryTests); Settings typed select/connect/test flows (ADR-0002, ModelsFlowDisciplineTests); Linear SPE-36343..45 + Notion tracking.
+
+## [0.20.14] - 2026-11-22
+
+### Changed
+- Verifier re-runs for phases 67/69/70/78 at 52eb2c55 (T8783, SDK 10.0.402) plus the phase 66 YAML frontmatter fix (now parseable): 70 passed 5/5; 67/69 stay human_needed; 78 stays gaps_found with SC6-only human checklist gaps (SC1-5 re-proven); all covered_digests recomputed to v1:sha256 (64-hex). Docs-only, no product code under src/services/apps and no new tag.
+## [0.20.13] - 2026-11-22
+
+### Changed
+- Verification refresh for phases 66-77 (T855b-be, HEAD b46fd81f, SDK 10.0.402): 16 VERIFICATIONs refreshed with fresh targeted evidence (build 124 projects 0/0, format clean, Arch 107/107, Coordination 87/87 + Sessions.Postgres 148/148 vs throwaway services, Dispatch 127/127, Native 2353/2353, Presentation 2646/2646, a11y node 48/48); 70 upgraded to passed (5/5 ROADMAP criteria executed); 67/69 stay human_needed; the rest stay gaps_found with exact closing steps; all covered_digests recomputed to v1:sha256 (64-hex). 77 PLAN/SUMMARY count verified 11/11 (no new SUMMARY). Indexed upstream T855b req/arch/adr docs in docs/SUMMARY.md. Docs-only, no product code under src/services/apps and no new tag.
+## [0.20.12] - 2026-11-21
+
+### Changed
+- Merge phases 66-78 docs lanes onto docs/verify-66-78: 44 SUMMARYs added, VERIFICATIONs completed for 66/66.2-66.4/68/71-77 (2 new, 11 re-verified); tree now 194 SUMMARYs, 47 VERIFICATIONs, 179 PLANs (every 66-78 phase has a VERIFICATION; only 72-10 lacks a SUMMARY as it is superseded by 72-12..14). Verification verdicts stay gaps_found where live/host criteria are unproven; no product code changed and no new tag.
+## [0.20.11] - 2026-11-21
+
+### Changed
+- Phase 78 closeout: 78-VERIFICATION.md (rehearsal 44524125822 success; rc.1 + v0.20.0 assets verified); STATE.md updated; human checklist handed over as human-verification item.
+
+## [0.20.10] - 2026-11-21
+
+### Changed
+- STATE.md closeout (AC-122): record T77d9 merge of PR #28/#29 at 0.20.9; SDK 10.0.402 installed; human L4 merge-ci.
+
+## [0.20.9] - 2026-11-21
+
+### Changed
+- T77d9-be (PR #29) for v0.16.0 phases 66 to 78: GAP-OP-1 closed (80 operationIds, contract 1.1.0); JwtBearerSetup duplicate-definition merge fix from PR #28 sequencing.
+
+## [0.20.8] - 2026-11-20
+
+### Changed
+- GAP-OP-1 closed: every operation in the API contract now carries an operationId (WithName in source, 80 added) and the contract is 1.1.0 (additive, minor). The build-time document is regenerated from source in CI; the committed docs/api/openapi.json is synced to the same 114 operationIds.
+- Preserved dirty auth hardening: JwtBearer metadata refresh is explicitly 30 s (automatic refresh 10 min), bounding the post-rotation 401 window.
+- T77d9-fe (PR #28) for v0.16.0 phases 66 to 78: preserved dirty auth/secrets files onto swarm/T77d9-fe from origin/main; gweb heads declare lang="en" and the artifact SVG fallback is labelled; upstream A02/A03/A04 artifacts indexed in docs/SUMMARY.md; session owner+surface index migration M0015.
+
+## [0.20.7] - 2026-11-20
+
+Phase 68 closeout: planning state reconciled. On the facts: 68-09/68-10 are superseded (their work items moved to planner drafts and owners); the account-erasure writer fence and migrations M0012/M0014 are built and SEC-77-07 is fixed on main; the stale HEAD-M0009 note now reads M0010-M0014 (head M0014).
+
+  (No code change in this entry; the phase gate result is recorded in 68-VERIFICATION and the CI run on the closeout branch.)
+
+  
+## [0.20.6] - 2026-11-19
+
+Phase 67 closeout: same M-fix set as reviewed on the branch (M-06..M-09, AG-67 rows reconciled, success criteria green).
+
+- M-06 (`LinuxLibsecretTests`): a CANCELLED libsecret error is a locked store unless the caller cancelled.
+- M-07: cancellation races the awaited native calls; callers return promptly (latency tests).
+- M-08: `StateChanged` is raised under the state lock so concurrent mutations deliver in order.
+- M-09: server-side client validation mirrors the heads' refusals (URL query/fragment; only one of URL/key).
+- AG-67-1..24 traceability rows reconciled to Met update note; 67-VERIFICATION refreshed.
+
+  
+## [0.20.5] - 2026-11-19
+
+Phase 67 closeout: M-findings fixed; the eight success criteria run green.
+
+- M-06: a cancelled-while-not-collaborating libsecret error is a locked store, not a cancellation (`LinuxLibsecretTests`).
+- M-07: cancellation races the awaited native calls in `BlockingSecretStore` and `WindowsDpapiStore`; callers return promptly while the native call finishes in the background (latency regression tests).
+- M-08: `StateChanged` is raised inside the state lock so concurrent mutations deliver in order.
+- M-09: the server's client validation now rejects the same shapes the heads reject (project-URL query/fragment; client block with only one value).
+- AG-67-1..24 traceability rows reconciled to Met; 67-VERIFICATION refreshed.
+
+  
+## [0.20.4] - 2026-11-20
+
+### Changed
+- Phase 66.3 closeout (web accessibility WCAG 2.2 AA): all 48 a11y node tests and the fixture self-test now run in CI (roadmap and AG-AX-5 say 48 tests); the conformance statement, the conformance table and the known issues are refreshed on the current tree (0 error findings on both halves; Demo 12 warnings, API 48 warnings of which 36 are the optional states of signed-in surfaces, K18); new surfaces (Dispatch checked in the API smoke; account menu, Cowork approval, dock tabs and the artifact panel reported as `state-unreachable` until a sign-in path exists, OQ-312); guide texts no longer say "connect screen"; OQ-191 (first-load flake) decided accepted-with-retry and the passing smoke JSON kept under `docs/runbooks/evidence/web-smoke-2026-11-20/`.
+
+## [0.20.3] - 2026-11-20
+
+### Changed
+- Phase 66.2 closeout (hosted real web app): the docs no longer claim an owner-token web sign-in — the web head signs in with Supabase passwordless since Phase 67 (the connect screen and `OwnerTokenSession` were retired by 4a234284; the API `OwnerToken` mode remains). `run-local.sh` (real `omp`) evidence re-run on HEAD (`docs/runbooks/evidence/hosted-web-2026-11-19/`, `result: passed`)
+- CI now runs `node scripts/hosted/selftest.mjs` and the `check-no-demo.sh` trio (real bundle passes; Demo bundle with `--expect-demo` passes; Demo bundle without the flag fails).
+
+## [0.20.2] - 2026-11-20
+
+### Changed
+- Phase 66.1 closeout: the scaffold-phase verification record (AG-SC-6) is closed by CI proof on the merged tree (runs 44532185561, 44541692228 on main; PR #19 head runs 44566723144, 44566709822): the CI android job restores the hand-patched Android lock in locked mode and builds green, and the `./bootstrap.sh` gate is mirrored by CI. Phase 66.1 is marked complete in ROADMAP.
+
+## [0.20.1] - 2026-11-20
+
+### Changed
+- Rebrand verification gate (Phase 66 closeout): `rebrand.py verify` (exit 0 means nothing rewritable remains) and the 61 rebrand unit tests now run from `scripts/ci/repo-checks.sh`, and the historical strict-equality comparison against the 2026-11-04 baseline census is retired — it cannot hold after v0.16.0-v0.20.0 shipped. The ROADMAP success criterion and the rebrand runbook now name the durable exit-0 check, and the three remaining bare old-name tokens (release plan, OQ-63, OQ-102) are reworded.
+
+### Fixed
+- CI: the `dotnet list --vulnerable` scratch output `vuln.json` is gitignored. Its absolute runner paths would otherwise appear as rewritable old-name tokens to the rebrand verify gate wired into repo-checks.
+
+## [0.20.0] - 2026-11-19
+
+### Added
+- Cowork artifact cards: a successful `artifact_create` or `artifact_update` opens its version in the artifact panel. Before this, the card reached the transcript, where no native view was mapped for it. Delivered versions run without network access, because artifact origins are not persisted yet; the web head does not show artifacts yet.
+- Windows installer: `Autonogrammer-<version>-win-x64-Setup.exe` installs like traditional software. Double-clicking it asks for administrator rights (UAC) and installs the 64-bit app to `C:\Program Files\Autonogrammer`, with a Start Menu entry for all users, an optional desktop shortcut, a licence page, a launch-after-install option, an Apps and Features entry and an uninstaller. The uninstaller asks whether to remove settings and sessions; the default is No. Installing a newer version over an older one keeps the folder and the user data, and an all-users install removes an older per-user install of Autonogrammer. `/CURRENTUSER` still installs per user without administrator rights, and `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART` installs silently. The installer is not signed with a publisher certificate, so Windows SmartScreen may warn. No job had run it on Windows when this was written (see `docs/runbooks/desktop-release.md`).
+- `scripts/release/windows/smoke-test-installer.ps1` installs the setup silently on a Windows runner, checks the files, the registry entry and the shortcuts, launches the app for 15 seconds, checks that it wrote nothing beside its executable, upgrades in place, uninstalls, and checks the per-user migration.
+- `scripts/release/verify_desktop_assets.py` checks the six desktop files (names, versions, sizes, file signatures and, for the tar.gz, zip, deb and exe, that the archive is structurally complete) and writes `SHA256SUMS-desktop`. Its 58 unit tests run in `repo-checks`.
+- `desktop-release` takes an optional `version_suffix` input to rehearse a prerelease from a branch. The run uses the prerelease file names and applies the same gates as a tag build (the private plugin credential and the plugin licence check), and it creates no release.
+- Install guide `docs/guides/install.md` with a manual test checklist for Windows and macOS.
+
+### Changed
+- Diff review: the line diff, the failed-call rule and the net-edit rule each have one implementation, shared by the Changes bar, the checkpoint timeline and the file-edit card.
+- Hook run status names are single-sourced in `HookRunStatusNames` and shared by the projector and the log.
+- Remote environment profiles: the three editors share one recompute path and one identifier rule.
+- Cowork: the 200-session cap is defined once in Contracts (`AgentSessionLimits.MaxSessions`), and the Cowork message derives from it.
+- Customize empty states list the folders discovery scans, read from `ConventionDirectories`, which moved to Contracts.
+- Cowork task rows are documented in group order, and the dispatch host failure message is documented as diagnostic, not shown.
+- Releases: `release.yml` creates the tag release as a draft, and `desktop-release.yml` publishes it only after the Windows, macOS and Linux files are attached and verified and the image archives, SBOM and checksums exist. A failed desktop build now leaves a hidden draft, not a public release without installers.
+- The private `agent-substrate` plugin is checked out in release builds with a read-only deploy key (`SUBSTRATE_DEPLOY_KEY`) or with `SUBMODULE_TOKEN`. A tag build fails when neither exists (OQ-63).
+- `agent-swarm` and `agent-substrate` carry the `AGPL-3.0-or-later` LICENSE (OQ-102). Each pin moved by that one file, and the plugin manifest now expects it. The source of the private `agent-substrate` repository ships inside public installers under the AGPL.
+- The macOS app bundle is ad-hoc signed before it is zipped and put into the `.dmg`. It is not notarized.
+- The app starts in your home folder when it is launched from its install folder, a system folder, a filesystem root or a missing folder, so a launch from Program Files does not make the install folder the workspace. The WebView2 data folder is `%LOCALAPPDATA%\Autonogrammer\webview2`, and MCP connection checks no longer use the install folder as their working directory.
+
+### Fixed
+- Agents rail: closing an agent that is not selected asks first when it is running, as the selected row does. A running agent that fails to open stays open with a status message.
+- Diff review: Apply cannot write another session's hunks after a session switch or when that session's pane is removed.
+- Install: a deferred, rolled-back, offline or up-to-date install shows its own message instead of "Install failed".
+- Queue: a queued message whose start fails reports the failure instead of stopping the queue silently.
+- New session picker: an environment whose last test failed shows the failure and cannot be chosen to start. The picker reads the same result as the Remote environments page. The cloud option gives the real reason (not set up, or configured).
+- Closed sessions land in the Archived column for every runtime status. A closed running session without an engine reads Closed.
+- Dispatch: a frame with a known type that fails validation no longer answers `unsupported_frame`.
+- Remote environments: an SSH test outcome carries over only when every field it depends on is unchanged. A container test outcome is invalidated when the podman path changes.
+- Cloud: the dialog and `/in-cloud` report the same outcome for an unconfigured host, and the failure-kind mapping lives in one place.
+- Privacy and About: the Privacy page no longer says Autonogrammer has no accounts. Privacy statements come from one source. The web About view offers the source with the desktop wording and always shows the source link.
+- Bundles and connectors: a project-scope notice shows user text, not an internal token. Connector labels round-trip to the stored policy.
+- Side chats: closing a side chat removes it from the panel list.
+- Automations: a failed change publishes its state the same way a failed load does. Validation text names the enforced limits.
+- Commands: the `/open` and best-of-n descriptions match what the commands do.
+- Safety: the entry-limit message names the enforced limit.
+- Catalog: the Lost group's documentation matches the projector rule, including stale approval-wait sessions.
+- Hook export names are exhaustive. An unlisted scope or outcome no longer exports as `plugin` or `invalidResponse`.
+- Tag runs of `desktop-release` for v0.17.0 and v0.19.1 failed at the private plugin checkout because no credential existed, so no release received the Windows installer or the `.dmg`.
+
+### Removed
+- The unwired hooks view chain (`HooksViewModel`, `HookRowModel`, `HooksViewState`, `HookBlockReason`) and the hooks source contract with its Web implementation (`IHooksSource`, `HookEntry`, `HookQuarantineEntry`, `HooksSourceException`, `WorkspaceHooksSource`).
+- The unused `/logs` handler (`LogsSlashHandler`) with its folder-opener interface and copy.
+- The Native diff entry types `DiffEntry` and `DiffEntryKind`.
+- Browser pane states that nothing published.
+- `AgentSessionRegistry.MaxSessions`, replaced by `AgentSessionLimits.MaxSessions`.
+
+## [0.19.2] - 2026-11-18
+
+### Fixed
+- The offline retry test pins its jitter, so its retry schedule is deterministic and no longer depends on random jitter.
+
+## [0.19.1] - 2026-11-18
+
+### Added
+- Provider catalogue: 31 omp-native rows, each `unverified` with a note that begins `Verify before use:`; verification is tracked as KL-13. Seven researched rows are not added (KL-16).
+- Routeless omp-native rows accept an API key and send it to omp by provider id, in the API, the native settings and the presentation card (ADR-0019, amended 2026-11-18).
+- ADR-0013 (plugin isolation) accepted by the owner, 2026-11-18.
+
+### Changed
+- A hook gate that does not answer within 5 seconds denies the action.
+- A prompt submitted while a model or option switch is in flight waits for the switch instead of failing.
+- A cloud create or hand-off cancelled after its request was sent reports an unknown outcome and is not retried.
+
+### Fixed
+- Shell scanner: deny rules see commands behind a quoted substitution, a backslash-newline continuation, an ANSI-C quoted name, `env -S`, and wrapper options that take a value (`env -u`, `env -C`, `timeout -s`); known-safe commands with unquoted glob words ask.
+- ACP: an over-long stderr line is cut at the bound; a failed WebSocket connect no longer blocks the next attempt; an all-omitted image set is refused rather than sent as a note alone.
+- Hooks: a failClosed omp hook on a guarding event such as `tool_call` blocks when it fails; a damaged `hooks-host.json` fails the open instead of substituting defaults.
+- Sessions: an unreadable state file is kept and no later write replaces it; unknown lifecycle words survive a rewrite; titles are cut on whole characters.
+- Plugin consent: approval records the declaration the prompt showed, and a changed declaration is refused.
+- Browser: a take-over releases keyboard capture and the gate on close.
+- Settings and views: display saves write only the switches that changed; bundle and skill toggles snap back after a refused write; network diagnostics and browser acquisition show their failures; connectors settings loads servers; Projects rename sends the typed name; Kanban does not re-read details on reattach; artifact images keep the previous size cap.
+
+### Removed
+- The dead Native hooks view chain (`HooksModel`, `HooksView`, `HookRow`, `HookRegistrySource`); the live surface is `HooksPageView`.
+
+## [0.19.0] - 2026-11-17
+
+### Added
+- Herdr session client: `HerdrCliSessionClient` runs create, status, list and terminate against the installed herdr CLI; the live test passes on a host with herdr (`AUTONOGRAMMER_LIVE_HERDR=1`).
+- Provider catalogue: `scaleway` (`SCW_SECRET_KEY`), `meta` (`MODEL_API_KEY`) and three regional xiaomi rows (cn, sgp, ams), aligned to omp 18.22.0.
+
+### Changed
+- Herdr pause, resume, attach and detach report unsupported, because herdr 0.9.5 has no such commands; they no longer fake success.
+- Trust All skips quarantined, disabled and not-applicable hooks (behaviour change).
+- A cowork launch with contributed overlay entries writes `omp-overlay.yml` (behaviour change).
+- Key-less omp-native rows (mistral-vibe-plan, kimi-code) refuse a credential write.
+
+### Fixed
+- Shell auto-review: known-safe reads refuse unexpanded `$` and `~user`; a chained allow rule approves only when every segment matches; `find -exec` and `-ok` are expanded; the ACP kind is read before the MCP name.
+- ACP: a turn cancel releases a parked permission; a read-then-write keeps CRLF line endings.
+- Native: a late Allow after a denial stays denied; connector saves keep deny rules; git mention diffs refuse secret-looking files; plugin-root skills are readable.
+- MCP consent shows the full command, and a reload clears a pending consent.
+- Sandbox: a failed agentOS start tears down its actor; podman follow-mode logs finish when the container exits.
+- Memory: a pause is re-checked under the account lock before unkeyed writes.
+- Launch: contributed overlay entries are written to the launch file.
+
+## [0.18.0] - 2026-11-17
+
+### Added
+- Realm is the fifth omp plugin: `plugins/agent-realm` is a submodule pinned to `f28a3acc` and launched as an omp extension after GSD-Core, with its default `fail-closed` policy in force. It needs `npm ci && npm run build` in its directory before it loads, and it has not run in a live omp session.
+- Recorded plugin contracts (`tests/Autonogrammer.Harness.AgentLoop.Tests/Fixtures/OmpPluginContracts`) and the `OmpPluginContractTests` gate: commands, tools, environment variables, schema identifiers, package identity and pins are checked offline; evidence literals and manifests at the pin are checked by Live tests.
+
+### Changed
+- The plugin catalog, launch planner, head copy and submodule invariant cover five plugins. `AgentLoopSettings.RealmEnabled` switches Realm, and omp launches pass `-e plugins/agent-realm` after the GSD-Core plugin.
 
 ## [0.17.0] - 2026-11-16
 
@@ -414,7 +719,44 @@ Foundation through verified handoff (Phases 1 to 5).
 - A shared Razor class library chat surface with a Generative UI renderer, a Blazor WebAssembly web head and a MAUI Blazor Hybrid head (Phase 4).
 - A clean-clone bootstrap record, the handoff document and the open-questions register (Phase 5).
 
-[Unreleased]: https://github.com/swcstudiospace/OmpOS/compare/v0.17.0...HEAD
+[Unreleased]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.18...HEAD
+[0.20.18]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.17...v0.20.18
+[0.20.19]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.18...v0.20.19
+[0.20.20]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.19...v0.20.20
+[0.20.21]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.20...v0.20.21
+[0.20.22]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.21...v0.20.22
+[0.20.23]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.21...v0.20.23
+[0.20.25]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.24...v0.20.25
+[0.20.26]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.25...v0.20.26
+[0.20.27]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.26...v0.20.27
+[0.20.28]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.27...v0.20.28
+[0.20.29]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.28...v0.20.29
+[0.20.30]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.29...v0.20.30
+[0.20.31]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.30...v0.20.31
+[0.20.32]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.31...v0.20.32
+[0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
+[0.20.17]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.16...v0.20.17
+[0.20.16]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.15...v0.20.16
+[0.20.15]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.14...v0.20.15
+[0.20.14]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.13...v0.20.14
+[0.20.13]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.12...v0.20.13
+[0.20.12]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.11...v0.20.12
+[0.20.11]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.10...v0.20.11
+[0.20.10]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.9...v0.20.10
+[0.20.9]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.8...v0.20.9
+[0.20.8]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.7...v0.20.8
+[0.20.7]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.6...v0.20.7
+[0.20.6]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.5...v0.20.6
+[0.20.5]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.4...v0.20.5
+[0.20.4]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.3...v0.20.4
+[0.20.3]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.2...v0.20.3
+[0.20.2]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.1...v0.20.2
+[0.20.1]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.0...v0.20.1
+[0.20.0]: https://github.com/swcstudiospace/OmpOS/compare/v0.19.2...v0.20.0
+[0.19.2]: https://github.com/swcstudiospace/OmpOS/compare/v0.19.1...v0.19.2
+[0.19.1]: https://github.com/swcstudiospace/OmpOS/compare/v0.19.0...v0.19.1
+[0.19.0]: https://github.com/swcstudiospace/OmpOS/compare/v0.18.0...v0.19.0
+[0.18.0]: https://github.com/swcstudiospace/OmpOS/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/swcstudiospace/OmpOS/compare/v0.16.3...v0.17.0
 [0.16.3]: https://github.com/swcstudiospace/OmpOS/compare/v0.16.2...v0.16.3
 [0.16.2]: https://github.com/swcstudiospace/OmpOS/compare/v0.16.1...v0.16.2

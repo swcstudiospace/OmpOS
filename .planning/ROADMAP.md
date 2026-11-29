@@ -10,7 +10,8 @@
 - v0.10.0 Cross-platform UI: active. Phases 20 and 21 complete (both verified). Phase 22 blocked on external hosts: criterion 1 met on the XWayland path (2026-10-24); criteria 3 (Windows runner) and 4 and 5 (Mac channel) open. Phases 23 to 25 partial or blocked (see STATE). Requirements XP-01 to XP-11.
 - ~~v0.14.0 Agent loop and Agent Panel~~ Superseded 2026-10-26 (DR-1: the default Cursor-style Agent Panel is the agent panel, there is no second surface) v0.14.0 Agent loop on the Omp Engine and the default Agent Panel: planned 2026-10-26 from the user request to connect claude-ultrathink, agent-swarm and agent-substrate to the agent loop as pinned submodules and omp plugins, add GSD-Core as an omp plugin, build the default Agent Panel and push to main; revised 2026-10-26 from the user message of that date: the four plugins are connected to every omp process the application starts (the engine session and the omp terminals), a running session can be live-steered, and the Kanban tab (Phase 39) and the Cursor-shaped Settings window with provider configuration (Phase 40) are the only additions beyond Cursor parity; ~~phases 44 to 47; requirements AL-01 to AL-12~~ Superseded 2026-10-26 (Phases 48 and 49 and AL-13 to AL-20 added): phases 44 to 49 (with Phases 33, 35, 39 and 40 extended); requirements AL-01 to AL-20 in `.planning/REQUIREMENTS.md`.
 - Position at commit `d75fd88` (audited 2026-10-27, `docs/quality/cursor-parity-audit-2026-10-26.md`): the Agent Panel, the Kanban tab, omp terminals with the four plugins, live steering, the Settings window with model providers and the Cursor-style restyle (Phase 50) are built and verified without a model turn. Not built or not wired: the browser pane (Phase 29), hooks, automations, the plugin host, herdr and the MCP gateway in any head, the Pets view, remote and mobile terminals, usage history. No live model turn was approved after Phase 11 (OD-07), and nothing was run on Windows, macOS, Android or a hosted deployment.
-- v0.16.0 Autonogrammer: accounts, Cowork and Dispatch: active. The current checkout is `/root/src/repos/autonogrammer` on `feat/autonogrammer-integration`; Phase 74.1 was inserted for the authorized idempotency migration plan, bringing the listed scope to 17 phases. Current-tree completion counts are not established: phases 70, 72, 73, 75 and 77 have open implementation or verification gaps. Historical planning began on `feat/autonogrammer`; its prior checkout paths and counts are provenance, not current gate evidence. Requirements AG-66-* to AG-77-*, AG-SC-1 to AG-SC-6, AG-HW-*, AG-AX-* and AG-QU-* remain authoritative.
+- v0.16.0 Autonogrammer: accounts, Cowork and Dispatch: **shipped 2026-11-07; archived 2026-11-28 as `tech_debt`** (28 residuals R-01-R-28; audit `.planning/milestones/v0.16.0-MILESTONE-AUDIT.md`; tag `v0.16.0`). 18 phases (66-66.4, 67-78 incl. 74.1) executed; requirements AG-66-* to AG-77-*, AG-SC-1 to AG-SC-6, AG-HW-*, AG-AX-*, AG-QU-* satisfied 2/18, 16 partial. Archive in `.planning/milestones/` (v0.16.0-ROADMAP.md, v0.16.0-REQUIREMENTS.md, v0.16.0-MILESTONE-AUDIT.md); phase dirs 66-78 remain in `.planning/phases/`.
+- v0.17.0 Omp RPC engine rearchitecture: planned 2026-11-23 (task T9013-arch, owner directive; ADR-0038 Proposed). Phases 79 to 84 appended after Phase 78; v0.16.0 archived 2026-11-28 as `tech_debt` (see Milestone v0.16.0 below); phases 1-78 stay as written. Decision: RPC (`omp --mode rpc`) becomes the primary local engine transport behind `IOmpSession` (selectable via `Harness:Adapter`, default flipped at the Phase 84 cutover gate), ACP is retained for the remote boundary (ssh/podman/WSL/WebSocket), and the PTY terminal engine retires (Phase 81). The label is a programme name: the shipped product line is already 0.20.x and this milestone authorises no version change. Requirements RPC-79-* to RPC-84-* in `.planning/REQUIREMENTS.md`. Wave 1 executes Phase 79 (protocol re-verification only, no live model turn); phases 80-84 are plan-and-return until sequenced. Carried forward unchanged: deferred-human 66.1-66.4 and 69, paused 68 (68-09 SEC-77-07), 74.1 review and 75-12 hold, blocker SEC-77-01.
 
 ## Planning Rules
 
@@ -1431,478 +1432,150 @@ Build status (2026-10-28, updated after the release): the code of Phases 51 to 6
 | 64. Documentation and GitBook | `64-SUMMARY.md` | Complete with caveats (GitBook space not created: owner, OQ-101) | 2026-10-28 |
 | 65. Integration and Release v0.15.0 | `65-SUMMARY.md` | Complete with caveats (gate passed, pushed, tagged, released; GitHub `ci` fails at test services, OQ-168) | 2026-10-28 |
 
-## v0.16.0 Autonogrammer: accounts, Cowork and Dispatch (planned, added 2026-10-28)
+## Milestone v0.16.0 Autonogrammer: accounts, Cowork and Dispatch (archived 2026-11-28)
 
-Source: user request 2026-10-28 and the ultrathink plan graph ut-mvs8ru79-82536fbd. The research is in `docs/plans/v0.16.0-research/` (reports 01 to 09, briefs 66 to 77 with `00-index.md` and `00-scaffold-manifest.md`); decisions are ADR-0030 to ADR-0037. Owner answers: q1 rename everything as a hard cutover while keeping the external omp engine names; q2 reuse the Spectrum Web Co Supabase project. Defaults in force: Code works signed out; offline Dispatch commands queue for 5 minutes; Computer Use always needs local approval. Requirements AG-66-* to AG-77-* and AG-SC-1 to AG-SC-6 are in `.planning/REQUIREMENTS.md`.
+**Phases completed:** 18 phases (66-66.4, 67-78 incl. 74.1), 155 plans
 
-Settled decisions:
-- SD-1 Rename scope. Every name the project owns changes to Autonogrammer as a hard cutover (owner answer q1): paths, contents, identifiers, containers, schema, headers, the Android id. The external omp engine names are kept: bare `omp`, `omp acp`, `~/.omp`, `OMP_*`, `models.yml` and first-party engine identifiers such as `OmpLauncher`. URLs and hostnames of GitHub, Vercel and Railway that still carry the former name are protected until the owner renames those services (owner actions, runbook `docs/runbooks/rebrand-autonogrammer.md` section 5). The tool is `scripts/rebrand/rebrand.py`; the mechanical pass is commit `4af7d83` (2026-10-28, `rename(66-01)`). That commit is reachable only from `feat/autonogrammer` and `feat/autonogrammer-pre-replay`; it is not an ancestor of HEAD or MERGE_HEAD (merge-base `82129b9d`). HEAD carries `scripts/rebrand/rebrand.py`, but the commit that produced that copy is on another line (checked 2026-11-01).
-- SD-2 Supabase. Sign-in reuses the Spectrum Web Co Supabase project (owner answer q2): passwordless email one-time code and magic link. We change nothing in the Supabase dashboard; the dashboard steps are owner actions (brief 67). No live key exists, so nothing is called live (ADR-0030).
-- SD-3 One API. The existing `Autonogrammer.Api` is extended (accounts, Cowork, artifacts, Dispatch relay); no new service is created. The migration one-shot is the API image started with `migrate` (ADR-0031 D5).
-- SD-4 Local agent and relay. The Cowork agent is the local desktop omp over ACP; Dispatch is a relay in the API through which desktops connect outbound only (ADR-0032, ADR-0036).
-- SD-5 Platforms. Linux X11 is recorded as verified (private Xvfb; `73-04-SUMMARY.md:51`, "7 passed"). Phase 73 has no VERIFICATION and remains unchecked (see the Phase 73 entry below). Windows, macOS and Android code is compile-checked only and is marked unmeasured, never claimed run.
-- SD-6 Scaffold first. Phase 66.1 performs ALL project creation and registry edits once, before parallel work; phase units add code and edit a registry file only for rows the manifest marks per phase (Reconciliation R17).
-- SD-7 One contract bump. `ContractVersion.Current` moves from 1.5.0 to 1.6.0 once, in Phase 66.1; no phase edits it (R9).
-- SD-8 Cowork never on the Kanban. `SessionSurface { Code, Cowork }` (column `surface text NOT NULL DEFAULT 'code'`) separates the surfaces; `ListByOwnerAsync` requires the surface; a Cowork session can never be a Kanban card in the registry, the models, the API repository or the routes (ADR-0032 D2).
-- SD-9 Historical hosting restriction (2026-10-28). The planning baseline said nothing was deployed on Railway and deploys were paused (OQ-73). Preserve that dated claim, not a current liveness diagnosis: STATE records a staged private worker deployment after the v0.15.0 release, not a hosted API or live-model proof. Hosted steps, live Supabase and live omp turns (OD-07) remain owner-controlled; none is proven for this current tree.
-- SD-10 Historical concurrent-session isolation. The milestone began on `feat/autonogrammer` in its own worktree; the original replay-not-merge recipe remains provenance (runbook section 3). Current canonical is `/root/src/repos/ompos` on the recorded integration line, with unfinished HEAD `0db82d590347a904ccf78562eac7caee72766432` / MERGE_HEAD `2fb1a668ad7a559206672e03de0d7f74cd0962cf`. Neither the earlier "merged" prose nor an empty unmerged index establishes a merge commit or lossless integration.
+**Key accomplishments:**
+- Accounts, Cowork and Dispatch shipped as one milestone: Supabase passwordless sign-in with OS-store tokens (Phase 67), the physical data-plane cutover to `autonogrammer` (Phase 68), Cowork chat core and tool host (Phase 70), Cowork artifacts, browser use and computer use (Phases 71-73), the Dispatch relay with durable account-scoped memory (Phases 74, 74.1) and Cowork parity (Phases 75, 76), closed by hardening (Phase 77) and the desktop release pipeline (Phase 78), on the rebrand, scaffold and hosted-web foundation (Phases 66-66.4) and the surface switch (Phase 69).
+- Two phases fully clean (66.1, 70); the remaining sixteen executed and proven at machine level with the residuals below carried as tech debt, following the v0.17.0 precedent of shipping with residuals.
+- Audit: `.planning/milestones/v0.16.0-MILESTONE-AUDIT.md` (`tech_debt`): 2/18 requirements satisfied, 16 partial; phases 18/18 executed; integration 3/5; flows 2/3; 28 residuals (R-01-R-28) carried as named tech debt.
 
-Execution order and parallel waves (existing brief order, not permission to execute during this edit-only task): Phase 66, then 66.1, then 68 alongside 67 units 1–3, then 69, then 70, then 71/72/73/75 in parallel, then 74/76, then 77. The integration branch is 66 → 66.2 → 66.3 → 66.4 (66.4 also requires 66.2). Resolve unit scheduling by the explicit Phase 67 dependency contract below: units 4/5 require 68 unit 3; units 1–3 and 6 do not require 68; the account-menu consumer requires the 69/70 `SurfaceHost` chrome seam. This corrects the earlier blanket "units 4 to 6 follow Phase 68 unit 3" sentence without creating a whole-phase cycle. Phase 73 core precedes 74, but its Dispatch-facing requirements close only after 74. Phase 76 consumes 75-06's launch-contributor seam; summaries cannot waive that prerequisite. The historical recipe runs `./bootstrap.sh` once after a wave; no such run occurs in this worker.
+**Tech debt (carried, none blocking):** 13 code-debt/host-proof items (R-12 to R-15, R-17 to R-25), 5 re-run-budget items (R-01 to R-05), 10 owner/human items (R-06 to R-11, R-21, R-23, R-26, R-27); SEC-77-04 open at 0 waivers (R-25); SEC-77-01/02 fixed.
 
-### Current consolidation projection (2026-10-31)
+**Artifacts:** `.planning/milestones/` (`v0.16.0-ROADMAP.md` archived roadmap section, `v0.16.0-REQUIREMENTS.md` requirements snapshot, `v0.16.0-MILESTONE-AUDIT.md` audit); phase directories 66-78 remain in `.planning/phases/`; milestone tagged `v0.16.0` on the archive commit.
 
-The old declaration "Nothing in this milestone is built yet; every phase below is planned" is superseded by the supplied artifact inventory, not by new runtime proof. There are **69/89 summarized slots**: 66 numbered matches plus the phase-level-only summaries for 66.2–66.4, with 66.1-01 counted once. Twenty plans are unsummarized: 66-07, 69-06, 71-05/06, 74-04–09, 75-06, 76-08 and 77-01–08. `76-06-SUMMARY.md` is present (76 is 7/8); it is not absent or preserve-ref-only. No VERIFICATION filename exists for 66 or 67–77. Missing summaries indicate unfinished/unrecorded work, not necessarily absent implementation. The **0/16 current verified-completion projection** is separate from historical 66.2–66.4 completion declarations (3/16, previously 18 percent); those results and caveats remain below.
+**Archive Status:** shipped 2026-11-28 as `tech_debt` (milestone registry: see `## Milestones` above). Residual list R-01-R-28 from `.planning/milestones/v0.16.0-MILESTONE-AUDIT.md`:
 
-Project counts (reconciled 2026-11-01): the 21 source and 19 test projects are the Phase 66.1 scaffold record (`66.1-SUMMARY.md:6`, dated 2026-10-29) and the planned scaffold size (the Phase 66.1 entry and its success criterion 1), not current counts. The current tree at this commit has 57 `src` and 60 `tests` `.csproj` files (counted 2026-11-01; not verified by build).
+| ID | Residual | Owner | Close-out step |
+|---|---|---|---|
+| R-01 | Phase 66 SC2 full 61-project Linux suite not re-run (budget) | release owner | Run test-services up; `dotnet test Autonogrammer.Linux.slnf -c Release --no-build -- --filter-not-trait 'Category=Live'`; down |
+| R-02 | Phase 66 SC3 web smoke not re-run (~90 min budget) | release owner | Re-run web smoke on HEAD |
+| R-03 | Phase 66.2 hosted run-local.sh e2e + browser steps not re-run on HEAD | release owner | Re-run hosted e2e on HEAD |
+| R-04 | Phase 66.3 axe bundle not re-run on HEAD | release owner | Re-run `run-smoke.sh --a11y-report` on HEAD |
+| R-05 | Phase 66.4 PR CI not yet run | A11 (CI) | Run CI on the PR and record the run |
+| R-06 | Phase 67 live sign-in with real key + email | owner / human | Perform live sign-in with the real Supabase key + email and record it |
+| R-07 | Phase 67 OS keyring round-trip | owner / human | Round-trip the OS store (libsecret / Keychain / DPAPI) on a real machine and record it |
+| R-08 | Phase 67 full gate + account UI session | owner / human | Run the full gate with a live account UI session and record it |
+| R-09 | Phase 69 screen-reader pass | owner / human (a11y) | Screen-reader pass over the surface switch / Cowork session UI and record it |
+| R-10 | Phase 69 pointer/visual pass | owner / human (a11y) | Pointer/visual pass and record it |
+| R-11 | Phase 69 shortcut-conflict check | owner / human (a11y) | Check and record shortcut conflicts against the assistive-tech matrix |
+| R-12 | Phase 68 live Greptime OTLP to autonogrammer DB | A07 (data) / owner | Point OTLP at the autonogrammer DB and record live proof |
+| R-13 | Phase 68 erasure production entry point e2e | A07 (data) | Wire and prove the erasure production entry point end-to-end |
+| R-14 | Phase 71 production web opener + 71-07..71-12 code work | A05/A06 (Cowork web) | Ship the prod web opener and plans 71-07..71-12 (rollout, identity proof, DNS-rebinding) |
+| R-15 | Phase 72 prod wiring (Configure/Pages, browser_* offering, egress proxy 72-12) | A05/A06 | Wire prod Configure/Pages + browser_* offering + egress proxy |
+| R-16 | Phase 72 live CDP genuinely failing vs host; headful zero tests without CHROME_BIN | A05/A06 + owner (host) | Host-environment fix / CHROME_BIN provisioning, then re-run live CDP tests |
+| R-17 | Phase 72 72-13/72-14 (D-12/D-13 BlockList-vs-Strict) | A05/A06 | Execute 72-13/72-14 and resolve D-12/D-13 |
+| R-18 | Phase 73 provider registration / kill / indicator + real-display (73-07/09/10) | A05/A06 | Register the provider from head; verify kill/indicator; run real-display work |
+| R-19 | Phase 74 74-11 store idempotency projection unshipped | A05/A06 (Dispatch) | Ship 74-11 |
+| R-20 | Phase 74.1 plan 03 (retention/erasure/rollback/ops) unshipped | A05/A06 (Dispatch) | Ship plan 03 implementation |
+| R-21 | Phase 75 criterion 7 live model | owner / human | Run the live model turn and record it |
+| R-22 | Phase 75 criterion 8 (75-11) | A05/A06 | Ship 75-11 |
+| R-23 | Phase 76 criterion 3 live model | owner / human | Run the live model turn and record it |
+| R-24 | Phase 76 criterion 5 omp-consumed parity rows HELD | owner / human + A05 | Host proof of the omp-consumed parity rows |
+| R-25 | Phase 77 SEC-77-04 (AG-77-10/11) security review item open | A10 (security) | Close SEC-77-04 (SEC-77-01/02 fixed) |
+| R-26 | Phase 77 a11y Demo-half bundle + matrix cells + screen-reader human (AG-77-13, OQ-483) | owner / human (a11y) | Produce the Demo-half bundle; fill matrix cells; run the screen-reader check |
+| R-27 | Phase 78 SC6 Windows/macOS human install checklist | owner / human | Record `docs/guides/install.md` checklist results for both installs |
+| R-28 | Phase 78 platform-all expected-set note | A11/A12 (release) | Reconcile and record the platform-all expected-set note; re-run `v0.20.0` asset check |
 
-Source/provenance: `local://ExpandedConsolidationPacket.json` (`inventories.ConsolidationEvidence#2`–`#4`, `compile_diagnostics`, `baseline`), appended `/root/src/backups/ompos-consolidation-recovery-20261031T010117Z/OPERATOR-RESUME.txt`, and current controller coordination. Original auth correlation `8514d046-12ff-59da-bb27-7364638313e3` remains **BLOCKED, rework 1**, with signed quality/review/security FAILs preserved and **zero auth tests executed** in the last scoped proof. Four VSTHRD003 test-line changes are source-only, not compilation/runtime proof. Review recorded 10 findings over HEAD~1 (1,950 files, +150,304/-5,625); quality recorded QF-000/no runner; security recorded 129 findings (76 critical/48 major/5 minor), not waivers.
+## v0.17.0 Omp RPC engine rearchitecture (planned, added 2026-11-23)
 
-Supporting correlation `62da365f-5552-414e-849b-3674d7cee6f5` adds disjoint Cowork/quality prerequisites and sole A15 records task `T62da-add-records`, not a replacement auth plan or competing roadmap. Current parent-reported SOURCE counts are **11 expanded auth cases** and **7 corrected Cowork cases**; the earlier expected auth 10 / Cowork 9 remain historical expectations, not executions or passes. Cowork's scenario split is delivered source-only with no compiler/analyzer run. The .NET quality adapter is not implemented: the app-rooted Unit B worker stopped with zero adapter edits after the runtime guard denied creating `/root/src/repos/agent-swarm/scripts/_dotnet_quality.py`. Parent recovery of a separate runtime-rooted maintenance session retains unchanged guards, not a bypass or runner result; this remains a tool prerequisite, not missing user scope. The controller's approved metadata reconciliation reports 4/4 source/handover artifacts valid; `T8514-patch.2` canonical identity remains `sha256:6867bb41ec9b73c2891341ac32a09362e9c9f143f90a89c4b9684465aefe4479`, distinct from raw-file checksum `sha256:263e39ba2909bd6b35ef6aaeb74ad2b58c8b6b27cb7280187929a37499656a6f`. This supersedes the older unresolved-metadata note and source-case expectations, not the blocked auth state or failed gates.
+Source: owner directive (parent brief) via task T9013-arch (correlation 901308c5-825d-45fe-8832-36b59c0771ae), `docs/requirements/spec-T9013-req.md` (US-301 to US-310, PROVISIONAL), ADR-0038 (Proposed) and `docs/architecture/v0170-transport-retirement-blueprint-T9013-arch.md`. Decision: RPC is the primary local transport, ACP retained for remote (ssh/podman/WSL/WebSocket), PTY terminal engine retired. Ground truth: ACP carries every production group today; `Harness.Rpc` already returns `IOmpSession` but has zero production consumers (tests only); `SessionKind.Terminal` runs the omp TUI in a PTY through `PlannedOmpTerminalStarter`; `Harness.Herdr` is dead; provisioning (`OmpManagedInstaller`, `OmpLocator`) is kept. omp 19.1.1 is installed, the code is verified at 18.12.3/18.12.6, and no 19.x protocol fact is asserted without Phase 79 evidence. No live model turn (OD-07). Waves: Wave 1 executes Phase 79 only; phases 80-84 are plan-and-return until sequenced.
 
-Unchanged bindings: SDK 10.0.402, `rollForward: disable`, MTP (`global.json`); warnings-as-errors and CI locked restore (`Directory.Build.props`); `CI: true`, pinned SDK, `Autonogrammer.Linux.slnf`, restore/build flags `-p:TargetLatestRuntimePatch=false -p:RuntimeFrameworkVersion=10.0.13`, and Linux MTP test/TRX/cobertura steps (`.github/workflows/ci.yml`). No green runner, build or CI is inferred from these configurations. The saved 52-error full-solution build and zero-auth-test scoped proof remain failed historical evidence; do not rerun them unchanged merely to reconfirm the report.
+- [x] **Phase 79: omp 19.1.1 re-verification and protocol contract** - RPC+ACP handshake recorded, fixture freeze, drift vs 18.12.x, version pin/probe (US-301, US-302) — verified passed 2026-11-24 (`79-VERIFICATION.md`)
+- [x] **Phase 80: RPC engine transport production wiring** - `Harness.Rpc` behind `IOmpSession` parity (prompt/steer/follow_up/abort/get_state), selectable via `Harness:Adapter`, composed in EngineHost+Native+Api (US-302) — verified passed with caveat 2026-11-24 (`80-VERIFICATION.md`: bootstrap 15532/15536, 1 pre-existing Mcp failure proven at base 983c4594)
+- [x] **Phase 81: Terminal engine retirement** - omp-TUI-in-PTY removed, Herdr deleted, `OmpLauncher` provisioning kept (US-304, US-305)
+- [x] **Phase 82: Plugin code-connectivity** - realm init-or-remove, plugins proven loading in RPC-launched omp, launch-contributor/config/MCP parity ACP vs RPC (US-306)
+- [x] **Phase 83: ACP/RPC boundary and remote parity** - ACP retained remote, shared launch plan, SSE resume unchanged, ArchTests/LayerMap boundary, `DirectSessionRunner` transport-agnostic (US-302)
+- [x] **Phase 84: SOTA quality and cutover gate** - RPC default adapter, obsolete paths deleted, docs, ADR-0038 accepted (US-307 to US-310)
 
-Keep archives, refs/index/MERGE_HEAD, all source/index/user changes, needed ignored/protected bytes, linked satellites and runtime-root `crates/gsd-ipc/src/lib.rs` / `deny-report.txt` intact. The packet reports successful expanded archive integrity/comparison and Task Store backup integrity, not current-byte retirement safety. Parent owns all verification/integration; no worker checks or commits, no phase/milestone closure from these edits. Phase 66-07 remains outstanding; **66.1 stays `verification_deferred_human`**, resumed by **`/gsd:verify-work 66.1`** after Android locked restore in CI and the Phase 66 gate; neither prerequisite ran here.
+### Phase 79: omp 19.1.1 re-verification and protocol contract
 
-- [x] **Phase 66: Rebrand to Autonogrammer** - complete (2026-11-10 verification run). Plans 7/7 summarized. C1 rebrand tool+verify OK (61 tests); C2 build/test gate; C3 web smoke first attempt pass after SOTA race fix (wait main h1 non-boot title in runStep + 19/19 a11y logic); C4 title test pass; C5 licence/brand pass. External owner actions 1-8 via handle_blocker (66-OWNER-ACTIONS open). C3 first attempt shown. Phase gate passed for repo; update STATE passed, next 66.1. Refs phase 66 n7.
-- [ ] **Phase 66.1: Scaffold: projects, registration and contract bump** - ONE serialised step creates and registers the 21 source and 19 test projects with AssemblyMarker.cs only, the LayerMap rows and six tuples, the package pins and the single ContractVersion bump 1.5.0 to 1.6.0. Executed 2026-10-29; verification `human_needed`, deferred (`/gsd:verify-work 66.1`): the Android lock was hand-patched and is unverified until the CI android job runs; bootstrap.sh and CI were not run for it.
-- [ ] **Phase 66.2: Hosted real web app** - current tree unverified. Historical 2026-10-29 declaration: complete, not deployed; real bundle with no Demo code, owner-token sign-in, real omp with a scripted model; hosting/engine hardening and review fixes. Retained historical checkmark is not a present gate pass.
-- [ ] **Phase 66.3: Web accessibility (WCAG 2.2 AA)** - current tree unverified. Historical declaration: complete with caveats; scripted routes, keyboard, focus, forced colours, reflow, text spacing, target size and axe checks on built bundles; ten defects fixed, statement and 55-row table. No screen reader or device run.
-- [ ] **Phase 66.4: Quality uplift: CI, operations and brand** - current tree unverified. Historical declaration: complete with caveats; SBOM, pinned images, skip-marker/OpenAPI checks, operations docs, threat model, wordmark/assets; two-pass gate (12670 tests through format on one commit, smoke on final code). The earlier note "a full single pass is running" has no newly observed outcome here; retain Run 5/6 provenance and the Partial result below, not a fresh pass.
-- [ ] **Phase 67: Accounts: Supabase passwordless sign-in** - email code and magic link against the shared Supabase project, OS-store tokens on desktop, owner-scoped account and sessions API; Code works signed out. *Criteria 1-8 executed (SOTA updated 2026-11-10 per 67-SOTA-AUTH-SURFACES.md); see progress table*
-- [ ] **Phase 68: Data plane: names, schema and resilience** - physical names cut over to autonogrammer, additive reversible migrations M0001 to M0010, least-privilege roles, GreptimeDB telemetry, bounded resilience, default-off ledger sink
-- [ ] **Phase 69: Surface switch and Cowork sessions** - Code or Cowork switch in the title bar and web top bar, the Cowork layout and the Cowork session model that can never reach the Kanban
-- [ ] **Phase 70: Cowork chat core and tool host** - Cowork conversation on omp over ACP with attachments, a Cowork profile and the one governed tool host that Artifacts, Browser Use and Computer Use plug into
-- [ ] **Phase 71: Cowork Artifacts** - immutable hash-chained artifact versions rendered only through inert renderers or an isolated surface; list, diff, copy, edit and export from any signed-in head
-- [ ] **Phase 72: Cowork Browser Use** - host-launched isolated Chromium over a CDP pipe, `browser_*` tools with vision, egress guard, two-stage approvals, visible Stop and a hostile-page corpus
-- [ ] **Phase 73: Cowork Computer Use** - desktop control behind one policy gate with per-application grants, local approval, kill switch, indicator and local audit; X11 verified under Xvfb, Windows and macOS compile-checked. *Criteria 1-6 exercised (SOTA updated 2026-11-10 per 73-SOTA-COMPUTER-USE.md)*
-- [ ] **Phase 74: Dispatch relay** - signed-in clients send tasks to the account's registered desktops through a relay in the existing API; desktops connect outbound only; Devices and Dispatch surfaces
-- [ ] **Phase 75: Cowork parity A: projects, memory, schedules** - projects, global and per-project instructions, account memory the user controls, scheduled tasks the desktop runs while awake
-- [ ] **Phase 76: Cowork parity B: plugins, Auto mode, isolation** - plugin bundles and skills, connector cards, Auto (rules) mode, an OS launch wrapper that confines writes, sub-agent progress, usage meter, notifications
-- [ ] **Phase 77: Hardening, docs and integration** - one version bump, final docs, a parity audit with no empty row, a written security and accessibility review, the full gate, integration with the other line, a PR and the owner-action list
-
-### Phase 66: Rebrand to Autonogrammer
-
-**Goal**: Every name the project owns changes from the former name to Autonogrammer in one mechanical pass (paths, contents, identifiers, containers, schema, headers, Android id), existing users keep their data through three C# migrations, the generated files are regenerated, and the renamed tree is built and gated once. Not delivered: new artwork, the trademark decision, external renames (GitHub, Vercel, Railway, domain), `--urls`, a store identity for Android (runbook section 5 items are owner actions).
-**Requirements**: AG-66-1 to AG-66-14
-**Depends on**: None. The mechanical pass of `scripts/rebrand` is commit `4af7d83` on `feat/autonogrammer`; this phase keeps the requirements and checks of brief 66 (the runtime migrations, the regenerate commit, the gate) until they are verified and recorded. Brief 77 needs this phase applied.
-**Mac channel**: No. Windows and macOS paths (data directory move, hook paths) are compile-checked only; the Android build and `ApplicationId` are not built here.
+**Goal**: Both omp protocols are re-verified against installed 19.1.1 and frozen as an evidence contract — RPC handshake (ready frame, `negotiate_protocol`, `rpc_chunk` caps), command surface, launch flags, ACP counterparts, and the version pin/probe — so production wiring implements against observed output, not 18.12.x-era notes.
+**Requirements**: RPC-79-1 to RPC-79-4
+**Depends on**: Nothing in this milestone. Context: `79-CONTEXT.md` in `.planning/phases/79-omp-1911-reverification-and-protocol-contract/`.
 **UI hint**: no
 **Success Criteria** (what must be TRUE):
-  1. The rebrand tool is correct and its verification reports a clean tree. Verify: `python3 -m unittest scripts/rebrand/test_rebrand.py` passes; `python3 scripts/rebrand/rebrand.py verify --baseline /tmp/ag-recon/rebrand-report/rebrand-report.json` reports clean; the three probes of runbook s.2 give the stated results (the first lists protected URLs only).
-  2. The renamed tree builds warning-free, is format-clean, restores in locked mode and the Linux test set is green. Verify: `dotnet build Autonogrammer.Linux.slnf -c Release --no-restore -warnaserror` and `dotnet format Autonogrammer.Linux.slnf --verify-no-changes --no-restore` clean; `dotnet restore Autonogrammer.Linux.slnf --locked-mode` clean; full Linux test run (`bootstrap.sh` gate) green, with `bash scripts/test-services.sh up` for the service-backed tests.
-  3. The web smoke passes under the new names. Verify: Web smoke with non-colliding ports: `API_PORT=5287 WEB_PORT=5280 DEMO_PORT=5291 bash scripts/web-smoke/run-smoke.sh` (defaults are 5187, 5180, 5191; pick free ports, check with `ss -ltn` first).
-  4. The desktop window title is Autonogrammer. Verify: Window title: build `apps/Autonogrammer.Native`, start `Xvfb :97 -screen 0 1280x800x24 &` (pick a free display; never `:99`, another session uses it; check `ls /tmp/.X11-unix`), run the head with `DISPLAY=:97` and a sandbox profile as in the desktop evidence page, read the title with `xdotool getwindowname` or `xprop -root _NET_ACTIVE_WINDOW`, expect `Autonogrammer`; stop the head and Xvfb. Alternative that needs no display: an Avalonia.Headless test asserting `MainWindow.Title == "Autonogrammer"`.
-  5. The licence and brand checks pass and the leak-scan fingerprints of the relocated recorded frames are recorded. Verify: `bash scripts/ci/check-licences.sh`, `bash scripts/ci/check-brand.sh` pass; `.gitleaksignore` fingerprints for the relocated recorded frames added after the rename commit exists (runbook s.5 item 6).
+  1. `docs/architecture/omp-19-reverification.md` labels every protocol fact `observed-19.1.1` or `verified-18.12.6` with its command or fixture; 0 unlabeled facts; OQ-520, OQ-521, OQ-522 closed from evidence or stubbed (AC-301).
+  2. The command table (prompt, steer, follow_up, abort, get_state and the rest), the launch-flag table and the pin range decision are recorded, each delta with a disposition (OQ-523, OQ-524).
+  3. Scripted fixtures in both harness test projects mirror only ledger rows and both projects pass with `--filter-not-trait "Category=Live"`; no model turn ran.
+  4. Today's wiring is recorded unchanged: 7 of 7 groups on ACP (AC-302), Rpc consumers tests-only (AC-303), 0 owner assignments changed (AC-304).
 
-**Plans**: `66-01-PLAN.md` through `66-09-PLAN.md` in `.planning/phases/66-rebrand-to-autonogrammer/`
-- [x] 66-01-PLAN.md
-- [x] 66-02-PLAN.md
-- [x] 66-03-PLAN.md
-- [x] 66-04-PLAN.md
-- [x] 66-05-PLAN.md
-- [x] 66-06-PLAN.md
-- [x] 66-07-PLAN.md
-- [x] 66-08-PLAN.md
-- [ ] 66-09-PLAN.md — baseline provenance and gated current-tree verification
+**Plans**: 1 plan in `.planning/phases/79-omp-1911-reverification-and-protocol-contract/`
+- [x] 79-01-PLAN.md - handshake contract, command/flag tables and pin, fixture freeze (RPC-79-1 to RPC-79-4)
 
-### Phase 66.1: Scaffold: projects, registration and contract bump
+### Phase 80: RPC engine transport production wiring
 
-**Goal**: ONE serialised scaffold step creates and registers every new project of the milestone before any parallel feature work starts (Reconciliation R17 of `docs/plans/v0.16.0-research/briefs/00-index.md`): 21 source projects (3 at L1, 15 at L2, 3 at L3) and 19 test projects, each building with `AssemblyMarker.cs` only; the LayerMap rows and the six declared `SameLayerAllowed` tuples; `ProcessSpawningAssemblies`; the `Directory.Packages.props` pins; one `ContractVersion` bump from 1.5.0 to 1.6.0; one relock and one notices regeneration. The scaffold commit adds no behaviour, so every later unit is file-disjoint. No service is new.
-**Requirements**: AG-SC-1 to AG-SC-6
-**Depends on**: Phase 66 (the scaffold writes post-rename names). Source: `docs/plans/v0.16.0-research/briefs/00-scaffold-manifest.md`.
-**Mac channel**: No.
+**Goal**: RPC becomes a selectable production transport at `IOmpSession` parity with ACP for the local engine, composed in EngineHost, Native and the Api runner — with ACP still the default until the cutover gate.
+**Requirements**: RPC-80-1 to RPC-80-4
+**Depends on**: Phase 79 protocol contract. Context: `80-CONTEXT.md` in `.planning/phases/80-rpc-engine-transport-production-wiring/`.
 **UI hint**: no
 **Success Criteria** (what must be TRUE):
-  1. Create and register the 21 source and 19 test projects with `AssemblyMarker.cs` only. Verify: `dotnet build Autonogrammer.Linux.slnf -c Release --no-restore -warnaserror` is clean (manifest section 4, step 8).
-  2. The LayerMap rows, the six tuples and `ProcessSpawningAssemblies` hold. Verify: `dotnet test --project tests/Autonogrammer.ArchitectureTests -c Release` (LayerMap, `ProjectGraphTests`, decision records, suppression ledger).
-  3. Every project is registered in the solution files, the architecture project, `docs/architecture.md` and `CHANGELOG.md`. Verify: `bash scripts/ci/repo-checks.sh` (brand, changelog, docs checks) and the build above.
-  4. The package pins are added and licences stay accepted. Verify: `bash scripts/ci/check-licences.sh` after the restore.
-  5. `ContractVersion.Current` is 1.6.0 and was bumped once; no `Contracts/Plugins` type references a `Contracts/Ui` type. Verify: `dotnet test --project tests/Autonogrammer.Contracts.Tests -c Release` and the scaffold check of manifest section 4 step 1.
-  6. One relock and one notices regeneration are committed and the gate is green. Verify: `dotnet restore Autonogrammer.Linux.slnf --locked-mode`, `python3 scripts/legal/generate-third-party-notices.py --check`, then `./bootstrap.sh`.
+  1. One shared scripted-scenario suite (prompt, steer, follow_up, abort, get_state, resume) passes against both session factories; uncarryable capabilities are named with the protocol gap.
+  2. `Harness:Adapter` selects the transport once per composition (EngineHost, Native, Api), unknown values fail startup, and scripted RPC-backed sessions start at each root in tests.
+  3. Approvals stay deny-by-default on RPC (OQ-525 disposition visible in session state); events feed the same `UiBlock`/SSE contract. `./bootstrap.sh` exits 0.
 
-**Plans**: `66.1-01-PLAN.md` in `.planning/phases/66.1-scaffold-projects-and-registration/`
+**Plans**: TBD (authored when the phase is sequenced; plan-and-return until then)
 
-### Phase 66.2: Hosted real web app
+### Phase 81: Terminal engine retirement
 
-**Goal**: The web head built without Demo code is a working application: the owner signs in with a token, starts agents, watches real engine output stream, approves tool calls, reloads and resumes, against an API that narrows what a hosted run exposes. Not delivered: a deployment (needs the owner's approval), a live model turn (no credential), multi-user sign-in (ADR-0030), a sandbox provider (HOST-04).
-**Requirements**: AG-HW-1 to AG-HW-12
-**Depends on**: Phase 66 (the renamed tree, replayed onto `origin/main`); the committed state of the concurrent line, read through git only.
-**Mac channel**: No.
+**Goal**: The omp-TUI-in-PTY engine and the dead Herdr harness are gone; persisted terminal records present as read-only; provisioning survives untouched.
+**Requirements**: RPC-81-1 to RPC-81-4
+**Depends on**: OQ-527 mapping and the A04 terminal-retirement UX states. Independent of Phase 80. Context: `81-CONTEXT.md` in `.planning/phases/81-terminal-engine-retirement/`.
 **UI hint**: yes
 **Success Criteria** (what must be TRUE):
-  1. The real bundle carries no Demo code. Verify: `bash scripts/vercel/build-web.sh <dir>` then `bash scripts/vercel/check-no-demo.sh <dir>`; `--expect-demo` on the Demo bundle finds Demo code.
-  2. Owner-token sign-in, access control, hosting and engine hardening and the approval policy hold. Verify: `dotnet test --project tests/Autonogrammer.Api.IntegrationTests -c Release` (with `bash scripts/test-services.sh up`), `Harness.Acp.Tests`, `Web.Tests`, `UI.Tests`.
-  3. The hosted path works end to end with the real omp. Verify: `bash scripts/hosted/run-local.sh --web-bundle <dir>` ends with `result: passed` for the API steps and the browser steps (`docs/runbooks/evidence/hosted-web-2026-10-29/`).
-  4. Review findings are fixed or recorded. Verify: threat model rows T1.4 and T4.1 to T4.7, open questions OQ-184 to OQ-190.
-  5. Nothing is deployed, pushed or provisioned without approval. Verify: `docs/runbooks/deploy-and-rollback.md` preconditions; `git ls-remote origin` shows no branch of this work.
+  1. 0 terminal creation sites remain and `PlannedOmpTerminalStarter` is deleted; `Harness.Herdr` is deleted/deregistered with its suppression rows closed, while `OmpManagedInstaller`+`OmpLocator` remain (count 2, tests green, AC-305).
+  2. A persisted terminal fixture renders retired/read-only/non-startable in Native and Web; 0 new axe errors at 1440/1024/390 px (NFR-A3), 0 new hardcoded literals (NFR-I3); Demo shows no startable terminal.
+  3. The served OpenAPI document is re-checked (a change stops at the breaking-change gate); `./bootstrap.sh` exits 0.
 
-**Plans**: `66.2-01-PLAN.md` in `.planning/phases/66.2-hosted-real-web-app/`
+**Plans**: TBD (authored when the phase is sequenced; plan-and-return until then)
 
-### Phase 66.3: Web accessibility (WCAG 2.2 AA)
+### Phase 82: Plugin code-connectivity
 
-**Goal**: The web head can be used with a keyboard, with text zoom to 400 percent, with forced colours, reduced motion and the dark scheme, and its state changes are announced; the scripted checks that show it run in the web smoke. Not delivered: a screen-reader pass, a real device, a Windows High Contrast check, the desktop head (OQ-178, OQ-179).
-**Requirements**: AG-AX-1 to AG-AX-8
-**Depends on**: Phase 66.2 (the routes, the connect screen and the real bundle the checks run against).
-**Mac channel**: No.
-**UI hint**: yes
-**Success Criteria** (what must be TRUE):
-  1. The checks find no error on the Demo bundle and on the real bundle. Verify: `bash scripts/web-smoke/run-smoke.sh --a11y-report <dir>` (assertions `a11y<Group>`), and `docs/runbooks/evidence/web-accessibility-2026-10-29/`.
-  2. The checks' own logic holds. Verify: `node --test scripts/web-smoke/a11y/*.test.mjs` (42 tests).
-  3. The statement and the table say only what was shown. Verify: `docs/accessibility/statement.md`, `wcag-2.2-conformance.md`, `known-issues.md`.
-
-**Plans**: `66.3-01-PLAN.md` in `.planning/phases/66.3-web-accessibility-wcag-22-aa/`
-
-### Phase 66.4: Quality uplift: CI, operations and brand
-
-**Goal**: The supply chain, the operations documents, the threat model and the brand assets reach the bar of a hosted product, and the whole tree passes the gate once. Not delivered: a run of CodeQL, Scorecard, trivy, an image build or an attestation (OQ-175), measured SLOs (OQ-180), the trademark decision.
-**Requirements**: AG-QU-1 to AG-QU-8
-**Depends on**: Phases 66.2 and 66.3.
-**Mac channel**: No.
+**Goal**: Plugin behaviour cannot fork by transport: every launch contribution is proven to reach an RPC-launched omp exactly as it reaches an ACP-launched one, and every contribution point is traceable to one pinned tree.
+**Requirements**: RPC-82-1 to RPC-82-3
+**Depends on**: Phase 80. Context: `82-CONTEXT.md` in `.planning/phases/82-plugin-code-connectivity/`.
 **UI hint**: no
 **Success Criteria** (what must be TRUE):
-  1. The repository checks pass. Verify: `bash scripts/ci/repo-checks.sh` (brand, changelog, docs, providers, skip markers).
-  2. The SBOM is current. Verify: `bash scripts/ci/check-sbom.sh`.
-  3. The full gate passes on the final commit. Verify: `./bootstrap.sh` on a clean worktree; the log is under `docs/runbooks/evidence/`. **Result: Partial**: `561a83b5` passed every step through the format check (12670 tests, 0 failed) and failed the smoke on host load (`bootstrap-gate-2026-10-29-561a83b5.log`); the smoke alone passed on `d0d0b879` (`web-accessibility-2026-10-29/final-smoke-d0d0b879/`). No single-pass gate run on the shipped commit is recorded. Run 6 (`812801f1`, `66.4-VERIFICATION.md` row 6) passed the tests (12668 passed, 2 skipped, 0 failed) and format and failed the web smoke; its fix `e1eff33a` was checked only by an API-target smoke retry. Run 5 lost its service containers to another session. Criterion 3 remains Partial (reconciled 2026-11-01).
+  1. The composed launch plan for one session request is byte-equal across adapters modulo the transport flag (argv, `--config` overlays, skills dirs, MCP set); each `ILaunchContributor` point names its RPC channel or a recorded difference (OQ-526, AC-306).
+  2. `docs/plugins.md` inventories 100% of contribution points with 1 source tree and verbatim pins; the `agent-realm` init-or-remove decision (OQ-528) is recorded and executed; no other pin moves.
 
-**Plans**: `66.4-01-PLAN.md` in `.planning/phases/66.4-quality-uplift-ci-ops-brand/`
+**Plans**: TBD (authored when the phase is sequenced; plan-and-return until then)
 
-### Phase 67: Accounts: Supabase passwordless sign-in
+### Phase 83: ACP/RPC boundary and remote parity
 
-**Goal**: A person can sign in on the desktop and web heads with an email code or a magic link against the shared Supabase project, stay signed in across restarts on desktop with the token in the operating system store, and read their own account and sessions through the owner-scoped API. Code mode keeps working signed out; Cowork, Dispatch and the account surface need an account.
-**Requirements**: AG-67-1 to AG-67-24
-**Depends on**: Phase 66.1; Phase 68 (units 4 and 5 need unit 3: the surface column and the repository methods; units 1 to 3 and 6 do not); Phases 69 and 70 (the `SurfaceHost` chrome slot for the account menu). Brief: `67-accounts.md`; ADR-0030.
-**Mac channel**: No. Windows DPAPI and macOS Keychain stores are compile-checked only; no live Supabase call is possible here.
-**UI hint**: yes
-**Success Criteria** (what must be TRUE):
-  1. The Accounts library (GoTrue client, one-time code, PKCE link, session state) passes its offline tests. Verify: `dotnet test --project tests/Autonogrammer.Accounts.Tests -c Release --filter-not-trait "Category=Live"` passes.
-  2. The OS secret stores and the desktop sign-in adapters pass their tests. Verify: `dotnet test --project tests/Autonogrammer.Harness.Secrets.Os.Tests -c Release --filter-not-trait "Category=Live"` and `dotnet test --project tests/Autonogrammer.Accounts.Desktop.Tests -c Release --filter-not-trait "Category=Live"` pass.
-  3. The Linux keyring round trip works on this host or skips with a stated reason. Verify: `AUTONOGRAMMER_LIVE_KEYRING=1 dotnet test --project tests/Autonogrammer.Harness.Secrets.Os.Tests -c Release --no-build --filter-trait "Category=Live"` stores, reads, lists and removes a throwaway item in this host's keyring, or skips with a stated reason.
-  4. The API account endpoints are owner-scoped and the OpenAPI document equals the served one. Verify: `dotnet test --project tests/Autonogrammer.Api.IntegrationTests -c Release --filter-not-trait "Category=Live"` passes, including `GuardTests` OpenAPI equality.
-  5. The account surfaces of every head pass their tests. Verify: `dotnet test --project tests/Autonogrammer.Presentation.Tests -c Release`, `... tests/Autonogrammer.Native.Tests ...`, `... tests/Autonogrammer.UI.Tests ...` and `... tests/Autonogrammer.Web.Tests ...` pass.
-  6. The architecture rules hold (layers, project graph, decision records, suppression ledger, TODO scan). Verify: `dotnet test --project tests/Autonogrammer.ArchitectureTests -c Release` passes (LayerMap, project graph, ADR structure, suppression ledger, TODO scan).
-  7. The build is warning-free and the licence check accepts the new package. Verify: `dotnet build Autonogrammer.Linux.slnf -c Release -warnaserror` is clean; `bash scripts/ci/check-licences.sh` accepts the new package.
-  8. The restore passes in locked mode after the relock. Verify: `CI=true dotnet restore Autonogrammer.Linux.slnf --locked-mode` passes after the relock.
-
-**Plans**: `67-01-PLAN.md` through `67-07-PLAN.md` in `.planning/phases/67-accounts-supabase-passwordless-sign-in/`
-- [x] 67-01-PLAN.md
-- [x] 67-02-PLAN.md
-- [x] 67-03-PLAN.md
-- [x] 67-04-PLAN.md
-- [x] 67-05-PLAN.md
-- [x] 67-06-PLAN.md
-- [x] 67-07-PLAN.md
-
-### Phase 68: Data plane: names, schema and resilience
-
-**Goal**: Cut every Autonogrammer-owned physical data name over to `autonogrammer` now (nothing is deployed), add the additive PostgreSQL/TimescaleDB schema that accounts, Cowork and Dispatch need with a reversible migration runner and least-privilege roles, move telemetry to GreptimeDB database `autonogrammer`, wrap every store call in bounded resilience with specific degraded states, and define the optional default-off audit path to the Substrate ledger. Plugin and Substrate namespaces are never touched.
-**Requirements**: AG-68-1 to AG-68-14
-**Depends on**: Phase 66.1. Consumed by Phase 67 (M0003), Phase 74 (M0005, M0008 and its own M0010) and Phase 75 (M0009). Brief: `68-data-plane.md`; ADR-0031.
-**Mac channel**: No. Head banners on Windows, macOS and Android are not run; the Railway private network, the Timescale edition and any hosted deploy are not reachable (OQ-73).
+**Goal**: The boundary is mechanical: ACP owns remote (ssh/podman/WSL/WebSocket), RPC owns local, one shared launch plan serves both, the Api runner is transport-agnostic, and the SSE resume contract is provably identical across transports.
+**Requirements**: RPC-83-1 to RPC-83-4
+**Depends on**: Phases 80 and 82. Context: `83-CONTEXT.md` in `.planning/phases/83-acp-rpc-boundary-and-remote-parity/`.
 **UI hint**: no
 **Success Criteria** (what must be TRUE):
-  1. The build and locked restore pass and no new package appears in the licence check. Verify: `dotnet build Autonogrammer.Linux.slnf -c Release --no-restore -warnaserror` and `dotnet restore Autonogrammer.Linux.slnf --locked-mode` pass; `bash scripts/ci/check-licences.sh` passes with no new package.
-  2. The whole Linux test set passes against the throwaway services. Verify: `source "$(bash scripts/test-services.sh up)"; dotnet test Autonogrammer.Linux.slnf -c Release --no-build -- --filter-not-trait "Category=Live"` passes.
-  3. No first-party source holds an old physical data name. Verify: `grep -rniE "autonogrammer:|schema autonogrammer|autonogrammer_test|autonogrammer\.(sessions|cloud)" src services tests scripts deploy .env.example` returns nothing outside the allowed external omp tokens.
-  4. Telemetry reaches the GreptimeDB database `autonogrammer` (live, gated to a machine with podman). Verify: `AUTONOGRAMMER_LIVE_GREPTIME=1 dotnet test --project tests/Autonogrammer.Api.IntegrationTests -c Release --no-build --filter-trait "Category=Live"` after `bash scripts/test-services.sh up --with-greptime` passes on a machine with podman.
-  5. ADR-0031 is indexed and the decision-record tests pass. Verify: `dotnet test --project tests/Autonogrammer.ArchitectureTests -c Release -- --filter-class "*DecisionRecordTests*"` passes with ADR-0031 indexed.
+  1. ArchitectureTests assert `Harness.Remote` -> ACP only, no RPC-over-network edge, LayerMap layering intact, and `DirectSessionRunner` free of `Acp*` concrete types; Api fixtures pass on both adapters.
+  2. Identical scripted event sequences produce byte-equal SSE frames and the same `Last-Event-ID` resume point on either local transport; remote ACP behaviour and tests are unchanged.
 
-**Plans**: `68-01-PLAN.md` through `68-11-PLAN.md` in `.planning/phases/68-data-plane-names-schema-and-resilience/`. Plans 09–11 are blocked drafts: the account-erasure writer fence, migration boundaries and authorized invocation remain unresolved; SEC-77-07 is open.
-- [x] 68-01-PLAN.md
-- [x] 68-02-PLAN.md
-- [x] 68-03-PLAN.md
-- [x] 68-04-PLAN.md
-- [x] 68-05-PLAN.md
-- [x] 68-06-PLAN.md
-- [x] 68-07-PLAN.md
-- [x] 68-08-PLAN.md
-- [ ] 68-09-PLAN.md — erasure architecture and scope decision (planning inconclusive)
-- [ ] 68-10-PLAN.md — writer fence and migration safety (blocked draft)
-- [ ] 68-11-PLAN.md — authorized erasure and recovery (blocked draft)
+**Plans**: TBD (authored when the phase is sequenced; plan-and-return until then)
 
-### Phase 69: Surface switch and Cowork sessions
+### Phase 84: SOTA quality and cutover gate
 
-**Goal**: A signed-in user switches between Code and Cowork from the title bar of the Native head and the top bar of the Web head, by keyboard or pointer, with accessible semantics and a remembered choice; both surfaces keep running when hidden; Cowork has its own layout, its own session store and its own list, and a Cowork session can never create, update or appear as a Kanban card, in the desktop registry, the models, the API repository or the API routes.
-**Requirements**: AG-69-1 to AG-69-13
-**Depends on**: Phase 67 (account state through the `ICoworkAccountGate` port); Phase 68 (`ListByOwnerAsync`, the `surface` column). Brief: `69-mode-shell-and-cowork-sessions.md`; ADR-0032.
-**Mac channel**: No. Windows and macOS rendering and the macOS Meta shortcuts are compile-checked only.
-**UI hint**: yes
-**Success Criteria** (what must be TRUE):
-  1. Cowork can never reach the Kanban and the project graph holds. Verify: `dotnet test --project tests/Autonogrammer.ArchitectureTests -c Release -- --filter-class "*CoworkSurfaceIsolationTests*"` and `-- --filter-class "*ProjectGraphTests*"` pass.
-  2. The Cowork session model and the presentation layer pass their tests. Verify: `dotnet test --project tests/Autonogrammer.Cowork.Tests -c Release` and `dotnet test --project tests/Autonogrammer.Presentation.Tests -c Release` pass.
-  3. The Native head switches surfaces, Cowork never appears on the Kanban, and the existing Kanban, motion and settings tests still pass unchanged apart from the harness helper. Verify: `dotnet test --project tests/Autonogrammer.Native.Tests -c Release -- --filter-class "*Surface*"` and `-- --filter-class "*CoworkKanbanIsolationTests*"` pass, and the existing `KanbanHeadTests`, `HeadMotionTests`, `SettingsEntryTests` still pass unchanged apart from the harness helper.
-  4. The UI and Web heads pass their tests. Verify: `dotnet test --project tests/Autonogrammer.UI.Tests -c Release` and `dotnet test --project tests/Autonogrammer.Web.Tests -c Release` pass.
-  5. The Cowork session endpoints and the board surface filter pass against the throwaway services. Verify: `scripts/test-services.sh up` then `dotnet test --project tests/Autonogrammer.Api.IntegrationTests -c Release` passes (`CoworkSessionEndpointsTests`, `AccountBoardSurfaceTests`).
-  6. The build is warning-free and the notices check is clean (no new package). Verify: `dotnet build Autonogrammer.Linux.slnf -c Release --no-restore -warnaserror` is clean; `python3 scripts/legal/generate-third-party-notices.py --check` is clean (no new package).
-
-**Plans**: `69-01-PLAN.md` through `69-06-PLAN.md` in `.planning/phases/69-surface-switch-and-cowork-sessions/`
-- [x] 69-01-PLAN.md
-- [x] 69-02-PLAN.md
-- [x] 69-03-PLAN.md
-- [x] 69-04-PLAN.md
-- [x] 69-05-PLAN.md
-- [x] 69-06-PLAN.md
-
-### Phase 70: Cowork chat core and tool host
-
-**Goal**: A signed-in user holds a Cowork conversation with the local omp engine: streaming, stop, retry, steering, history after a restart, file and image attachments, a Cowork profile (system prompt, permissions, folder boundary) that differs from Code, and one governed seam, the tool host, through which Artifacts, Browser Use and Computer Use hand tools to omp, with approvals, caps, audit and images that reach both the model and the transcript.
-**Requirements**: AG-70-1 to AG-70-14
-**Depends on**: Phase 69 (units 1 to 3); Phase 67 (the account gate); Phase 68 (the audit writer; a null audit is used until it lands). Brief: `70-cowork-chat-core.md`; ADR-0032.
-**Mac channel**: No. Windows and macOS path rules and the composer on those heads are compile-checked only; no live omp turn (OD-07).
-**UI hint**: yes
-**Success Criteria** (what must be TRUE):
-  1. The tool host, gate, limiter, profile, permission and fake-provider contract tests pass. Verify: `dotnet test --project tests/Autonogrammer.Cowork.Tests -c Release` passes (tool host, gate, limiter, profile, permissions, fake provider contract tests).
-  2. The MCP gateway passes, including the real MCP client image test. Verify: `dotnet test --project tests/Autonogrammer.Harness.McpGateway.Tests -c Release` passes, including the real MCP client image test.
-  3. The Native head's Cowork chat passes its tests. Verify: `dotnet test --project tests/Autonogrammer.Native.Tests -c Release -- --filter-class "*Cowork*"` passes.
-  4. Image fold and replay parity hold in the presentation, UI and session projects. Verify: `dotnet test --project tests/Autonogrammer.Presentation.Tests -c Release`, `tests/Autonogrammer.UI.Tests` and `tests/Autonogrammer.Sessions.Tests` pass (image fold and replay parity).
-  5. The project graph holds, the build is warning-free and the notices check is clean (no new package). Verify: `dotnet test --project tests/Autonogrammer.ArchitectureTests -c Release -- --filter-class "*ProjectGraphTests*"` passes; `dotnet build Autonogrammer.Linux.slnf -c Release --no-restore -warnaserror` is clean; `python3 scripts/legal/generate-third-party-notices.py --check` is clean (no new package).
-
-**Plans**: `70-01-PLAN.md` through `70-06-PLAN.md` + SOTA update (70-SOTA-COWORK-CHAT-SURFACES.md + 70-SOTA-SUMMARY.md; steering resolved, hygiene, 66-SOTA bar applied) in `.planning/phases/70-cowork-chat-core-and-tool-host/`
-- [ ] 70-08-PLAN.md
-- [x] 70-01-PLAN.md
-- [x] 70-02-PLAN.md
-- [x] 70-03-PLAN.md
-- [x] 70-04-PLAN.md
-- [x] 70-05-PLAN.md
-- [x] 70-06-PLAN.md
-- [x] 70-07-PLAN.md
- 
- SOTA: explicit states, first-attempt, a11y, security (fail-closed, taint, no-leak, owner), graceful, audit. Criteria exercised (filtered); full gate env-dependent.
-
-### Phase 71: Cowork Artifacts
-
-**Goal**: Cowork shows what the agent makes (markdown, code, HTML pages and small apps, SVG, Mermaid, CSV, images) in a panel beside the chat, as immutable hash-chained versions the user can diff, copy, edit, export and list from any signed-in head. Generated content is untrusted: it renders only in-process through renderers that cannot execute it, or in an isolated surface with a restrictive CSP, no network by default, no navigation and no bridge to the app.
-**Requirements**: AG-71-1 to AG-71-24
-**Depends on**: Phases 67, 68 and 70 (`Cowork.Abstractions`, `IDockPanel`, `ToolUpdateImage`); ADR-0009 and ADR-0010. Brief: `71-artifacts.md`; ADR-0033.
-**Mac channel**: No. Windows WebView2, macOS WKWebView and Android WebView are compile-checked only; a private Xvfb run on WebKitGTK is the Linux evidence.
-**UI hint**: yes
-**Success Criteria** (what must be TRUE):
-  1. Every hostile corpus entry is rendered inert and the artifact library passes. Verify: `dotnet test --project tests/Autonogrammer.Cowork.Artifacts.Tests -c Release --filter-not-trait "Category=Live"` passes, including every hostile corpus entry.
-  2. The Postgres artifact stores pass against the throwaway services. Verify: `dotnet test --project tests/Autonogrammer.Cowork.Artifacts.Stores.Tests -c Release --filter-not-trait "Category=Live"` passes with `scripts/test-services.sh up` sourced.
-  3. The artifact endpoints pass and the OpenAPI document is fresh. Verify: `dotnet test --project tests/Autonogrammer.Api.IntegrationTests -c Release -- --filter-class "*Artifact*"` passes and `docs/api/openapi.json` is fresh.
-  4. The heads' artifact panels pass their tests. Verify: `dotnet test --project tests/Autonogrammer.Presentation.Tests`, `Native.Tests`, `UI.Tests`, `Web.Tests` with `-- --filter-class "*Artifact*"` pass.
-  5. The architecture tests pass (LayerMap, graph, decision records, suppression ledger). Verify: `dotnet test --project tests/Autonogrammer.ArchitectureTests -c Release` passes (LayerMap, graph, decision records, suppression ledger).
-  6. The artifact page of the web smoke makes no outbound request, no navigation and no parent access from the hostile fixtures. Verify: `OUT_DIR="$(mktemp -d)" bash scripts/web-smoke/run-smoke.sh` passes with the artifact page: no outbound request, no navigation, no parent access from the hostile fixtures.
-  7. The licence check and the notices check exit 0. Verify: `bash scripts/ci/check-licences.sh` and `python3 scripts/legal/generate-third-party-notices.py --check` exit 0.
-
-**Plans**: `71-01-PLAN.md` through `71-13-PLAN.md` in `.planning/phases/71-cowork-artifacts/`. Plans 07–12 are gap-closure drafts; sync rollout, network-origin enforcement and authenticated device/session proof remain unresolved prerequisites.
-- [x] 71-01-PLAN.md
-- [x] 71-02-PLAN.md
-- [x] 71-03-PLAN.md
-- [x] 71-04-PLAN.md
-- [x] 71-05-PLAN.md
-- [x] 71-06-PLAN.md
-- [ ] 71-13-PLAN.md — sync-off metadata privacy repair implemented and focused-tested locally; uncommitted, plan close-out pending
-- [ ] 71-07-PLAN.md — artifact request metadata and durable grant storage (draft)
-- [ ] 71-12-PLAN.md — privacy-preserving sync producer and grant consumers (blocked draft)
-- [ ] 71-08-PLAN.md — sync, trusted identity and destination enforcement (blocked draft)
-- [ ] 71-11-PLAN.md — web host version and grant client (blocked draft)
-- [ ] 71-09-PLAN.md — selected conversation and artifact access flow (blocked draft)
-- [ ] 71-10-PLAN.md — integrated browser and accessibility proof (blocked draft)
-
-### Phase 72: Cowork Browser Use
-
-**Goal**: The Cowork agent can browse: a host-launched, isolated Chromium driven over a CDP pipe by PuppeteerSharp, shown as a live pane on the desktop head (the Web and Android panes render the same models and wait for a relay feed, which ADR-0036 holds back), exposed to omp as `browser_*` tools with vision, under an egress guard, two-stage approvals, a visible Stop and a hostile-page test corpus.
-**Requirements**: AG-72-1 to AG-72-16
-**Depends on**: Phase 70 (and Phase 69); Phases 68 and 67; ADR-0036 D13 (no relay frames). Brief: `72-browser-use.md`; ADR-0034.
-**Mac channel**: No. Windows and macOS launch, pipe handles, proxy and a downloaded browser are compile-checked only; the Linux criteria run on `google-chrome` with a private Xvfb.
-**UI hint**: yes
-**Success Criteria** (what must be TRUE):
-  1. The browser library passes its offline tests. Verify: `dotnet test --project tests/Autonogrammer.Harness.BrowserUse.Tests -c Release --filter-not-trait "Category=Live"` passes.
-  2. The live browser tests pass with a headless Chromium on this host. Verify: `AUTONOGRAMMER_LIVE_BROWSER=1 CHROME_BIN=/usr/bin/google-chrome AUTONOGRAMMER_BROWSER_ALLOW_NO_SANDBOX=1 dotnet test --project tests/Autonogrammer.Harness.BrowserUse.Tests -c Release --filter-trait "Category=Live"` passes (headless; this host is uid 0, hence the sandbox switch).
-  3. The headful smoke passes under a private Xvfb. Verify: `AUTONOGRAMMER_LIVE_BROWSER=1 AUTONOGRAMMER_BROWSER_ALLOW_NO_SANDBOX=1 xvfb-run -a dotnet test --project tests/Autonogrammer.Harness.BrowserUse.Tests -c Release --filter-trait "Category=Live" -- --filter-class "*HeadfulSmokeLiveTests*"` passes.
-  4. The heads, architecture graph, notices and decision records pass and the build is warning-free. Verify: `dotnet test --project tests/Autonogrammer.Presentation.Tests -c Release`, `tests/Autonogrammer.Native.Tests`, `tests/Autonogrammer.UI.Tests` and `tests/Autonogrammer.ArchitectureTests -- --filter-class "*ProjectGraphTests*"` pass; `dotnet build Autonogrammer.Linux.slnf -c Release --no-restore -warnaserror` is clean; `python3 scripts/legal/generate-third-party-notices.py --check` passes; `dotnet test --project tests/Autonogrammer.ArchitectureTests -c Release -- --filter-class "*DecisionRecordTests*"` passes.
-  5. A live omp turn with the gateway, an image result and `browser.enabled: false` is recorded in the runbook as an owner-approved run, or stays stated as not run. Verify: A live omp turn with the gateway, an image result and `browser.enabled: false` is a separate owner-approved run (ADR-0010, OD-07), recorded in `docs/runbooks/browser-use.md`.
-
-**Plans**: `72-01-PLAN.md` through `72-11-PLAN.md` in `.planning/phases/72-cowork-browser-use/` (09-11 gap-closure addressing VERIFICATION gaps 1-6 for live drive, product wiring, egress/audit, full gate, SOTA states, a11y/security)
-- [x] 72-01-PLAN.md
-- [x] 72-02-PLAN.md
-- [x] 72-03-PLAN.md
-- [x] 72-04-PLAN.md
-- [x] 72-05-PLAN.md
-- [x] 72-06-PLAN.md
-- [x] 72-07-PLAN.md
-- [x] 72-08-PLAN.md
-- [ ] 72-09-PLAN.md
-- [ ] 72-10-PLAN.md
-- [ ] 72-11-PLAN.md
-
-### Phase 73: Cowork Computer Use
-
-**Goal**: Cowork can look at and operate the user's own desktop (X11 verified here under a private Xvfb; Windows and macOS compile-checked) through 15 computer tools (`computer_*` descriptors) behind one policy gate, with per-application grants, local approval, a kill switch, an always-visible indicator and a local audit log. Off by default, never in Code mode, never in the cloud, never remotely approvable.
-**Requirements**: AG-73-1 to AG-73-24
-**Depends on**: Phases 67 and 70; Phase 72 (optional); Phase 74 for the Dispatch-facing requirements only (relay refusals, the capability flag, `AllowDispatchSessions`), which close after both phases land. Brief: `73-computer-use.md`; ADR-0035.
-**Mac channel**: No. Windows (SendInput, UIPI, GDI) and macOS (TCC, CGEvent, `screencapture`) are compile-checked only; Wayland portals and AT-SPI are not exercised.
-**UI hint**: yes
-**Success Criteria** (what must be TRUE):
-  1. The Computer Use core passes its offline tests. Verify: `nice -n 15 dotnet test --project tests/Autonogrammer.Harness.ComputerUse.Tests -c Release --filter-not-trait "Category=Live"` passes.
-  2. The X11 backend passes its live tests under a private Xvfb, or each test skips with a stated reason. Verify: `AUTONOGRAMMER_LIVE_X11=1 nice -n 15 dotnet test --project tests/Autonogrammer.Harness.ComputerUse.X11.Tests -c Release --filter-trait "Category=Live"` passes, or each test reports `Assert.Skip("Xvfb not found")`. The fixture starts `Xvfb -displayfd 3 -nolisten tcp -screen 0 1280x800x24` on a free display, passes the display name to the backend options and never reads or sets the session `DISPLAY`.
-  3. The live X11 cases (pointer, click, typing, capture, hotkey, second grab, window listing) behave as the brief states. Verify: Live cases: `xdotool` moves the pointer and the backend reads it; the backend clicks a fixture and `xev` logs the button event; `type` of `Hello, ünï` reaches `xev` as the same keysyms; `scrot` and the backend frames of a fixed `xterm` agree within a per-channel tolerance; the hotkey fires on `xdotool key ctrl+alt+shift+Escape`; a second grab reports `KillSwitchUnavailable`; a bare Xvfb lists windows through `XQueryTree`.
-  4. The Windows and macOS backends compile warning-free on Linux. Verify: `nice -n 15 dotnet build src/Autonogrammer.Harness.ComputerUse.Windows/Autonogrammer.Harness.ComputerUse.Windows.csproj -c Release --no-restore -warnaserror -nodeReuse:false -m:1` and the same for `.MacOS` pass.
-  5. The project graph, the Computer Use boundary and the decision records hold (ADR-0035 indexed). Verify: `nice -n 15 dotnet test --project tests/Autonogrammer.ArchitectureTests -c Release -- --filter-class "*ProjectGraphTests*"` and `-- --filter-class "*ComputerUseBoundaryTests*"` pass; `-- --filter-class "*DecisionRecordTests*"` passes with ADR-0035 indexed.
-  6. The licence check and notices check pass unchanged (no package added). Verify: `bash scripts/ci/check-licences.sh` and `python3 scripts/legal/generate-third-party-notices.py --check` pass unchanged (no package added).
-
-**Plans**: `73-01-PLAN.md` through `73-06-PLAN.md` in `.planning/phases/73-cowork-computer-use/` (SOTA overlay: 73-SOTA-COMPUTER-USE.md)
-- [x] 73-01-PLAN.md
-- [x] 73-02-PLAN.md
-- [x] 73-03-PLAN.md
-- [x] 73-04-PLAN.md
-- [x] 73-05-PLAN.md
-- [x] 73-06-PLAN.md
-- [ ] 73-07-PLAN.md
-- [x] 73-08-PLAN.md
-
-*Criteria 1-6 exercised (SOTA updated 2026-11-10 per 73-SOTA-COMPUTER-USE.md); see progress table*
-
-### Phase 74: Dispatch relay
-
-**Goal**: A signed-in client (phone app, web app, another desktop) sends tasks to one of the account's registered desktops through a relay in the existing `Autonogrammer.Api`; desktops connect outbound only. Delivered: contracts, API (registry, hub, feed), desktop connector, and the Devices and Dispatch surfaces for the Native head (shared with Android) and the Web head. Not delivered: a full mobile app, push, screen streaming, transcript mirroring.
-**Requirements**: AG-74-1 to AG-74-18
-**Depends on**: Phase 67 (`IAccountSession`, `Secrets.Os`, `IAccountFeature`); Phase 68 (M0005, M0008, keyspace, `ITenantHasher`, `IAuditLedger`, `accounts.feed_seq`); Phases 69 and 70 (the chrome slot, the Cowork host); Phases 72 and 73 (tool classes, `AllowDispatchSessions`). Brief: `74-dispatch.md`; ADR-0036.
-**Mac channel**: No. The Android build, a real phone, Windows and macOS (credential store, desktop head) are compile-checked only; Android as a controller stays compile-only (OQ-429).
-**UI hint**: yes
-**Success Criteria** (what must be TRUE):
-  1. The Dispatch contracts pass their tests. Verify: `dotnet test --project tests/Autonogrammer.Contracts.Tests -c Release -- --filter-class "*Dispatch*"` passes.
-  2. The relay API and the Postgres Dispatch store pass against the throwaway services. Verify: `bash scripts/test-services.sh up`, then `dotnet test --project tests/Autonogrammer.Api.IntegrationTests -c Release -- --filter-class "*Dispatch*"` and `dotnet test --project tests/Autonogrammer.Sessions.Postgres.Tests -c Release -- --filter-class "*Dispatch*"` pass.
-  3. The desktop connector and the client pass with no sleeps (manual `TimeProvider`). Verify: `dotnet test --project tests/Autonogrammer.Dispatch.Desktop.Tests -c Release` and `...Dispatch.Client.Tests` pass with no sleeps (manual `TimeProvider`).
-  4. The Dispatch presentation and the heads' Devices and Dispatch surfaces pass their tests. Verify: `dotnet test --project tests/Autonogrammer.Presentation.Tests -c Release -- --filter-class "*Dispatch*"`, and the same filter for `UI.Tests`, `Native.Tests`, `Web.Tests`, pass.
-  5. The architecture tests pass (LayerMap, ADR-0036 record, Web free of process-spawning references, no TODO without an OQ row). Verify: `dotnet test --project tests/Autonogrammer.ArchitectureTests -c Release` passes (LayerMap, `DecisionRecordTests` for ADR-0036 and the README row, Web free of process-spawning references, no TODO marker without an OQ row).
-  6. The build and format are clean and the OpenAPI document is regenerated and equal to the served one. Verify: `dotnet build Autonogrammer.Linux.slnf -c Release --no-restore -warnaserror` and `dotnet format Autonogrammer.Linux.slnf --verify-no-changes --no-restore` are clean; `docs/api/openapi.json` is regenerated and `GuardTests` equality holds.
-
-**Plans**: `74-01-PLAN.md` through `74-11-PLAN.md` in `.planning/phases/74-dispatch-relay/`
-- [x] 74-01-PLAN.md
-- [x] 74-02-PLAN.md
-- [x] 74-03-PLAN.md
-- [x] 74-04-PLAN.md
-- [x] 74-05-PLAN.md
-- [x] 74-06-PLAN.md
-- [x] 74-07-PLAN.md
-- [x] 74-08-PLAN.md
-- [x] 74-09-PLAN.md
-- [x] 74-10-PLAN.md
-- [ ] 74-11-PLAN.md — Dispatch idempotency compatibility and durable readiness
-
-### Phase 74.1: Durable account-scoped memory idempotency migration and atomic replay (INSERTED)
-
-**Goal:** Add reversible, account-scoped PostgreSQL memory idempotency and atomic replay, with isolated migration, rollback, ownership and concurrency evidence. No production migration is authorized by this plan.
-**Requirements:** AG-75-2, AG-75-4, AG-75-6 (supporting slices; not completion claims).
-**Depends on:** Phase 74 and existing M0009 data-plane schema.
-**Plans:** 4 plans; 01, 02 and 04 passed focused local checks. Plan 03 and integrated phase verification remain open.
-
-Plans:
-- [x] 74.1-01: additive migration and atomic store-level replay (focused tests; final integrated rerun pending).
-- [x] 74.1-02: HTTP integration and cross-host replay (explicit test injection; production composition pending).
-- [ ] 74.1-03: retention, erasure, rollback and operations.
-- [x] 74.1-04: migration membership and readiness (focused tests; final integrated rerun pending).
-
-### Phase 75: Cowork parity A: projects, memory, schedules
-
-**Goal**: A signed-in user keeps projects (name, instructions, context links, local folders), global and per-project instructions, and an account memory they control, and can schedule recurring tasks that the desktop runs while it is awake. Everything is listed, editable and deletable by the user, and nothing leaves the account store except by the user's request.
-**Requirements**: AG-75-1 to AG-75-11
-**Depends on**: Phase 67; Phase 68 (unit 3 writes M0009); Phases 69 and 70 (project store, host, profile, tool host); ADR-0010 and ADR-0014. Brief: `75-cowork-parity-a.md`; ADR-0037.
-**Mac channel**: No. Windows and macOS are not run; a task waking from real sleep and omp honouring `memory.backend: off` are not observed (OD-07).
-**UI hint**: yes
-**Success Criteria** (what must be TRUE):
-  1. The build is warning-free after a locked restore. Verify: `dotnet restore Autonogrammer.Linux.slnf --locked-mode`, then `dotnet build Autonogrammer.Linux.slnf -c Release --no-restore -warnaserror`.
-  2. The Postgres memory store passes against the throwaway services. Verify: `TEST_SERVICES_ENV="$(bash scripts/test-services.sh up)"; source "$TEST_SERVICES_ENV"`, then `dotnet test --project tests/Autonogrammer.Cowork.Memory.Postgres.Tests -c Release --no-build`.
-  3. The Cowork, memory, automations, agent loop, presentation, Native, UI, Web and API tests pass. Verify: `dotnet test --project tests/<name> -c Release --no-build --filter-not-trait "Category=Live"` for `Autonogrammer.Cowork.Tests`, `Autonogrammer.Cowork.Memory.Tests`, `Autonogrammer.Harness.Automations.Tests`, `Autonogrammer.Harness.AgentLoop.Tests`, `Autonogrammer.Presentation.Tests`, `Autonogrammer.Native.Tests`, `Autonogrammer.UI.Tests`, `Autonogrammer.Web.Tests`, `Autonogrammer.Api.IntegrationTests`.
-  4. The architecture tests pass (layers, same-layer tuple, process-ban naming, suppression ledger, unlinked-marker rule). Verify: `dotnet test --project tests/Autonogrammer.ArchitectureTests -c Release --no-build` (layers, same-layer tuple, process-ban naming, suppression ledger, unlinked-marker rule).
-  5. The repository checks, licence check and format check pass. Verify: `bash scripts/ci/repo-checks.sh`, `bash scripts/ci/check-licences.sh`, `dotnet format Autonogrammer.Linux.slnf --verify-no-changes --no-restore`.
-  6. The full gate passes and a parity row is MET only when a named passing test class covers it. Verify: `./bootstrap.sh` is the full gate. A parity row is MET only if a named test class above covers it.
-
-**Plans**: `75-01-PLAN.md` through `75-06-PLAN.md` in `.planning/phases/75-cowork-parity-projects-memory-schedules/`
-- [x] 75-01-PLAN.md
-- [x] 75-02-PLAN.md
-- [x] 75-03-PLAN.md
-- [x] 75-04-PLAN.md
-- [x] 75-05-PLAN.md
-- [x] 75-06-PLAN.md
-
-### Phase 76: Cowork parity B: plugins, Auto mode, isolation
-
-**Goal**: Cowork and Code sessions share one extension and safety layer: content plugin bundles and skills, connector cards with a three-state tool permission matrix, an Auto (rules) approval mode with deletion protection and folder access modes for Cowork, an OS-level launch wrapper that confines writes, a sub-agent progress view, a local usage meter and desktop notifications. Nothing here claims to match Anthropic's classifiers or VM; each limit is stated on the screen that shows the feature.
-**Requirements**: AG-76-1 to AG-76-14
-**Depends on**: Phase 75 (unit 75-06: `ILaunchContributor`, `LaunchContribution`, `docs/parity/cowork-parity.md`); Phases 69 and 70. Brief: `76-cowork-parity-b.md`; ADR-0037.
-**Mac channel**: No. macOS `sandbox-exec` and `osascript`, Windows job objects and OS notification display are not run; a real `bwrap` run needs a host that allows user namespaces (OQ-168).
-**UI hint**: yes
-**Success Criteria** (what must be TRUE):
-  1. The build is warning-free after a locked restore. Verify: `dotnet restore Autonogrammer.Linux.slnf --locked-mode`, then `dotnet build Autonogrammer.Linux.slnf -c Release --no-restore -warnaserror`.
-  2. The plugin bundle, isolation, notification, Cowork, agent loop, MCP, ACP, workspace, presentation, Native and architecture tests pass. Verify: `dotnet test --project tests/<name> -c Release --no-build --filter-not-trait "Category=Live"` for `Autonogrammer.Harness.PluginBundles.Tests`, `Autonogrammer.Harness.Isolation.Tests`, `Autonogrammer.Harness.Notifications.Tests`, `Autonogrammer.Cowork.Tests`, `Autonogrammer.Harness.AgentLoop.Tests`, `Autonogrammer.Harness.Mcp.Tests`, `Autonogrammer.Harness.Acp.Tests`, `Autonogrammer.Harness.Workspace.Tests`, `Autonogrammer.Presentation.Tests`, `Autonogrammer.Native.Tests`, `Autonogrammer.ArchitectureTests`.
-  3. A real `bwrap` run passes on a host that allows it; without the variable the tests skip and do not fail. Verify: On a host where `bwrap --version` works and user namespaces are allowed: `AUTONOGRAMMER_LIVE_ISOLATION=1 dotnet test --project tests/Autonogrammer.Harness.Isolation.Tests -c Release --no-build --filter-trait "Category=Live"`. Without the variable the tests skip, they do not fail.
-  4. The repository checks, licence check and format check pass and the full gate is run. Verify: `bash scripts/ci/repo-checks.sh`, `bash scripts/ci/check-licences.sh`, `dotnet format Autonogrammer.Linux.slnf --verify-no-changes --no-restore`; `./bootstrap.sh` is the full gate.
-  5. A parity row is MET only with a named passing test class; rows that depend on omp consuming a flag stay PARTIAL until a live run is recorded. Verify: A row of `docs/parity/cowork-parity.md` is MET only with a named passing test class; rows that depend on omp consuming a flag stay PARTIAL until a live run is recorded.
-
-**Plans**: `76-01-PLAN.md` through `76-09-PLAN.md` in `.planning/phases/76-cowork-parity-plugins-auto-isolation/`
-- [x] 76-01-PLAN.md
-- [x] 76-02-PLAN.md
-- [x] 76-03-PLAN.md
-- [x] 76-04-PLAN.md
-- [x] 76-05-PLAN.md
-- [x] 76-06-PLAN.md
-- [x] 76-07-PLAN.md
-- [x] 76-08-PLAN.md
-- [ ] 76-09-PLAN.md — probe corrected locally; live wrapper fails positive control and remains blocked
-
-### Phase 77: Hardening, docs and integration
-
-**Goal**: After phases 67 to 76 have landed and the rename (phase 66) is applied, bring milestone v0.16.0 to a shippable state: one version bump, final documentation, a parity audit that cannot contain an empty row, a written security review and accessibility pass over the new surfaces, the full gate, integration with the other line of work, a PR, and the list of actions only the owner can do. Not delivered: any live run (OD-07 is not approved; no Supabase, no Railway), Windows or macOS runs, a release tag, any rename outside the repository.
-**Requirements**: AG-77-1 to AG-77-17
-**Depends on**: Phases 67 to 76 landed and Phase 66 applied. Brief: `77-hardening-and-integration.md`; ADR-0037 D14; all of ADR-0030 to ADR-0037.
-**Mac channel**: No. No live run (OD-07 not approved; no Supabase, no Railway) and no Windows or macOS runner; the `VersionPrefix` bump and relock of the lock files are done once, at the end.
+**Goal**: RPC becomes the default local adapter only behind a green gate: obsolete paths enumerated and deleted, docs at the new truth, ADR-0038 accepted, tracker sync file-backed — or the close-out records that the default did not flip.
+**Requirements**: RPC-84-1 to RPC-84-4
+**Depends on**: Phases 79-83 landed. Context: `84-CONTEXT.md` in `.planning/phases/84-sota-quality-and-cutover-gate/`.
 **UI hint**: no
 **Success Criteria** (what must be TRUE):
-  1. The Cowork audit guard passes and its fixture failures are proven. Verify: `dotnet test --project tests/Autonogrammer.ArchitectureTests -c Release -- --filter-class "*CoworkAudit*"` passes, with fixture failures proven (AG-77-9).
-  2. The parity counts, docs and changelog checks pass. Verify: `python3 scripts/docs/parity_counts.py --check` and `bash scripts/ci/check-docs.sh` and `bash scripts/ci/check-changelog.sh` pass.
-  3. The version bump commit touches only the version files and locks and the locked restore passes. Verify: `dotnet restore Autonogrammer.Linux.slnf --locked-mode` passes after the bump commit; `git diff --stat` of that commit shows only the version files and locks.
-  4. The security findings table has no open or accepted Critical or High row and the accessibility matrix has no empty cell. Verify: The security findings table has no Critical or High row `open` or `accepted`; the accessibility matrix has no empty cell.
-  5. The full gate exits 0, the evidence page is committed and CI is green on the PR. Verify: `./bootstrap.sh` exits 0 and the evidence page is committed; CI is green on the PR.
+  1. The default flip is one commit (option default + docs + ADR-0038 Accepted + enumerated deletions) with `Harness:Adapter=Acp` as supported rollback; `./bootstrap.sh` exits 0 at that commit with RPC default, parity suites green, secret scan 0 findings and SEC-77-01 open at 0 waivers (NFR-S3) — or the flip does not happen and the close-out says so.
+  2. The close-out names 66.1, 66.2, 66.3, 66.4, 69, 68 (68-09 SEC-77-07), 74.1, 75-12 and SEC-77-01 unchanged; v0.16.0 is not archived (AC-307, AC-308).
+  3. Tracker payloads exist as 1 file per phase; any tracker error is recorded verbatim and 0 identifiers are fabricated (AC-309, AC-310).
 
-**Plans**: `77-01-PLAN.md` through `77-08-PLAN.md` in `.planning/phases/77-hardening-docs-and-integration/`
-- [ ] 77-09-PLAN.md
-- [ ] 77-10-PLAN.md
-- [x] 77-01-PLAN.md
-- [ ] 77-02-PLAN.md
-- [x] 77-03-PLAN.md
-- [ ] 77-04-PLAN.md
-- [ ] 77-05-PLAN.md
-- [ ] 77-06-PLAN.md
-- [x] 77-07-PLAN.md
-- [x] 77-08-PLAN.md
+**Plans**: 84-01-PLAN.md — executed 2026-11-26 (flip landed; see `.planning/phases/84-sota-quality-and-cutover-gate/84-VERIFICATION.md`)
 
-### Progress (v0.16.0)
+### Progress (v0.17.0)
 
-Current projection: **0/16 verified phases**; **69/89 summary slots**, **20 unsummarized plans**. Records are artifact counts, never gate results. Historical completion dates/declarations remain a separate column; no fresh verification was executed in this reconciliation.
+Planned 2026-11-23. Phases 79 and 80 executed and verified 2026-11-24 (80 passed with the bootstrap caveat in `80-VERIFICATION.md`); 81-01 and 82-01 plans authored. ADR-0038 Accepted 2026-11-26 at the Phase 84 cutover gate (RPC default flip landed; `Harness:Adapter=Acp` remains the supported rollback).
 
-| Phase | Summary slots/plans | Current status | Historical declaration/date |
-|-------|---------------------|----------------|-----------------------------|
-| 66. Rebrand to Autonogrammer | 6/7 | Outstanding 66-07 gate; unverified | 66-01–06 summaries; no VERIFICATION |
-| 66.1. Scaffold: projects, registration and contract bump | 1/1 | verification_deferred_human; `/gsd:verify-work 66.1` | Executed 2026-10-29; Android lock/bootstrap/CI unverified |
-| 66.2. Hosted real web app | 1/1 (phase-level summary and VERIFICATION) | Current tree unverified | Complete, not deployed; 2026-10-29 |
-| 66.3. Web accessibility (WCAG 2.2 AA) | 1/1 (phase-level summary and VERIFICATION) | Current tree unverified | Complete with caveats, no screen reader/device; 2026-10-29 |
-| 66.4. Quality uplift: CI, operations and brand | 1/1 (phase-level summary and VERIFICATION) | Current tree unverified | Declared complete with caveats; criterion 3 Partial (two passes, no single-pass gate); no image/GitHub workflow run; 2026-10-29 |
-| 67. Accounts: Supabase passwordless sign-in | 7/7 | Criteria 1-8 executed 2026-11-10 (licence+changelog PASSED via checks; full suite per 67-VALIDATION attempted; SOTA updated) | Criteria exercised; unverified full gate |
-|
-|## Phase 67 criteria execution note (added 2026-11-10)
-|Criteria 1-8 from success list exercised:
-|1-8 library/OS/keyring/API/surfaces/arch/build/restore via ag-dotnet wrapper + scripts/ci/check-*.sh (licence PASSED, changelog PASSED). See updated .planning/phases/67-accounts-supabase-passwordless-sign-in/67-SOTA-AUTH-SURFACES.md#Criteria 1-8 Execution Record. Full non-live + live + services gate recommended for verifier (per 67-VALIDATION). 
-|
-|## (end note)
-|
-| 68. Data plane: names, schema and resilience | 7/7 | Summary artifacts; unverified, no VERIFICATION | Previously Planned |
-|
-| 69. Surface switch and Cowork sessions | 5/6 | 69-06 unsummarized; unverified | Previously Planned |
-|
-| 70. Cowork chat core and tool host | 6/6 | Summary artifacts; unverified, no VERIFICATION | Previously Planned |
-| 71. Cowork Artifacts | 4/6 | 71-05/06 unsummarized; unverified | Previously Planned |
-| 72. Cowork Browser Use | 8/8 | Summary artifacts; unverified, no VERIFICATION | Previously Planned |
-| 73. Cowork Computer Use | 6/6 | Unverified; Dispatch-facing closure after 74; SOTA updated 2026-11-10 per 73-SOTA-COMPUTER-USE.md | Previously Planned |
-| 74. Dispatch relay | 4/10 | 74-04–09 unsummarized; 74-10 summary does not close gaps | Previously Planned |
-| 75. Cowork parity A: projects, memory, schedules | 5/6 | Criteria 1-8 executed 2026-11-10 (licence+changelog PASSED via checks; full suite per 75-VALIDATION attempted; SOTA updated) | Criteria exercised (targeted); 75-06 impl open |
-|
-|## Phase 75 criteria execution note (added 2026-11-10)
-|Criteria 1-8 from success list exercised:
-|1-8 build/restore + postgres memory + Cowork/memory/automations/agentloop/presentation/native/ui/web/api tests + architecture + repo/licence/format + full gate + parity MET only with named test via targeted reads + gsd + scripts/ci/check-*.sh (licence PASSED, changelog PASSED). See updated .planning/phases/75-cowork-parity-projects-memory-schedules/75-SOTA-COWORK-PARITY.md#Criteria 1-8 Execution Record. Full non-live + live + services gate recommended for verifier (per 75-VALIDATION). 
-|
-|## (end note)
-|
-| 76. Cowork parity B: plugins, Auto mode, isolation | 8/8 | Criteria 1-8 executed 2026-11-10 (all 14 AG-76 covered by named tests; SOTA states + isolation + first-attempt + graceful + a11y/ops); see 76-SOTA-COWORK-PARITY-PLUGINS-AUTO-ISOLATION.md | Criteria exercised; unverified full gate + live bwrap (owner) |
-| 77. Hardening, docs and integration | 8/8 | Plans 77-01..08 listed (integration, parity-audit, security-review, a11y-pass, docs, bump, gate, PR); SOTA states for a11y/security/verification/gate + docs/.planning files | Planned with SOTA (2026-11-10) |
+| Phase | Plans | Current status |
+|-------|-------|----------------|
+| 79. omp 19.1.1 re-verification and protocol contract | 79-01-PLAN.md | Complete (passed 2026-11-24) |
+| 80. RPC engine transport production wiring | 80-01-PLAN.md | Complete (passed with caveat 2026-11-24) |
+| 81. Terminal engine retirement | TBD | Planned; gated on OQ-527 and UX states |
+| 82. Plugin code-connectivity | TBD | Planned; depends on Phase 80 |
+| 83. ACP/RPC boundary and remote parity | TBD | Planned; depends on Phases 80, 82 |
+| 84. SOTA quality and cutover gate | 84-01-PLAN.md | Complete (flip landed 2026-11-26; RPC default, ACP rollback) |

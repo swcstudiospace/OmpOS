@@ -13,18 +13,18 @@
       "source": "https://github.com/swcstudiospace/swarm.git",
       "private": false,
       "requiredForRelease": true,
-      "expectedLicenseFile": false,
+      "expectedLicenseFile": true,
       "licenceAcceptedWithoutFile": false,
-      "licenseNote": "No LICENSE file upstream (OQ-102). The tag gate fails until the owner adds one upstream, or sets licenceAcceptedWithoutFile to true with a decision record."
+      "licenseNote": "AGPL-3.0-or-later LICENSE added upstream on 2026-11-19 (OQ-102, owner decision). The pinned commit is the previous pin plus that one file. The same LICENSE-only change was merged to the upstream default branch (swarm#49)."
     },
     {
       "dir": "agent-substrate",
       "source": "https://github.com/swcstudiospace/substrate.git",
       "private": true,
       "requiredForRelease": true,
-      "expectedLicenseFile": false,
+      "expectedLicenseFile": true,
       "licenceAcceptedWithoutFile": false,
-      "licenseNote": "No LICENSE file upstream (OQ-102). The repository is private and needs the SUBMODULE_TOKEN secret (OQ-63). The tag gate fails until the owner adds a licence upstream, or sets licenceAcceptedWithoutFile to true with a decision record."
+      "licenseNote": "AGPL-3.0-or-later LICENSE added upstream on 2026-11-19 (OQ-102, owner decision). The pinned commit is the previous pin plus that one file. The same LICENSE-only change was merged to the upstream default branch (substrate#221). The repository is private: the release workflows read it with the read-only deploy key SUBSTRATE_DEPLOY_KEY, or with SUBMODULE_TOKEN (OQ-63)."
     },
     {
       "dir": "gsd-core-omp",
@@ -43,6 +43,15 @@
       "expectedLicenseFile": true,
       "licenceAcceptedWithoutFile": false,
       "licenseNote": "Tracked in this repository. package.json declares AGPL-3.0-or-later, and this directory carries its AGPL-3.0 LICENSE file."
+    },
+    {
+      "dir": "agent-realm",
+      "source": "https://github.com/swcstudiospace/realm.git",
+      "private": false,
+      "requiredForRelease": false,
+      "expectedLicenseFile": true,
+      "licenceAcceptedWithoutFile": false,
+      "licenseNote": "Pinned submodule with a LICENSE file (AGPL-3.0-only). The packaged copy carries source only: dist/ is not in the repository and node_modules is removed, so the plugin is not loaded until the owner decides how Realm is built and shipped (Node 22.13 or newer plus its runtime dependencies). Not required for a release until then."
     }
   ]
 }

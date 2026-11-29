@@ -78,6 +78,10 @@ Status words: **Built** = implemented, reachable from a head and covered by test
 | GitBook documentation site | Blocked | Published after the owner connects GitBook |
 | Cursor accounts, teams, billing | Omitted | No accounts by design |
 
+## Install
+
+Installers for the desktop app are attached to each [GitHub release](https://github.com/swcstudiospace/OmpOS/releases): a `-Setup.exe` for Windows x64, a `.dmg` for macOS arm64, and a `.deb` or `.tar.gz` for Linux x64, with `SHA256SUMS-desktop` to check them. The Windows installer is not signed and the macOS app is not notarized, so both systems warn on the first launch. Neither package contains `omp` or Bun; install them separately. Steps, checks and a manual test checklist: [docs/guides/install.md](docs/guides/install.md). To run from a source checkout instead, see Quick start below.
+
 ## Quick start
 
 Requirements: `bash`, `curl`, `git` and `python3`; `omp` on `PATH` (the engine); the plugin submodules (`git clone --recurse-submodules`, or `git submodule update --init --recursive`; `plugins/agent-substrate` is private and its plugin reports Unavailable without access); optional `podman` for the local sandbox. .NET is not a prerequisite: `./bootstrap.sh` installs the SDK pinned in `global.json` into `~/.dotnet`.
@@ -101,7 +105,7 @@ scripts/web-demo/serve-demo.sh      # http://127.0.0.1:5190/
 
 **Web with a local API:** see [docs/runbooks/web-demo.md](docs/runbooks/web-demo.md). **Everything (build, test, format, web smoke):** `./bootstrap.sh`, see [docs/runbooks/local-dev.md](docs/runbooks/local-dev.md).
 
-**Real web app against a local API (owner token, real omp, scripted model).** `scripts/hosted/run-local.sh --web-bundle <dir>` builds nothing itself: build `services/Autonogrammer.Api` in Release, and publish the bundle with `AUTONOGRAMMER_API_ORIGIN=http://127.0.0.1:5187 AUTONOGRAMMER_API_ORIGIN_ALLOW_LOOPBACK=1 scripts/vercel/build-web.sh <dir>`. See [scripts/hosted/README.md](scripts/hosted/README.md).
+**Real web app against a local API (real omp, scripted model).** `bash scripts/hosted/run-local.sh --out <dir>` builds nothing itself: build `services/Autonogrammer.Api` in Release, and publish the bundle with `AUTONOGRAMMER_API_ORIGIN=http://127.0.0.1:5187 AUTONOGRAMMER_API_ORIGIN_ALLOW_LOOPBACK=1 scripts/vercel/build-web.sh <dir>`. The web head signs in with Supabase passwordless (Phase 67); the browser flow has no scriptable sign-in yet (OQ-312). See [scripts/hosted/README.md](scripts/hosted/README.md).
 
 The desktop head reads these variables (`apps/Autonogrammer.Native/Agents/AgentLoopEnvironment.cs`):
 

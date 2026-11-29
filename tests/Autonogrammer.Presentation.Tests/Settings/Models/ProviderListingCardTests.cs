@@ -97,7 +97,7 @@ public sealed class ProviderListingCardTests
         var (_, _, card) = await OpenAsync("anthropic-subscription").ConfigureAwait(true);
 
         card.IsSignInOnly.ShouldBeTrue();
-        card.SignInText.ShouldBe("Sign in inside omp with /login anthropic. Autonogrammer never stores this credential and shows no key field for it.");
+        card.SignInText.ShouldBe("Sign in inside the embedded terminal with /login anthropic. Autonogrammer never stores this credential and shows no key field for it.");
         card.CanSetUp.ShouldBeFalse();
         card.CanBeginSetup.ShouldBeFalse();
         card.TakesKey.ShouldBeFalse();
@@ -109,12 +109,35 @@ public sealed class ProviderListingCardTests
         (await card.SaveAsync(TestContext.Current.CancellationToken).ConfigureAwait(true)).ShouldBeFalse();
     }
 
+    /// <summary>A form opened before the listing became sign-in only refuses to save, so the typed key never reaches engine.</summary>
+    [Fact]
+    public async Task AFormOpenedBeforeTheListingBecameSignInOnlyCannotSaveAKey()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var (page, source, card) = await OpenAsync("mistral").ConfigureAwait(true);
+        card.BeginSetup();
+        var draft = card.ApiKey.ShouldNotBeNull();
+        draft.Entry = Key;
+
+        var index = source.Listings.FindIndex(listing => string.Equals(listing.Id, "mistral", StringComparison.Ordinal));
+        source.Listings[index] = source.Listings[index] with { Routes = [], LoginCommand = "/login mistral" };
+        await page.LoadAsync(token).ConfigureAwait(true);
+        var reloaded = page.Directory.Find("mistral").ShouldNotBeNull();
+
+        reloaded.IsSetupOpen.ShouldBeTrue();
+        reloaded.CanSetUp.ShouldBeFalse();
+        (await reloaded.SaveAsync(token).ConfigureAwait(true)).ShouldBeFalse();
+        source.OmpKeys.ShouldBeEmpty();
+        source.CatalogueAdds.ShouldBeEmpty();
+        draft.Entry.ShouldBeEmpty();
+    }
+
     [Fact]
     public async Task AnOmpNativeKeylessRuntimeNeedsNoSetup()
     {
         var (_, _, card) = await OpenAsync("ollama").ConfigureAwait(true);
 
-        card.UsesOmpKey.ShouldBeTrue();
+        card.UsesEngineKey.ShouldBeTrue();
         card.TakesKey.ShouldBeFalse();
         card.CanSetUp.ShouldBeFalse();
     }
@@ -124,8 +147,8 @@ public sealed class ProviderListingCardTests
     {
         var token = TestContext.Current.CancellationToken;
         var (page, source, card) = await OpenAsync("mistral").ConfigureAwait(true);
-        card.UsesOmpKey.ShouldBeTrue();
-        card.KeyStorageNote.ShouldBe(ModelsCopy.OmpKeyStorageNote);
+        card.UsesEngineKey.ShouldBeTrue();
+        card.KeyStorageNote.ShouldBe(ModelsCopy.EngineKeyStorageNote);
         card.BeginSetup();
         var draft = card.ApiKey.ShouldNotBeNull();
         draft.Entry = $"  {Key}\n";
@@ -139,10 +162,35 @@ public sealed class ProviderListingCardTests
         draft.Entry.ShouldBeEmpty();
         card.IsSetupOpen.ShouldBeFalse();
         card.ApiKey.ShouldBeNull();
-        card.ActionText.ShouldBe("Mistral AI La Plateforme was added to omp.");
-        card.ConfiguredText.ShouldBe("Set up: omp holds a credential.");
-        page.Announcement.ShouldBe("Mistral AI La Plateforme was added to omp.");
+        card.ActionText.ShouldBe("Mistral AI La Plateforme was added to this workspace.");
+        card.ConfiguredText.ShouldBe("Set up: the engine holds a credential.");
+        page.Announcement.ShouldBe("Mistral AI La Plateforme was added to this workspace.");
         SecretScan.ShouldNotHold(page, Key);
+    }
+
+    [Fact]
+    public async Task ARoutelessKeyedOmpNativeRowOffersASetUpThatSendsTheKeyToOmp()
+    {
+        var listing = ListingTestData.Mistral() with { Routes = [] };
+        var (_, _, card) = await OpenAsync(listing.Id, [listing]).ConfigureAwait(true);
+
+        card.TakesKey.ShouldBeTrue();
+        card.CanSetUp.ShouldBeTrue();
+        card.HasModelIdsField.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task ARoutelessKeyedOmpNativeRowSavesItsKeyByEngineProviderId()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var listing = ListingTestData.Mistral() with { Routes = [] };
+        var (_, source, card) = await OpenAsync(listing.Id, [listing]).ConfigureAwait(true);
+        card.BeginSetup();
+        card.ApiKey.ShouldNotBeNull().Entry = Key;
+
+        (await card.SaveAsync(token).ConfigureAwait(true)).ShouldBeTrue();
+
+        source.OmpKeys.ShouldHaveSingleItem().ProviderId.ShouldBe(listing.EngineProviderId);
     }
 
     [Fact]
@@ -150,7 +198,7 @@ public sealed class ProviderListingCardTests
     {
         var token = TestContext.Current.CancellationToken;
         var (page, source, card) = await OpenAsync("infomaniak-ai-tools").ConfigureAwait(true);
-        card.UsesOmpKey.ShouldBeFalse();
+        card.UsesEngineKey.ShouldBeFalse();
         card.KeyStorageNote.ShouldBe(ModelsCopy.AutonogrammerKeyStorageNote);
         card.BaseAddressText.ShouldBe("https://api.infomaniak.com/2/ai/{product_id}/openai/v1");
         card.BeginSetup();
@@ -171,7 +219,7 @@ public sealed class ProviderListingCardTests
         request.ModelIds.ShouldBe(["llama3", "mistral3"]);
         request.ToString().ShouldNotContain(Key, Case.Sensitive);
         source.OmpKeys.ShouldBeEmpty();
-        card.ConfiguredText.ShouldBe("Set up: omp holds a credential.");
+        card.ConfiguredText.ShouldBe("Set up: the engine holds a credential.");
         SecretScan.ShouldNotHold(page, Key);
     }
 
@@ -235,7 +283,7 @@ public sealed class ProviderListingCardTests
         var (_, source, card) = await OpenAsync("deepseek").ConfigureAwait(true);
         card.HasRouteChoice.ShouldBeTrue();
         card.SelectedRoute.ShouldBe(card.Routes[0]);
-        card.UsesOmpKey.ShouldBeTrue();
+        card.UsesEngineKey.ShouldBeTrue();
         card.NeedsModelIds.ShouldBeFalse();
         card.BeginSetup();
         var names = PropertyChangeRecorder.Record(card);
@@ -243,7 +291,7 @@ public sealed class ProviderListingCardTests
         card.SelectedRoute = card.Routes[1];
 
         card.BaseAddressText.ShouldBe("https://api.deepseek.com/anthropic");
-        card.UsesOmpKey.ShouldBeFalse();
+        card.UsesEngineKey.ShouldBeFalse();
         card.NeedsModelIds.ShouldBeTrue();
         card.KeyStorageNote.ShouldBe(ModelsCopy.AutonogrammerKeyStorageNote);
         names.ShouldContain(nameof(ProviderListingCardModel.BaseAddressText), StringComparer.Ordinal);

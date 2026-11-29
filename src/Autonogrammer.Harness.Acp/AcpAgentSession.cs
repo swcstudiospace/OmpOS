@@ -46,6 +46,9 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
     /// <summary>How long a <c>sessionEnd</c> hook may delay the close of a session.</summary>
     private static readonly TimeSpan HookSessionEndTimeout = TimeSpan.FromSeconds(5);
 
+    /// <summary>How long a hook gate may take to answer before the session denies the action (fail-closed). A gate that never answers must not hold the pump or a prompt.</summary>
+    private static readonly TimeSpan HookGateTimeout = TimeSpan.FromSeconds(5);
+
     /// <summary>The largest file whose previous text is read to describe an <c>afterFileEdit</c>; a larger file is reported without a previous text.</summary>
     private const long MaxHookCompareBytes = 2L * 1024 * 1024;
 
@@ -60,6 +63,12 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
             LogLevel.Warning,
             new EventId(2, "AcpHookGateFailed"),
             "The hook gate failed at {Point} with {ExceptionType}; the action was allowed.");
+
+    private static readonly Action<ILogger, string, Exception?> HookGateTimedOut =
+        LoggerMessage.Define<string>(
+            LogLevel.Warning,
+            new EventId(3, "AcpHookGateTimedOut"),
+            "The hook gate did not answer at {Point} in time; the action was denied.");
 
     private static readonly string[] AllowKinds = ["allow_once", "allow_always"];
     private static readonly string[] RejectKinds = ["reject_once", "reject_always"];
@@ -77,6 +86,7 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
     private readonly AcpHookSignals? _hookSignals;
     private int _endNotified;
     private readonly Dictionary<long, PendingCall> _pending = [];
+    private readonly List<ParkedWait> _parkedWaits = [];
     private long _lastRequestId;
     private PromptTurn? _turn;
     private Task? _pumpTask;
@@ -86,7 +96,8 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
     private IReadOnlyList<OmpModelChoice> _modelChoices = [];
     private string? _modelOptionId;
     private string? _currentModelId;
-    private bool _optionChanging;
+    /// <summary>The setting change in flight, or null. It completes when the change ends, so a prompt submitted meanwhile can wait for it. Guarded by the session gate.</summary>
+    private TaskCompletionSource? _optionChange;
     private bool _steeringSupported;
     private bool? _supportsImages;
     private bool _openFailed;
@@ -299,7 +310,7 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
             yield break;
         }
 
-        var turn = BeginTurn();
+        var turn = await BeginTurnAsync(cancellationToken).ConfigureAwait(false);
         var finished = false;
         try
         {
@@ -324,7 +335,7 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
                         yield return new DiagnosticEvent(notice);
                     }
 
-                    turn = BeginTurn();
+                    turn = await BeginTurnAsync(cancellationToken).ConfigureAwait(false);
                     await StartPromptAsync(turn, followUp, [], [], cancellationToken).ConfigureAwait(false);
                     continue;
                 }
@@ -361,6 +372,7 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
 
             _machine.TransitionTo(HarnessState.Cancelling);
             turn = active;
+            InterruptTurnLocked(turn);
         }
 
         await SendCancelAsync(turn, cancellationToken).ConfigureAwait(false);
@@ -386,7 +398,7 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
                 return new OmpModelSwitchResult(OmpModelSwitchOutcome.Switched, _currentModelId, null);
             }
 
-            _optionChanging = true;
+            _optionChange = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             sessionId = SessionId!;
             optionId = _modelOptionId!;
         }
@@ -424,7 +436,7 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
                 return new OmpOptionSetResult(OmpOptionSetOutcome.Set, option.CurrentValue, null);
             }
 
-            _optionChanging = true;
+            _optionChange = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             sessionId = SessionId!;
         }
 
@@ -635,6 +647,7 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
             }
 
             _disposed = true;
+            CancelParkedWaitsLocked(null);
             turn = _turn;
             sessionId = SessionId;
             closeRemote = sessionId is not null && !_sessionClosed && !_connectionLost;
@@ -682,7 +695,7 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
 
         // omp's own handler does not reject a switch mid-turn, but the turn runs on the model it started with; a client that lets the
         // change land mid-turn would show a model that is not the one answering, so a running prompt refuses the switch here.
-        if (_machine.State != HarnessState.Ready || _turn is not null || _optionChanging)
+        if (_machine.State != HarnessState.Ready || _turn is not null || _optionChange is not null)
         {
             return new OmpModelSwitchResult(OmpModelSwitchOutcome.Busy, _currentModelId, "The model cannot be changed while a response is running.");
         }
@@ -710,7 +723,7 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
         }
 
         // A running prompt keeps the settings it started with, for the same reason as the model.
-        if (_machine.State != HarnessState.Ready || _turn is not null || _optionChanging)
+        if (_machine.State != HarnessState.Ready || _turn is not null || _optionChange is not null)
         {
             return new OmpOptionSetResult(OmpOptionSetOutcome.Busy, current?.CurrentValue, "The setting cannot be changed while a response is running.");
         }
@@ -748,10 +761,15 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
         }
         finally
         {
+            TaskCompletionSource? ended;
             lock (_gate)
             {
-                _optionChanging = false;
+                ended = _optionChange;
+                _optionChange = null;
             }
+
+            // Completed outside the gate: a prompt waiting for the change resumes on its own.
+            ended?.TrySetResult();
         }
     }
 
@@ -1337,12 +1355,12 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
 
             if (AcpWireMapping.MapSessionUpdate(notification.Update) is { } harnessEvent)
             {
-                WriteTurnEvent(turn, harnessEvent);
+                WriteUpdateEvent(turn, harnessEvent);
             }
         }
         catch (JsonException)
         {
-            WriteTurnEvent(turn, new DiagnosticEvent("omp acp sent a session/update that could not be decoded."));
+            WriteUpdateEvent(turn, new DiagnosticEvent("omp acp sent a session/update that could not be decoded."));
         }
     }
 
@@ -1486,8 +1504,9 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
     }
 
     /// <summary>
-    /// Answers a parked permission request once its decision arrives. Runs off the pump. A timeout, a cancelled wait
-    /// or a failing resolver denies the request; a failure to write the answer faults the session, as a dropped frame does.
+    /// Answers a parked permission request once its decision arrives. Runs off the pump. A timeout or a failing resolver denies
+    /// the request. A turn cancel, abandon or dispose cancels the wait instead, so the answer is the cancelled outcome and never an allow.
+    /// A failure to write the answer faults the session, as a dropped frame does.
     /// </summary>
     [SuppressMessage(
         "Design",
@@ -1500,11 +1519,13 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
         IPermissionResolver resolver,
         PromptTurn? turn)
     {
+        using var interrupt = ParkPermissionWait(turn);
         var granted = false;
         try
         {
             using var timeout = new CancellationTokenSource(_permissionDecisionTimeout);
-            var decision = await resolver.ResolveAsync(requestEvent, timeout.Token).ConfigureAwait(false);
+            using var wait = CancellationTokenSource.CreateLinkedTokenSource(timeout.Token, interrupt.Token);
+            var decision = await resolver.ResolveAsync(requestEvent, wait.Token).ConfigureAwait(false);
             granted = decision == PermissionDecision.Allow;
         }
         catch (OperationCanceledException)
@@ -1516,13 +1537,60 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
             RecordParkedDiagnostic(turn, $"Permission decision failed: {ex.GetType().Name}. Denied.");
         }
 
+        // The wait's source is read under the gate: a cancel, abandon or dispose that landed first has already cancelled it, so
+        // the answer is the cancelled outcome and never an allow.
+        bool cancelled;
+        lock (_gate)
+        {
+            cancelled = interrupt.IsCancellationRequested;
+            _parkedWaits.RemoveAll(parked => parked.Source == interrupt);
+        }
+
         try
         {
-            await SendPermissionOutcomeAsync(id, options, granted, CancellationToken.None).ConfigureAwait(false);
+            await SendPermissionOutcomeAsync(id, options, granted && !cancelled, CancellationToken.None, cancelled).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
             FaultAfterLostAnswer(turn, ex);
+        }
+    }
+
+    /// <summary>
+    /// Registers the cancellation source of a permission wait parked on <paramref name="turn"/>. A wait registered after its turn
+    /// was interrupted, or after the session was disposed, starts cancelled, so it can only be answered cancelled.
+    /// </summary>
+    private CancellationTokenSource ParkPermissionWait(PromptTurn? turn)
+    {
+        var interrupt = new CancellationTokenSource();
+        lock (_gate)
+        {
+            _parkedWaits.Add(new ParkedWait(turn, interrupt));
+            if (_disposed || turn?.Interrupted == true)
+            {
+                interrupt.Cancel();
+            }
+        }
+
+        return interrupt;
+    }
+
+    /// <summary>Marks a turn interrupted and cancels the permission waits parked on it, so none of them can answer allow. Guarded by the session gate.</summary>
+    private void InterruptTurnLocked(PromptTurn turn)
+    {
+        turn.Interrupted = true;
+        CancelParkedWaitsLocked(turn);
+    }
+
+    /// <summary>Cancels the permission waits parked on <paramref name="turn"/>, or every parked wait when it is null. Guarded by the session gate.</summary>
+    private void CancelParkedWaitsLocked(PromptTurn? turn)
+    {
+        foreach (var parked in _parkedWaits)
+        {
+            if (turn is null || parked.Turn == turn)
+            {
+                parked.Source.Cancel();
+            }
         }
     }
 
@@ -1543,9 +1611,9 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
         }
     }
 
-    private Task SendPermissionOutcomeAsync(long id, IReadOnlyList<AcpFrames.PermissionOption>? options, bool granted, CancellationToken cancellationToken)
+    private Task SendPermissionOutcomeAsync(long id, IReadOnlyList<AcpFrames.PermissionOption>? options, bool granted, CancellationToken cancellationToken, bool cancelled = false)
     {
-        var option = SelectOption(options, granted);
+        AcpFrames.PermissionOption? option = cancelled ? null : SelectOption(options, granted);
         var outcome = option is null
             ? new AcpFrames.PermissionOutcome("cancelled", null)
             : new AcpFrames.PermissionOutcome("selected", option.OptionId);
@@ -1605,15 +1673,15 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
             return;
         }
 
-        var lines = await TryReadFsLinesAsync(id, fullPath).ConfigureAwait(false);
-        if (lines is null)
+        var text = await TryReadFsTextAsync(id, fullPath).ConfigureAwait(false);
+        if (text is null)
         {
             return;
         }
 
         if (_hookGate is not null)
         {
-            var hookVerdict = await AskGateAsync("BeforeReadFile", gate => gate.BeforeReadFileAsync(fullPath, string.Join("\n", lines), CancellationToken.None)).ConfigureAwait(false);
+            var hookVerdict = await AskGateAsync("BeforeReadFile", gate => gate.BeforeReadFileAsync(fullPath, text, CancellationToken.None)).ConfigureAwait(false);
             if (hookVerdict.Denied)
             {
                 await SendFsErrorAsync(id, InvalidParams, $"{FsReadMethod} was denied by a hook: {hookVerdict.DenialText}").ConfigureAwait(false);
@@ -1621,6 +1689,7 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
             }
         }
 
+        var lines = SplitLinesKeepingTerminators(text);
         var start = (parameters.Line ?? 1) - 1;
         var selected = lines.Skip(start);
         if (parameters.Limit.HasValue)
@@ -1629,12 +1698,12 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
         }
 
         await SendFrameAsync(
-            new AcpFrames.Response<AcpFrames.FsReadResult>(id, new AcpFrames.FsReadResult(string.Join("\n", selected))),
+            new AcpFrames.Response<AcpFrames.FsReadResult>(id, new AcpFrames.FsReadResult(string.Concat(selected))),
             AcpJsonContext.Default.ResponseFsReadResult,
             CancellationToken.None).ConfigureAwait(false);
     }
 
-    private async Task<string[]?> TryReadFsLinesAsync(long id, string fullPath)
+    private async Task<string?> TryReadFsTextAsync(long id, string fullPath)
     {
         try
         {
@@ -1644,7 +1713,7 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
                 return null;
             }
 
-            return await File.ReadAllLinesAsync(fullPath, CancellationToken.None).ConfigureAwait(false);
+            return await File.ReadAllTextAsync(fullPath, CancellationToken.None).ConfigureAwait(false);
         }
         catch (IOException ex)
         {
@@ -1655,6 +1724,37 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
         {
             await SendFsErrorAsync(id, InternalError, $"{FsReadMethod} could not read the file: {ex.Message}").ConfigureAwait(false);
             return null;
+        }
+    }
+
+    /// <summary>
+    /// Splits text into lines with the same terminators as <c>File.ReadAllLines</c> (<c>\r\n</c>, <c>\n</c> or <c>\r</c>;
+    /// a final unterminated segment is a line), but keeps each terminator on its line so that concatenating the
+    /// lines reproduces the input exactly.
+    /// </summary>
+    private static IEnumerable<string> SplitLinesKeepingTerminators(string text)
+    {
+        var start = 0;
+        var i = 0;
+        while (i < text.Length)
+        {
+            var c = text[i];
+            i++;
+            if (c == '\r' && i < text.Length && text[i] == '\n')
+            {
+                i++;
+            }
+
+            if (c is '\r' or '\n')
+            {
+                yield return text[start..i];
+                start = i;
+            }
+        }
+
+        if (start < text.Length)
+        {
+            yield return text[start..];
         }
     }
 
@@ -1877,20 +1977,35 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
         return null;
     }
 
-    private PromptTurn BeginTurn()
+    /// <summary>
+    /// Starts a turn once no setting change is in flight. A prompt submitted during a switch waits for the switch to finish; it holds no lock
+    /// while it waits, and the switch answers on the pump, so the wait never depends on the prompt itself.
+    /// </summary>
+    private async Task<PromptTurn> BeginTurnAsync(CancellationToken cancellationToken)
     {
-        lock (_gate)
+        while (true)
         {
-            ThrowIfDisposed();
-            if (_sessionClosed)
+            Task switching;
+            lock (_gate)
             {
-                throw new InvalidOperationException("The ACP session is closed.");
+                ThrowIfDisposed();
+                if (_sessionClosed)
+                {
+                    throw new InvalidOperationException("The ACP session is closed.");
+                }
+
+                if (_optionChange is not { } change)
+                {
+                    _machine.TransitionTo(HarnessState.Streaming);
+                    var turn = new PromptTurn(SessionId ?? throw new InvalidOperationException("The ACP session has no sessionId."));
+                    _turn = turn;
+                    return turn;
+                }
+
+                switching = change.Task;
             }
 
-            _machine.TransitionTo(HarnessState.Streaming);
-            var turn = new PromptTurn(SessionId ?? throw new InvalidOperationException("The ACP session has no sessionId."));
-            _turn = turn;
-            return turn;
+            await switching.WaitAsync(cancellationToken).ConfigureAwait(false);
         }
     }
 
@@ -2069,11 +2184,31 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
         }
     }
 
+    /// <summary>
+    /// Writes a <c>session/update</c> event into the turn unless its consumer has gone. An abandoned turn has nobody to read its events, so they are
+    /// dropped instead of buffered until the buffer faults the session.
+    /// </summary>
+    private void WriteUpdateEvent(PromptTurn turn, HarnessEvent harnessEvent)
+    {
+        bool abandoned;
+        lock (_gate)
+        {
+            abandoned = turn.Abandoned;
+        }
+
+        if (!abandoned)
+        {
+            WriteTurnEvent(turn, harnessEvent);
+        }
+    }
+
     private async Task AbandonTurnAsync(PromptTurn turn)
     {
         var cancel = false;
         lock (_gate)
         {
+            InterruptTurnLocked(turn);
+            turn.Abandoned = true;
             if (turn.Settled)
             {
                 return;
@@ -2363,12 +2498,23 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
         }
     }
 
-    /// <summary>Asks the gate a question. A gate that throws allows the action: the failure policy of a hook (<c>failClosed</c>) lives inside the gate.</summary>
+    /// <summary>
+    /// Asks the gate a question. A gate that does not answer within <see cref="HookGateTimeout"/> denies the action: the session cannot tell what the
+    /// gate would have said, so it refuses rather than let the action through. A gate that throws allows the action: the failure policy of a hook
+    /// (<c>failClosed</c>) lives inside the gate.
+    /// </summary>
     private async Task<AcpHookVerdict> AskGateAsync(string point, Func<IAcpHookGate, ValueTask<AcpHookVerdict>> ask)
     {
+        // A gate that never answers cannot hold the pump or a prompt past the limit; its silence is a denial.
+        using var deadline = new CancellationTokenSource(HookGateTimeout);
         try
         {
-            return await ask(_hookGate!).ConfigureAwait(false);
+            return await ask(_hookGate!).AsTask().WaitAsync(deadline.Token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (deadline.IsCancellationRequested)
+        {
+            HookGateTimedOut(_logger, point, null);
+            return new AcpHookVerdict { Denied = true, AgentMessage = "A hook did not answer in time, so this action was denied." };
         }
         catch (Exception ex) when (ex is not (OutOfMemoryException or OperationCanceledException))
         {
@@ -2431,5 +2577,14 @@ public sealed partial class AcpAgentSession : IOmpSession, IOmpSessionIdentity, 
 
         /// <summary>Gets or sets a value indicating whether the turn has ended, normally or not. Guarded by the session gate.</summary>
         public bool Settled { get; set; }
+
+        /// <summary>Gets or sets a value indicating whether the turn was cancelled, abandoned or disposed. Guarded by the session gate.</summary>
+        public bool Interrupted { get; set; }
+
+        /// <summary>Gets or sets a value indicating whether the consumer stopped reading the turn, so its session updates are dropped. Guarded by the session gate.</summary>
+        public bool Abandoned { get; set; }
     }
+
+    /// <summary>A permission wait parked on a turn (null when no turn was active), with the source that cancels it.</summary>
+    private sealed record ParkedWait(PromptTurn? Turn, CancellationTokenSource Source);
 }

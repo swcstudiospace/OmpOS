@@ -423,41 +423,42 @@
       "autonogrammer.accounts": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.Harness.Secrets": "[0.17.0, )",
+          "Autonogrammer.Contracts": "[0.20.31, )",
+          "Autonogrammer.Harness.Secrets": "[0.20.31, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )"
         }
       },
       "autonogrammer.api": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.Coordination": "[0.17.0, )",
-          "Autonogrammer.Coordination.Dragonfly": "[0.17.0, )",
-          "Autonogrammer.Cowork.Artifacts": "[0.17.0, )",
-          "Autonogrammer.Cowork.Artifacts.Stores": "[0.17.0, )",
-          "Autonogrammer.Cowork.Memory": "[0.17.0, )",
-          "Autonogrammer.Cowork.Memory.Postgres": "[0.17.0, )",
-          "Autonogrammer.Harness.Abstractions": "[0.17.0, )",
-          "Autonogrammer.Harness.Acp": "[0.17.0, )",
-          "Autonogrammer.Harness.AgentLoop": "[0.17.0, )",
-          "Autonogrammer.Harness.Automations": "[0.17.0, )",
-          "Autonogrammer.Harness.InMemory": "[0.17.0, )",
-          "Autonogrammer.Harness.OmpConfig": "[0.17.0, )",
-          "Autonogrammer.Harness.OmpLauncher": "[0.17.0, )",
-          "Autonogrammer.Harness.Plugins": "[0.17.0, )",
-          "Autonogrammer.Harness.Providers": "[0.17.0, )",
-          "Autonogrammer.Harness.Secrets": "[0.17.0, )",
-          "Autonogrammer.Harness.Workspace": "[0.17.0, )",
-          "Autonogrammer.Harness.Worktrees": "[0.17.0, )",
-          "Autonogrammer.Parser": "[0.17.0, )",
-          "Autonogrammer.Resilience": "[0.17.0, )",
-          "Autonogrammer.Sandbox": "[0.17.0, )",
-          "Autonogrammer.Sandbox.Abstractions": "[0.17.0, )",
-          "Autonogrammer.SessionRuns": "[0.17.0, )",
-          "Autonogrammer.Sessions": "[0.17.0, )",
-          "Autonogrammer.Sessions.Postgres": "[0.17.0, )",
-          "Autonogrammer.Workflows": "[0.17.0, )",
+          "Autonogrammer.Contracts": "[0.20.31, )",
+          "Autonogrammer.Coordination": "[0.20.31, )",
+          "Autonogrammer.Coordination.Dragonfly": "[0.20.31, )",
+          "Autonogrammer.Cowork.Artifacts": "[0.20.31, )",
+          "Autonogrammer.Cowork.Artifacts.Stores": "[0.20.31, )",
+          "Autonogrammer.Cowork.Memory": "[0.20.31, )",
+          "Autonogrammer.Cowork.Memory.Postgres": "[0.20.31, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.31, )",
+          "Autonogrammer.Harness.Acp": "[0.20.31, )",
+          "Autonogrammer.Harness.AgentLoop": "[0.20.31, )",
+          "Autonogrammer.Harness.Automations": "[0.20.31, )",
+          "Autonogrammer.Harness.InMemory": "[0.20.31, )",
+          "Autonogrammer.Harness.OmpConfig": "[0.20.31, )",
+          "Autonogrammer.Harness.OmpLauncher": "[0.20.31, )",
+          "Autonogrammer.Harness.Plugins": "[0.20.31, )",
+          "Autonogrammer.Harness.Providers": "[0.20.31, )",
+          "Autonogrammer.Harness.Rpc": "[0.20.31, )",
+          "Autonogrammer.Harness.Secrets": "[0.20.31, )",
+          "Autonogrammer.Harness.Workspace": "[0.20.31, )",
+          "Autonogrammer.Harness.Worktrees": "[0.20.31, )",
+          "Autonogrammer.Parser": "[0.20.31, )",
+          "Autonogrammer.Resilience": "[0.20.31, )",
+          "Autonogrammer.Sandbox": "[0.20.31, )",
+          "Autonogrammer.Sandbox.Abstractions": "[0.20.31, )",
+          "Autonogrammer.SessionRuns": "[0.20.31, )",
+          "Autonogrammer.Sessions": "[0.20.31, )",
+          "Autonogrammer.Sessions.Postgres": "[0.20.31, )",
+          "Autonogrammer.Workflows": "[0.20.31, )",
           "Microsoft.AspNetCore.Authentication.JwtBearer": "[10.0.13, )",
           "Microsoft.AspNetCore.OpenApi": "[10.0.13, )",
           "Microsoft.Extensions.ApiDescription.Server": "[10.0.13, )",
@@ -482,31 +483,31 @@
       "autonogrammer.coordination.dragonfly": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Coordination": "[0.17.0, )",
-          "Autonogrammer.Resilience": "[0.17.0, )",
+          "Autonogrammer.Coordination": "[0.20.31, )",
+          "Autonogrammer.Resilience": "[0.20.31, )",
           "StackExchange.Redis": "[3.4.5, )"
         }
       },
       "autonogrammer.cowork": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.Cowork.Abstractions": "[0.17.0, )",
-          "Autonogrammer.Harness.Abstractions": "[0.17.0, )",
-          "Autonogrammer.Harness.AgentLoop": "[0.17.0, )"
+          "Autonogrammer.Contracts": "[0.20.31, )",
+          "Autonogrammer.Cowork.Abstractions": "[0.20.31, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.31, )",
+          "Autonogrammer.Harness.AgentLoop": "[0.20.31, )"
         }
       },
       "autonogrammer.cowork.abstractions": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )"
+          "Autonogrammer.Contracts": "[0.20.31, )"
         }
       },
       "autonogrammer.cowork.artifacts": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.Cowork.Abstractions": "[0.17.0, )",
+          "Autonogrammer.Contracts": "[0.20.31, )",
+          "Autonogrammer.Cowork.Abstractions": "[0.20.31, )",
           "DiffPlex": "[1.9.0, )",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.13, )",
           "Microsoft.Extensions.Options.ConfigurationExtensions": "[10.0.13, )"
@@ -515,70 +516,70 @@
       "autonogrammer.cowork.artifacts.stores": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.Cowork.Artifacts": "[0.17.0, )",
+          "Autonogrammer.Contracts": "[0.20.31, )",
+          "Autonogrammer.Cowork.Artifacts": "[0.20.31, )",
           "Npgsql": "[10.0.3, )"
         }
       },
       "autonogrammer.cowork.memory": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.Cowork.Abstractions": "[0.17.0, )"
+          "Autonogrammer.Contracts": "[0.20.31, )",
+          "Autonogrammer.Cowork.Abstractions": "[0.20.31, )"
         }
       },
       "autonogrammer.cowork.memory.postgres": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Cowork.Memory": "[0.17.0, )",
+          "Autonogrammer.Cowork.Memory": "[0.20.31, )",
           "Npgsql": "[10.0.3, )"
         }
       },
       "autonogrammer.dispatch.desktop": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Accounts": "[0.17.0, )",
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.Cowork": "[0.17.0, )",
-          "Autonogrammer.Harness.Acp": "[0.17.0, )",
-          "Autonogrammer.Harness.Secrets": "[0.17.0, )",
-          "Autonogrammer.Harness.Secrets.Os": "[0.17.0, )",
-          "Autonogrammer.Presentation": "[0.17.0, )"
+          "Autonogrammer.Accounts": "[0.20.31, )",
+          "Autonogrammer.Contracts": "[0.20.31, )",
+          "Autonogrammer.Cowork": "[0.20.31, )",
+          "Autonogrammer.Harness.Acp": "[0.20.31, )",
+          "Autonogrammer.Harness.Secrets": "[0.20.31, )",
+          "Autonogrammer.Harness.Secrets.Os": "[0.20.31, )",
+          "Autonogrammer.Presentation": "[0.20.31, )"
         }
       },
       "autonogrammer.genui": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )"
+          "Autonogrammer.Contracts": "[0.20.31, )"
         }
       },
       "autonogrammer.harness.abstractions": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )"
+          "Autonogrammer.Contracts": "[0.20.31, )"
         }
       },
       "autonogrammer.harness.acp": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Harness.Abstractions": "[0.17.0, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.31, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )"
         }
       },
       "autonogrammer.harness.agentloop": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.Harness.Abstractions": "[0.17.0, )",
-          "Autonogrammer.Harness.Acp": "[0.17.0, )",
-          "Autonogrammer.Harness.Plugins": "[0.17.0, )",
+          "Autonogrammer.Contracts": "[0.20.31, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.31, )",
+          "Autonogrammer.Harness.Acp": "[0.20.31, )",
+          "Autonogrammer.Harness.Plugins": "[0.20.31, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )"
         }
       },
       "autonogrammer.harness.automations": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Harness.Plugins": "[0.17.0, )"
+          "Autonogrammer.Harness.Plugins": "[0.20.31, )"
         }
       },
       "autonogrammer.harness.computeruse.abstractions": {
@@ -587,23 +588,20 @@
       "autonogrammer.harness.inmemory": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.Harness.Abstractions": "[0.17.0, )"
+          "Autonogrammer.Contracts": "[0.20.31, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.31, )"
         }
       },
       "autonogrammer.harness.ompconfig": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Harness.OmpLauncher": "[0.17.0, )",
-          "Autonogrammer.Harness.Providers": "[0.17.0, )",
-          "Autonogrammer.Harness.Secrets": "[0.17.0, )"
+          "Autonogrammer.Harness.OmpLauncher": "[0.20.31, )",
+          "Autonogrammer.Harness.Providers": "[0.20.31, )",
+          "Autonogrammer.Harness.Secrets": "[0.20.31, )"
         }
       },
       "autonogrammer.harness.omplauncher": {
-        "type": "Project",
-        "dependencies": {
-          "Autonogrammer.Harness.Terminal": "[0.17.0, )"
-        }
+        "type": "Project"
       },
       "autonogrammer.harness.plugins": {
         "type": "Project"
@@ -611,27 +609,28 @@
       "autonogrammer.harness.providers": {
         "type": "Project"
       },
+      "autonogrammer.harness.rpc": {
+        "type": "Project",
+        "dependencies": {
+          "Autonogrammer.Harness.Abstractions": "[0.20.31, )",
+          "Autonogrammer.Harness.Providers": "[0.20.31, )"
+        }
+      },
       "autonogrammer.harness.secrets": {
         "type": "Project"
       },
       "autonogrammer.harness.secrets.os": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Harness.Secrets": "[0.17.0, )",
+          "Autonogrammer.Harness.Secrets": "[0.20.31, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )",
           "System.Security.Cryptography.ProtectedData": "[10.0.13, )"
-        }
-      },
-      "autonogrammer.harness.terminal": {
-        "type": "Project",
-        "dependencies": {
-          "Porta.Pty": "[2.2.3, )"
         }
       },
       "autonogrammer.harness.workspace": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Harness.Abstractions": "[0.17.0, )"
+          "Autonogrammer.Harness.Abstractions": "[0.20.31, )"
         }
       },
       "autonogrammer.harness.worktrees": {
@@ -640,17 +639,17 @@
       "autonogrammer.parser": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
+          "Autonogrammer.Contracts": "[0.20.31, )",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.13, )"
         }
       },
       "autonogrammer.presentation": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.GenUi": "[0.17.0, )",
-          "Autonogrammer.Harness.ComputerUse.Abstractions": "[0.17.0, )",
-          "Autonogrammer.Parser": "[0.17.0, )",
+          "Autonogrammer.Contracts": "[0.20.31, )",
+          "Autonogrammer.GenUi": "[0.20.31, )",
+          "Autonogrammer.Harness.ComputerUse.Abstractions": "[0.20.31, )",
+          "Autonogrammer.Parser": "[0.20.31, )",
           "Markdig": "[1.4.2, )"
         }
       },
@@ -663,7 +662,7 @@
       "autonogrammer.sandbox": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Sandbox.Abstractions": "[0.17.0, )",
+          "Autonogrammer.Sandbox.Abstractions": "[0.20.31, )",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.13, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )",
           "Microsoft.Extensions.Options": "[10.0.13, )",
@@ -673,34 +672,34 @@
       "autonogrammer.sandbox.abstractions": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )"
+          "Autonogrammer.Contracts": "[0.20.31, )"
         }
       },
       "autonogrammer.sessionruns": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.Harness.Abstractions": "[0.17.0, )",
-          "Autonogrammer.Sandbox.Abstractions": "[0.17.0, )",
-          "Autonogrammer.Sessions": "[0.17.0, )",
-          "Autonogrammer.Workflows": "[0.17.0, )",
+          "Autonogrammer.Contracts": "[0.20.31, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.31, )",
+          "Autonogrammer.Sandbox.Abstractions": "[0.20.31, )",
+          "Autonogrammer.Sessions": "[0.20.31, )",
+          "Autonogrammer.Workflows": "[0.20.31, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )"
         }
       },
       "autonogrammer.sessions": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.Harness.Abstractions": "[0.17.0, )"
+          "Autonogrammer.Contracts": "[0.20.31, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.31, )"
         }
       },
       "autonogrammer.sessions.postgres": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )",
-          "Autonogrammer.Harness.Abstractions": "[0.17.0, )",
-          "Autonogrammer.Resilience": "[0.17.0, )",
-          "Autonogrammer.Sessions": "[0.17.0, )",
+          "Autonogrammer.Contracts": "[0.20.31, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.31, )",
+          "Autonogrammer.Resilience": "[0.20.31, )",
+          "Autonogrammer.Sessions": "[0.20.31, )",
           "Microsoft.Extensions.Configuration.Abstractions": "[10.0.13, )",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.13, )",
           "Npgsql": "[10.0.3, )"
@@ -709,7 +708,7 @@
       "autonogrammer.workflows": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.17.0, )"
+          "Autonogrammer.Contracts": "[0.20.31, )"
         }
       },
       "DiffPlex": {
@@ -949,12 +948,6 @@
         "resolved": "2.5.1",
         "contentHash": "FAMaFFWnULW+hDHMb40Qzhcgz9cAU2/EtgRCBNX/DdQoKo0sPG2EiY+w7bQdl/BgHnf/DbpXLbf5Xy0o15M8NA=="
       },
-      "Microsoft.Windows.Console.ConPTY": {
-        "type": "CentralTransitive",
-        "requested": "[1.24.260710001, )",
-        "resolved": "1.24.260710001",
-        "contentHash": "JR1xAkZbNnAALBjzFpqSwEx7YZfD1LI228jF9j9cgKknBPCiFy9mpphlgH+TpTN8vajTUpcgg9Miy5Y8eUAH9g=="
-      },
       "Npgsql": {
         "type": "CentralTransitive",
         "requested": "[10.0.3, )",
@@ -1011,15 +1004,6 @@
         "contentHash": "sJF0pjXDlROVcOz/zOihIlbC8mtb5/zm2q3zs0z+qWUtoZnlFJlHHZ1pHNUJ7VVZu3FmD8EwYGGglw5sbVr8jQ==",
         "dependencies": {
           "OpenTelemetry.Api.ProviderBuilderExtensions": "[1.20.0, 2.0.0)"
-        }
-      },
-      "Porta.Pty": {
-        "type": "CentralTransitive",
-        "requested": "[2.2.3, )",
-        "resolved": "2.2.3",
-        "contentHash": "Q+U4BOiKQP8AR68Fjy6h+rLlcXcH5ao+qwIO7xAejO0U4MqFqM9/SdtcG/cZwOlQydciagiA0I7HWVRkfealyQ==",
-        "dependencies": {
-          "Microsoft.Windows.Console.ConPTY": "1.24.260710001"
         }
       },
       "Scalar.AspNetCore": {

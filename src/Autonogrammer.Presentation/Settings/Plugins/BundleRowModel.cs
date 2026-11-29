@@ -42,6 +42,9 @@ public sealed class BundleSkillRowModel : ObservableModel
     public ICommand ToggleCommand { get; }
 
     internal void SetEnabled(bool enabled) => SetProperty(ref _enabled, enabled);
+
+    // The switch the user moved shows the stored value again after an attempt the store did not take.
+    internal void ShowStoredEnabled() => NotifyPropertyChanged(nameof(Enabled));
 }
 
 /// <summary>One installed bundle on the settings section.</summary>
@@ -85,7 +88,7 @@ public sealed class BundleRowModel : ObservableModel
     /// <summary>Gets the collision text, or <see langword="null"/>.</summary>
     public string? Collision { get; }
 
-    /// <summary>Gets the notice: a collision, <c>BundleProjectScopeOff</c>, or empty.</summary>
+    /// <summary>Gets the notice for the user: a collision, the project-scope-off sentence, or empty.</summary>
     public string Notice => _notice;
 
     /// <summary>Gets the skill switches.</summary>
@@ -104,6 +107,9 @@ public sealed class BundleRowModel : ObservableModel
         SetProperty(ref _notice, notice, nameof(Notice));
     }
 
+    // The switch the user moved shows the stored value again after an attempt the store did not take.
+    internal void ShowStoredEnabled() => NotifyPropertyChanged(nameof(Enabled));
+
     private static string NoticeOf(bool projectScope, bool enabled, string? collision)
     {
         if (!string.IsNullOrEmpty(collision))
@@ -111,6 +117,6 @@ public sealed class BundleRowModel : ObservableModel
             return collision;
         }
 
-        return projectScope && !enabled ? BundleSectionModel.ProjectScopeOff : string.Empty;
+        return projectScope && !enabled ? SettingsCopy.BundleProjectScopeOff : string.Empty;
     }
 }

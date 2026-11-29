@@ -26,6 +26,13 @@ public sealed record OmpLaunchPlan
     public string? ConfigOverlayPath { get; init; }
 
     /// <summary>
+    /// Gets the top-level YAML blocks that contributors asked to add to the settings overlay, in composition order. They are written
+    /// after the overlay's own keys, so the caller passes them to <see cref="ConfigOverlayWriter.Write"/> with this plan's settings. Empty when
+    /// no contributor added one.
+    /// </summary>
+    public IReadOnlyList<string> OverlayEntries { get; init; } = [];
+
+    /// <summary>
     /// Gets the absolute paths of the other roots of a multi-root workspace, in order. Each also appears in <see cref="ExtraArguments"/> as
     /// <c>--add-dir &lt;path&gt;</c>. Empty for a single-root session and when the plan was not made by the planner.
     /// </summary>
@@ -46,45 +53,6 @@ public sealed record OmpLaunchPlan
     /// </summary>
     public bool HooksBridgeLoaded { get; init; }
 
-    /// <summary>
-    /// Derives the launch of an interactive omp (a terminal session) from the plan: the same plugin arguments, environment,
-    /// working directory and planning events, never <c>acp</c> and never <c>--plugin-dir</c>, plus an optional resume and
-    /// an optional first prompt. The MCP servers of the plan are not part of it: an interactive omp reads its MCP servers
-    /// from its own configuration.
-    /// </summary>
-    /// <param name="options">The resume reference and first prompt, or null for neither.</param>
-    /// <returns>The terminal command. It is a new value; the plan is unchanged.</returns>
-    /// <exception cref="ArgumentException">
-    /// The resume reference is blank-but-not-null, starts with <c>-</c> or contains a NUL character, or the prompt starts with
-    /// <c>-</c> or <c>@</c> or contains a NUL character.
-    /// </exception>
-    public OmpTerminalCommand ForTerminal(OmpTerminalOptions? options = null)
-    {
-        var arguments = new List<string>(ExtraArguments.Count + 3);
-        arguments.AddRange(ExtraArguments);
-
-        if (options?.NativeSessionId is { } resume)
-        {
-            ValidateResume(resume);
-            arguments.Add("--resume");
-            arguments.Add(resume);
-        }
-
-        if (options?.InitialPrompt is { } prompt && !string.IsNullOrWhiteSpace(prompt))
-        {
-            ValidatePrompt(prompt);
-            arguments.Add(prompt);
-        }
-
-        return new OmpTerminalCommand
-        {
-            Arguments = arguments,
-            Environment = Environment,
-            WorkingDirectory = WorkingDirectory,
-            ConfigOverlayPath = ConfigOverlayPath,
-            PlanningEvents = PlanningEvents,
-        };
-    }
 
     /// <summary>
     /// Describes the plan without any value: the number of arguments, the environment variable names and the MCP server names.
@@ -101,19 +69,4 @@ public sealed record OmpLaunchPlan
         return builder.ToString();
     }
 
-    private static void ValidateResume(string resume)
-    {
-        if (string.IsNullOrWhiteSpace(resume) || resume[0] == '-' || resume.Contains('\0', StringComparison.Ordinal))
-        {
-            throw new ArgumentException("The resume reference must be a non-blank value that does not start with '-'.", nameof(resume));
-        }
-    }
-
-    private static void ValidatePrompt(string prompt)
-    {
-        if (prompt[0] is '-' or '@' || prompt.Contains('\0', StringComparison.Ordinal))
-        {
-            throw new ArgumentException("The initial prompt must not start with '-' or '@' and must not contain a NUL character.", nameof(prompt));
-        }
-    }
 }

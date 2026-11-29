@@ -142,6 +142,14 @@
               AutomationProperties.Name="{CompiledBinding SetupActionName}"
               Click="OnSetupClick" />
 
+      <Button x:Name="SignInButton"
+              Classes="sm"
+              HorizontalAlignment="Left"
+              Content="{x:Static models:ProviderListingCopy.SignInActionLabel}"
+              IsVisible="{CompiledBinding CanSignIn}"
+              AutomationProperties.Name="{CompiledBinding SignInActionName}"
+              Click="OnSignInClick" />
+
       <!-- The setup form: route, base URL placeholders, model ids and the masked key. -->
       <Border x:Name="SetupForm"
               IsVisible="{CompiledBinding IsSetupOpen}"

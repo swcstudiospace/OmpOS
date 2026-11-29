@@ -2,10 +2,13 @@
 
   <ItemGroup>
     <ProjectReference Include="../Autonogrammer.Harness.Abstractions/Autonogrammer.Harness.Abstractions.csproj" />
+    <ProjectReference Include="../Autonogrammer.Harness.Providers/Autonogrammer.Harness.Providers.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <InternalsVisibleTo Include="Autonogrammer.Harness.Rpc.Tests" />
+    <InternalsVisibleTo Include="Autonogrammer.EngineHost.Tests" />
+    <InternalsVisibleTo Include="Autonogrammer.Harness.ContractTests" />
   </ItemGroup>
 
 </Project>

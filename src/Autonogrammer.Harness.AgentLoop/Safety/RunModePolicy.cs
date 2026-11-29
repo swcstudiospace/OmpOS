@@ -128,29 +128,11 @@ public sealed class RunModePolicy
         }
 
         var reading = ShellCommandAnalysis.ReadForAllow(request.Command);
-        if (!reading.Opaque && reading.Segments.Count > 0)
+        var shellRules = Rules(_permissions.AllowRules, PermissionTokenKind.Shell).ToList();
+        var first = ShellCommandAnalysis.RuleAllowingEverySegment(reading, words => shellRules.Find(candidate => PermissionMatcher.MatchesShell(candidate.Token.Argument, words, forDeny: false)));
+        if (first is not null)
         {
-            var shellRules = Rules(_permissions.AllowRules, PermissionTokenKind.Shell).ToList();
-            PermissionRule? first = null;
-            var all = true;
-            foreach (var words in reading.Segments)
-            {
-                var rule = ShellCommandAnalysis.IsAssignment(words[0])
-                    ? null
-                    : shellRules.Find(candidate => PermissionMatcher.MatchesShell(candidate.Token.Argument, words, forDeny: false));
-                if (rule is null)
-                {
-                    all = false;
-                    break;
-                }
-
-                first ??= rule;
-            }
-
-            if (all && first is not null)
-            {
-                return Allow(RunModeStage.AllowRule, $"{first.Token.Text} in {first.Source} allows this command.", first);
-            }
+            return Allow(RunModeStage.AllowRule, $"{first.Token.Text} in {first.Source} allows this command.", first);
         }
 
         if (Mode == RunMode.AutoReview

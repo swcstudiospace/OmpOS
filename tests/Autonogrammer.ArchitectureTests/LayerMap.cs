@@ -51,7 +51,6 @@ internal static class LayerMap
         ["Autonogrammer.Harness.PluginBundles"] = 2,
         ["Autonogrammer.Harness.Isolation"] = 2,
         ["Autonogrammer.Harness.Notifications"] = 2,
-        ["Autonogrammer.Harness.Herdr"] = 2,
         ["Autonogrammer.Harness.Agent"] = 2,
         ["Autonogrammer.Harness.AgentLoop"] = 2,
         ["Autonogrammer.Harness.Remote"] = 2,
@@ -98,13 +97,13 @@ internal static class LayerMap
         ("Autonogrammer.Parser", "Autonogrammer.Sandbox.Abstractions"),
         // intentional: the MCP gateway serves the tool registry that the MCP library owns
         ("Autonogrammer.Harness.McpGateway", "Autonogrammer.Harness.Mcp"),
-        // intentional: the omp launcher starts omp through the terminal library's process host
-        ("Autonogrammer.Harness.OmpLauncher", "Autonogrammer.Harness.Terminal"),
         // intentional: the omp configuration client finds the omp executable through the launcher's locator and wraps API keys in the secrets library's SecretString
         ("Autonogrammer.Harness.OmpConfig", "Autonogrammer.Harness.OmpLauncher"),
         ("Autonogrammer.Harness.OmpConfig", "Autonogrammer.Harness.Secrets"),
         // intentional: the OmpConfig client writes the provider catalogue's rows into omp's models.yml
         ("Autonogrammer.Harness.OmpConfig", "Autonogrammer.Harness.Providers"),
+        // intentional: the RPC session maps prompt failures through the provider error mapper
+        ("Autonogrammer.Harness.Rpc", "Autonogrammer.Harness.Providers"),
         // intentional: the remote transport speaks ACP and materialises the AgentLoop launch plan on the remote host
         ("Autonogrammer.Harness.Remote", "Autonogrammer.Harness.Acp"),
         ("Autonogrammer.Harness.Remote", "Autonogrammer.Harness.AgentLoop"),

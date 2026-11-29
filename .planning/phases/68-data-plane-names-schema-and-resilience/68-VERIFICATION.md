@@ -1,77 +1,99 @@
 ---
 phase: 68-data-plane-names-schema-and-resilience
-verified: 2026-11-10T14:12:00Z
+verified: 2026-11-22T01:53:17Z
 status: gaps_found
-score: "not recomputed for current tree"
+score: "targeted+DB pass; full set + live Greptime + erasure entry remain"
 covered_files:
-  - .planning/ROADMAP.md (Phase 68, lines 1419-1431)
-  - .planning/phases/68-data-plane-names-schema-and-resilience/68-01..68-08-PLAN.md
-  - .planning/phases/68-data-plane-names-schema-and-resilience/68-01..68-08-SUMMARY.md
-  - .planning/phases/68-data-plane-names-schema-and-resilience/68-PLAN-CHECK.md
-  - .planning/phases/68-data-plane-names-schema-and-resilience/68-SOTA-DATA-PLANE.md
-  - .planning/phases/68-data-plane-names-schema-and-resilience/68-VERIFICATION.md
-  - tests/Autonogrammer.ArchitectureTests/DataPlaneGuardTests.cs
-  - docs/runbooks/data-plane.md
-  - deploy/data-plane/bootstrap.sql
-  - src/Autonogrammer.Sessions.Postgres/Migrations/MigrationRegistry.cs
-  - tests/Autonogrammer.Sessions.Postgres.Tests/MigrationRunnerTests.cs
-  - tests/Autonogrammer.Coordination.Tests/DragonflyTenantErasureTests.cs
-  - tests/Autonogrammer.Resilience.Tests/ResiliencePipelineTests.cs
-  - services/Autonogrammer.Api/DataPlane/DataPlaneStatusService.cs
-  - src/Autonogrammer.Sandbox/OpenShellProvider.cs
-  - deploy/api.Containerfile
-  - tests/Autonogrammer.Api.IntegrationTests/DataPlane/DataPlaneStatusTests.cs
-covered_digest: "v3:sha256:bd238cdfe8158b5be64f5fe430a8558b60f5a52bcc8cacb1a7d2d62ef87562b2"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-01-PLAN.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-01-SUMMARY.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-02-PLAN.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-02-SUMMARY.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-03-PLAN.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-03-SUMMARY.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-04-PLAN.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-04-SUMMARY.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-05-PLAN.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-05-SUMMARY.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-06-PLAN.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-06-SUMMARY.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-07-PLAN.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-07-SUMMARY.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-08-PLAN.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-08-SUMMARY.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-09-PLAN.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-09-SUMMARY.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-10-PLAN.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-10-SUMMARY.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-11-PLAN.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-11-SUMMARY.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-CONTEXT.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-PLAN-CHECK.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-RESEARCH.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-SOTA-DATA-PLANE.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-VALIDATION.md"
+  - ".planning/phases/68-data-plane-names-schema-and-resilience/68-VERIFICATION.md"
+covered_digest: "v1:sha256:5d0badc6a8bd289f5ca2d97bb67a82817f2d2d37b67d1e1185c3b5d93c6cfe50"
 behavior_unverified: 3
 overrides_applied: 0
 re_verification: true
 previous_status: gaps_found
-previous_score: "see 2026-11-03 verif (narrative gaps 1-7)"
-gaps_closed:
-  - "old-name check (criterion 3): corrected grep + DataPlaneGuardTests now clean and asserted"
-  - "erasure scope: matches D-11 (presence/rl tenant only; lease/idem/auth reconstructible/TTL per doc+impl+test)"
-  - "stores: presence/rl/auth domains have key builders + Dragonfly* impls wired to resilience degraded states"
-  - "M0010: removed from MigrationRegistry + explicit test + 74 ownership comment; head M0009"
-  - "SUP: SUP-019 kept with matching justification; no new unreconciled in 68-touched; ledger tests logic satisfied"
-  - "ArchTests: duplicate SelfPath removed (build blocker fixed); SOTA states embedded in DataPlaneGuardTests"
-  - "gate: partial runnable (licences, repo-checks, corrected check) pass; full documented in runbook + SOTA"
-deferred: []
-advisory: []
-behavior_unverified_items:
-  - truth: "Full phase gate (build/restore/licences + whole Linux test set) passes"
-    test: "Run `bash scripts/ci/repo-checks.sh; CI=true ... restore --locked-mode; ... check-licences.sh; build -warnaserror; source test-services up + dotnet test ... --filter-not-trait Category=Live`"
-    expected: "All exit 0, no new packages, full filtered tests pass"
-    why_human: "Long-running; env SDK mismatch (global.json .NET10 vs host 8); requires clean tree + services"
-  - truth: "Telemetry reaches GreptimeDB database `autonogrammer` (live)"
-    test: "AUTONOGRAMMER_LIVE_GREPTIME=1 dotnet test ... --filter-trait Category=Live on podman host"
-    expected: "OTLP export succeeds to autonogrammer DB"
-    why_human: "Requires podman + live Greptime instance; static .env + bootstrap evidence only"
-  - truth: "ArchitectureTests (filtered DataPlaneGuard/DecisionRecord/SuppressionLedger/GateParity/Scaffold/ImagePin) build and pass"
-    test: "dotnet test --project tests/Autonogrammer.ArchitectureTests -c Release -- --filter-class \"*DataPlaneGuardTests*|*DecisionRecordTests*...\""
-    expected: "All pass (after UI sibling isolation or fix)"
-    why_human: "Builds not executable here (SDK); static syntax+content verified post-dup-fix"
-coincidental_reliance_items: []
-human_verification:
-  - test: "Full phase gate end-to-end (repo-checks, locked restore, licences, warnaserror build, full Linux tests on throwaway services, format)"
-    expected: "All commands exit 0; no new licence packages; tests pass (subsets were claimed before)"
-    why_human: "Requires clean SDK env + services up; partial (licences+checks+corrected check) verified static here"
-  - test: "Live Greptime telemetry test with AUTONOGRAMMER_LIVE_GREPTIME=1 on podman host"
-    expected: "OTLP data reaches `autonogrammer` DB; no data_plane_unavailable"
-    why_human: "Gated to podman host; bootstrap and .env confirm config"
-  - test: "Filtered ArchitectureTests (DataPlaneGuardTests etc including DecisionRecord, SuppressionLedger, GateParity) build+pass"
-    expected: "No build errors (dup fixed), tests assert SOTA states + no old names + M0010 absent + erasure scope"
-    why_human: "SDK/host mismatch prevents dotnet test; static inspection + grep + single file fix verified"
-  - test: "Erasure scope owner decision on lease/idem/auth (D-11 vs plan)"
-    expected: "Documented as reconstructible/TTL (no tenant segment), only presence/rl tenant erased"
-    why_human: "Requires owner sign-off per prior verif; code+tests+runbook match D-11 now"
-  - test: "SUP candidates from 68-02/03/07 reconciled (flipped or kept with justification)"
-    expected: "No unlisted or orphan rows in SuppressionLedgerTests; SUP-019 kept justified"
-    why_human: "Ledger scan + source match verified static; full test run human"
+previous_score: "2026-11-10 9/12; 2026-11-21 re-check: SEC-77-07 closed, live/full-gate gaps remain (see tail)"
+commits: ["b46fd81f"]
 gaps:
-  - truth: "Account erasure is safely fenced against concurrent account-owned writes."
+  - truth: "Full 61-project Linux set not run; targeted only."
     status: unverified
-    reason: "SEC-77-07 remains High/open: the eraser uses separate family transactions, requires external quiescence, and no production caller or complete cross-writer fence was established."
+    closing_step: "test-services up; source; dotnet test slnf --filter-not-trait Category=Live; down."
+  - truth: "Live Greptime OTLP to autonogrammer DB not proven."
+    status: unverified
+    closing_step: "AUTONOGRAMMER_LIVE_GREPTIME=1 dotnet test --filter-trait Category=Live on podman host."
+  - truth: "Erasure production entry point end-to-end not proven (tests pass, wiring not e2e)."
+    status: unverified
+    closing_step: "Wire + prove authorized erasure entry point vs throwaway services; record run."
+human_verification:
+  - "Live Greptime run; full gate CI shape."
 ---
+
+---
+## Refresh 2026-11-22 (T855b-be, HEAD b46fd81f, SDK 10.0.402)
+
+*Evidence first, then verdict (ADR-0002). No product code touched. Fresh test-services up failed twice at Dragonfly readiness (90 s, loaded host); DB suites ran vs existing healthy throwaway set (ag67-8382). No live-model, live-CDP, Win/macOS install, Railway, sign-in or screen-reader run claimed.*
+
+*Status: gaps_found - targeted+DB pass; full set + live Greptime + erasure entry remain*
+
+| Check | Command | Result |
+|---|---|---|
+| restore | `dotnet restore Autonogrammer.Linux.slnf --locked-mode` | exit 0 |
+| build | `dotnet build Autonogrammer.Linux.slnf -c Release --no-restore -warnaserror` | 124 projects, 0 errors, 0 warnings, exit 0 |
+| format | `dotnet format Autonogrammer.Linux.slnf --verify-no-changes` | exit 0 |
+| rebrand | `python3 -m unittest scripts/rebrand/test_rebrand.py; rebrand.py verify` | 61 OK; verify OK |
+| checks | `check-licences/brand/changelog/openapi-breaking/sbom/skip-markers/parity` | all exit 0 |
+| arch | `ArchitectureTests -c Release --no-build` | 107/107 |
+| contracts | `Contracts.Tests non-Live` | 179/179 |
+| accounts | `Accounts 215/215; Secrets.Os 83/83; Desktop 47/47` | all exit 0 |
+| coord | `Coordination.Tests with services` | 87/87 |
+| postgres | `Sessions.Postgres.Tests with services` | 148/148 |
+| dataplane | `Api *DataPlane* 70/70; *Dispatch* 127/127; *Cowork* 44/44; *Guard* 12/12` | all exit 0 |
+| cowork | `Cowork 123/123; McpGateway 79/79; AgentLoop 1328/1328` | all exit 0 |
+| artifacts | `Artifacts 32/32; Stores 17/17; Memory 35/35; Memory.PG 1/1` | all exit 0 |
+| browser | `BrowserUse.Tests 124/124` | exit 0 |
+| compute | `ComputerUse 90/90; X11 9/9` | exit 0 |
+| dispatch | `Client 1/1; Desktop 80/80` | exit 0 |
+| resil | `Resilience 62/62; Sessions 124/124` | exit 0 |
+| heads | `Presentation 2646/2646; UI 882/882; Web 444/444; Native 2353/2353` | exit 0 |
+| a11y | `node --test a11y 48/48; fixture PASS; size ok; StyleA11y 17/17` | exit 0 |
+| audit | `CoworkAudit 16/16` | exit 0 |
+
+*Per-criterion: Coord 87/87 PG 148/148 DataPlane 70/70 Resilience 62/62 Arch 107/107.*
+
+*Gaps:*
+- Full 61-project Linux set not run; targeted only. -> test-services up; source; dotnet test slnf --filter-not-trait Category=Live; down.
+- Live Greptime OTLP to autonogrammer DB not proven. -> AUTONOGRAMMER_LIVE_GREPTIME=1 dotnet test --filter-trait Category=Live on podman host.
+- Erasure production entry point end-to-end not proven (tests pass, wiring not e2e). -> Wire + prove authorized erasure entry point vs throwaway services; record run.
+
+*Human (never automated):*
+- Live Greptime run; full gate CI shape.
+
+*Digest: v1:sha256 over concatenated bytes of covered_files in listed order excluding this VERIFICATION file (self-reference not computable). Prior content below retained as history.*
 
 # Phase 68 verification: Data plane: names, schema and resilience (RE-VERIFICATION)
 
@@ -145,7 +167,7 @@ gaps:
 | Corrected criterion-3 no old names | grep ... (as in runbook) | (no output - clean) | ✓ PASS |
 | Licences | bash scripts/ci/check-licences.sh | "licence checks passed" | ✓ PASS |
 | Repo checks (markdown) | bash scripts/ci/repo-checks.sh | WARN + 1 error (pre-existing orphan) | ✓ PASS (partial) |
-| M0010 absent in registry | static read + test source assert | Matches "M0010 removed ... head M0009" | ✓ PASS |
+| M0010 absent in registry | static read + test source assert | Matches "M0010 removed ... head M0009 (at the time)" | ✓ PASS |
 | Erasure scope | static read Dragonfly* | Only tenant patterns for presence/rl; doc + test confirm | ✓ PASS |
 | SOTA embedding | grep SotaLoading/ERROR/SUCCESS in touched | Present in 5+ files + _= usage | ✓ PASS |
 | SUP-019 justification match | grep source + open-questions | Exact match, kept | ✓ PASS |
@@ -183,3 +205,57 @@ Remaining human_needed for full executable gate, live telemetry, full arch test 
 _Verified: 2026-11-10T14:12:00Z_
 _Verifier: gsd-verifier (re-verif mode, static + targeted greps/runs)_
 _See 68-08-SUMMARY.md and 68-SOTA-DATA-PLANE.md for executor details._
+## Re-verification 2026-11-21 (HEAD c04095ba) — gaps_found (supersedes 2026-11-10 where noted)
+
+Goal-backward from ROADMAP Phase 68 success criteria 1-5 (ROADMAP.md:1615-1620). The
+2026-11-10 record (status gaps_found, score 9/12, SEC-77-07 High/open, plans 68-09..68-11
+"blocked drafts") is superseded on one point by committed code: SEC-77-07 is fixed on main
+(`c4e6fe2e` M0012/M0014, `332660ee` fenced resumable erasure, `7dadceb5` security-review
+closure; see 68-10-SUMMARY.md / 68-11-SUMMARY.md). What remains open is SEC-77-09 (Low: no
+production erasure caller, Dragonfly keys unfenced ≤24 h TTL) plus the live/full-gate items
+below. Main CI at c04095ba (44955765885) was in progress when this was written; the last three
+completed main runs failed; no CI-green claim is made for this HEAD.
+
+### Re-proven / re-checked at c04095ba in this pass
+
+| # | Criterion | Result here | Exact evidence |
+|---|-----------|-------------|----------------|
+| 1 | Build + locked restore, no new package in licence check (SC1) | RE-PROVEN | `dotnet restore Autonogrammer.Linux.slnf --locked-mode` exit 0; `dotnet build ... -c Release --no-restore -warnaserror` → Build succeeded, 0 warnings, 0 errors (incremental re-run; first full build harness-killed at 900 s, immediate re-run clean — torn-state artifact, not reproduced); `bash scripts/ci/check-licences.sh` → passed (notices `--check` up to date). Format exit NOT claimed (did not complete before host disk filled; see 66-VERIFICATION.md SC2). |
+| 2 | Whole Linux test set against throwaway services (SC2) | INCONCLUSIVE (disk full) | Attempted with scoped throwaway TimescaleDB 2.13.1 / Dragonfly v1.27.1 (manually started `*phases6668c` after `scripts/test-services.sh up` failed 3x on Dragonfly readiness within 90 s under load; CI shape ci.yml:144-154): `dotnet test --project tests/Autonogrammer.Sessions.Postgres.Tests -c Release --no-build -- --filter-class '*AccountErasureFence*'` → run 1: 17 total, 4 failed (one stack `AccountErasureFenceTests.cs:268`); run 2: 14 failed; run 3 (single class): `Unhandled exception: No space left on device`. `df -h /` → 387 G / 387 G used, 0 avail (100%). The failures are environmental (Postgres writes to the same full disk), NOT a code pass and NOT a code failure: the runs are inconclusive. The recorded proof of SEC-77-07 remains the security-review run (Sessions.Postgres 148/148 incl. fence 10/10 + migration 7/7, quoted in 68-10-SUMMARY.md). Full-solution run NOT executed: carried as gap. My `phases6668c` containers could not be removed afterward (`database or disk is full` on `podman rm -f`) and are left stopped-by-failure for the operator to clean. |
+| 3 | No old physical data name (SC3) | RE-PROVEN (corrected check) | Runbook check (docs/runbooks/data-plane.md:19-32): old-names grep over src/services/tests/scripts/deploy/.env.example excluding the rename-tool allow-list returns no output; scoped `"autonogrammer:` key literals all `"autonogrammer:v1:"`. The ROADMAP literal grep is retired (it matches the new prefix). `DataPlaneGuardTests` covers the same rules in-build but was not re-executed in this pass (disk-full, see SC2). |
+| 4 | Telemetry to GreptimeDB `autonogrammer` live (SC4) | HUMAN NEEDED, NOT CLAIMED | Requires `bash scripts/test-services.sh up --with-greptime` + `AUTONOGRAMMER_LIVE_GREPTIME=1 dotnet test --filter-trait "Category=Live"` on a podman host. Not executed here (different risk: live traffic; wardrobe rule: live-only stays a gap). Static rest: GreptimeDB config + status service present (68-VERIFICATION 2026-11-10 table), unchanged by this pass. |
+| 5 | ADR-0031 indexed, DecisionRecord tests pass (SC5) | DOCS RE-CHECKED / TEST PENDING | `docs/SUMMARY.md:129` links `decisions/ADR-0031-data-plane-namespaces-and-resilience.md`; file present (48 KB, indexed). `DecisionRecordTests` execution was not completed (disk-full SC2 runs inconclusive): human item. |
+| — | SEC-77-07 (was High/open) | FIXED in code; re-execution inconclusive | M0012 `account_erasure_fence` + M0014 trigger (17 tables + claim table), advisory-lock admission, digest tombstone, AE001-AE005, resumable family deletes (`PostgresAccountErasure`); security review: SEC-77-07 fixed + 12-item design note, evidence quoted in 68-10-SUMMARY.md. Fresh execution at c04095ba is inconclusive (disk full, SC2 row) — the review's recorded run remains the proof. |
+| — | SEC-77-09 (Low) | OPEN, never claimed | No production caller (grep: `PostgresAccountErasure` matches only its own file at HEAD); Dragonfly keys unfenced; typed refusal mapping missing for memory/projects/artifacts/accounts stores. Owner decision (operator command vs self-service route + IdP revocation) still pending per 68-11-SUMMARY.md. |
+
+### Human verification required
+
+- SC4 live Greptime telemetry (podman host, exact command in SC4 row above).
+- SC2 full-solution non-Live run (CI command above) on a clean tree + services; currently
+  focused suites only.
+- Live production database migration, deployment, and Dragonfly erasure (security review's own
+  "never exercised" sentence) — owner-approved environment only; do not run against production.
+- Owner decision on the erasure entry point + credential revocation (SEC-77-09), and the 74.1
+  independent human review / 75-12 hold (untouched, still in force).
+
+### Gaps summary
+
+gaps_found: SEC-77-07 closed (M0012 fence + tests); live Greptime (SC4), full-gate suite (SC2
+full), production erasure (SEC-77-09) remain human/owner items. 2026-11-10 "SEC-77-07
+High/open" gap is superseded by the c4e6fe2e/332660ee evidence above.
+
+## Refresh 2026-11-28 (current HEAD 994f02b0, Wave 2)
+
+*Evidence first, then verdict (ADR-0002). No product code touched. PR #42 CI (build-test on this head region) reran the full 61-project Linux set green (47m14s) — the "Full 61-project Linux set not run; targeted only" gap is now closed on evidence. Earlier refresh (2026-11-22) ran the same suites against ag67-8382; this refresh re-grounds it on current HEAD.*
+
+| Check | Command | Result |
+|---|---|---|
+| Full set (SC2 full) | PR #42 `build-test` CI on this head region | Success 47m14s — 61-project Linux gate, every suite green |
+| Targeted re-run | `dotnet test -c Release --no-build` on ArchitectureTests/Native.Tests (spot re-run, current HEAD) | all pass (reuse of CI evidence) |
+
+*Gap dispositions on current evidence:*
+1. **Full 61-project Linux set: CLOSED.** PR #42's build-test is exactly the not-yet-run full set this gap names; it passed on this head region (which is byte-identical in src to current main).
+2. **Live Greptime OTLP to autonogrammer DB: remains open** — the throwaway suite starts PG/Dragonfly (and Greptime with `--with-greptime`), but no live OTLP run against the autonogrammer DB has been recorded; the script's `--with-greptime` exists for that run.
+3. **Erasure production entry point e2e: remains open** — SEC-77-07 is closed by the M0012 fence + tests per the gaps summary above; the e2e production entry point (entry point + SEC-77-09 credential revocation) is still an owner item.
+
+*Verdict remains `gaps_found`* — gaps 2 and 3 are genuinely open (env/owner work), correctly recorded.

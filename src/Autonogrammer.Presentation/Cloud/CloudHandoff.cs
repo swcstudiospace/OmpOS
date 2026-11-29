@@ -39,6 +39,7 @@ public sealed class CloudHandoff : ICloudHandoff
             return new CloudHandoffResult(CloudHandoffOutcome.NeedsCostConfirmation, CloudCopy.CostNotConfirmed);
         }
 
+        var requestSent = false;
         try
         {
             var setup = await _host.GetSetupAsync(cancellationToken).ConfigureAwait(true);
@@ -53,6 +54,7 @@ public sealed class CloudHandoff : ICloudHandoff
                 return new CloudHandoffResult(CloudHandoffOutcome.NeedsInput, idleError);
             }
 
+            requestSent = true;
             var agent = await _host.CreateAsync(
                 new CloudAgentRequest
                 {
@@ -71,7 +73,9 @@ public sealed class CloudHandoff : ICloudHandoff
         }
         catch (OperationCanceledException)
         {
-            return new CloudHandoffResult(CloudHandoffOutcome.Failed, CloudCopy.CreateCancelled);
+            return requestSent
+                ? new CloudHandoffResult(CloudHandoffOutcome.Unknown, CloudCopy.CreateOutcomeUnknown)
+                : new CloudHandoffResult(CloudHandoffOutcome.Failed, CloudCopy.CreateCancelled);
         }
         catch (Exception fault) when (CloudFailures.IsHandled(fault))
         {
@@ -79,7 +83,8 @@ public sealed class CloudHandoff : ICloudHandoff
         }
     }
 
-    private static CloudHandoffResult Describe(Exception fault) => CloudFailures.KindOf(fault) switch
+    /// <summary>Maps a failed host call to the hand-off outcome and sentence. The new-agent dialog uses the same mapping so both report one failure the same way.</summary>
+    internal static CloudHandoffResult Describe(Exception fault) => CloudFailures.KindOf(fault) switch
     {
         CloudFailureKind.LimitReached => new CloudHandoffResult(CloudHandoffOutcome.LimitReached, CloudFailures.MessageOf(fault, CloudCopy.LimitReached)),
         CloudFailureKind.QuotaExceeded => new CloudHandoffResult(CloudHandoffOutcome.QuotaExceeded, CloudFailures.MessageOf(fault, CloudCopy.QuotaExceeded)),

@@ -27,9 +27,9 @@ internal sealed class SettingsWindowOptions
 
     /// <summary>
     /// Gets how the Models page is built, or null for a window without one. It is called once for each window that opens, so the page
-    /// starts from what omp holds then.
+    /// starts from what omp holds then. Settable (not init-only) so the head can wrap it once at attach time to observe page events.
     /// </summary>
-    public Func<ISettingsPage>? ModelsPageFactory { get; init; }
+    public Func<ISettingsPage>? ModelsPageFactory { get; set; }
 
     /// <summary>Gets the source of the Network page's diagnostics, or null for one over the provider catalogue alone, with no managed provider. A run happens only when the user asks.</summary>
     public INetworkDiagnosticsSource? NetworkSource { get; init; }
@@ -66,6 +66,12 @@ internal sealed class SettingsWindowOptions
 
     /// <summary>Gets the remote environments host the Remote page shows, or null for a window without a Remote page.</summary>
     public IRemoteEnvironmentsHost? RemoteEnvironments { get; init; }
+
+    /// <summary>Gets the head's Remote environments model the Remote page shows, or null to make a page of its own.</summary>
+    public RemoteEnvironmentsViewModel? RemoteEnvironmentsModel { get; init; }
+
+    /// <summary>Gets the head's Containers and WSL model the Remote page shows, or null to make one from the hosts when they are present.</summary>
+    public RuntimeEnvironmentsViewModel? RuntimeEnvironmentsModel { get; init; }
 
     /// <summary>Gets the cloud agents host the Cloud page shows. Null is a head without an API base address: the page then shows its not-configured state and no agent control.</summary>
     public ICloudAgentsHost? Cloud { get; init; }

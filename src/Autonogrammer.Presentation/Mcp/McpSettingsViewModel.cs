@@ -4,9 +4,9 @@ namespace Autonogrammer.Presentation.Mcp;
 
 /// <summary>
 /// The MCP page: configured servers by scope and file with their status, the configuration problems, the consent prompt for a project server
-/// that starts a process, switch on and off, a connection check, add-from-template and an open-file seam. Every action changes the source,
-/// then the page is read again. The model starts no server itself: only <see cref="IMcpSettingsSource.CheckAsync"/> does, and only when the
-/// user presses the button.
+/// that starts a process or reads an environment variable, switch on and off, a connection check, add-from-template and an open-file seam.
+/// Every action changes the source, then the page is read again. The model starts no server itself: only <see cref="IMcpSettingsSource.CheckAsync"/>
+/// does, and only when the user presses the button.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -35,7 +35,9 @@ public sealed class McpSettingsViewModel : ObservableModel
     private string _actionResult = string.Empty;
     private string _templateName = string.Empty;
     private bool _loaded;
+    private bool _loadFailed;
     private int _pending;
+    private int _actionVersion;
 
     /// <summary>Creates the page over a source. It is loading until <see cref="LoadAsync"/> runs.</summary>
     /// <param name="source">The MCP source.</param>
@@ -173,11 +175,13 @@ public sealed class McpSettingsViewModel : ObservableModel
     /// <summary>Gets the command of the Add http server button.</summary>
     public McpActionCommand AddHttpCommand { get; }
 
-    /// <summary>Reads the configuration through the source. A failure puts the page in <see cref="McpViewState.Error"/>.</summary>
+    /// <summary>Reads the configuration through the source. A failure puts the page in <see cref="McpViewState.Error"/>. An open consent prompt closes first, because the reload may change the declaration it showed.</summary>
     /// <param name="cancellationToken">Cancels the load.</param>
     /// <returns>A task that completes when the page shows the loaded configuration or the failure.</returns>
     public async Task LoadAsync(CancellationToken cancellationToken)
     {
+        // The prompt was built from the snapshot this load replaces, so it closes before the reload.
+        _pendingConsent = null;
         _pending++;
         Publish();
         string? failure = null;
@@ -190,21 +194,27 @@ public sealed class McpSettingsViewModel : ObservableModel
         {
             failure = exception.Message;
         }
-        finally
+        catch (Exception)
         {
             _pending--;
+            Publish();
+            throw;
         }
+
+        _pending--;
 
         if (failure is null)
         {
             _loaded = true;
+            _loadFailed = false;
             _loadFailure = string.Empty;
             Refresh();
             return;
         }
 
+        _loadFailed = true;
         _loadFailure = failure;
-        _state = McpViewState.Error;
+        _state = StateFor(_snapshot);
         Publish();
     }
 
@@ -236,7 +246,10 @@ public sealed class McpSettingsViewModel : ObservableModel
         Publish();
     }
 
-    /// <summary>Approves the server the consent prompt shows. It records consent for that exact declaration and starts nothing.</summary>
+    /// <summary>
+    /// Approves the server the consent prompt shows. It records consent for the declaration the prompt showed, identified by its consent identity,
+    /// and starts nothing. A declaration that changed since the prompt opened is refused.
+    /// </summary>
     /// <param name="cancellationToken">Cancels the write.</param>
     /// <returns>A task that completes when the page shows the approval or its failure.</returns>
     public async Task ConfirmConsentAsync(CancellationToken cancellationToken)
@@ -247,7 +260,7 @@ public sealed class McpSettingsViewModel : ObservableModel
             return;
         }
 
-        var failed = await RunAsync(() => _source.GrantConsentAsync(prompt.Name, cancellationToken)).ConfigureAwait(true);
+        var failed = await RunAsync(() => _source.GrantConsentAsync(prompt.Name, prompt.ConsentIdentity, cancellationToken)).ConfigureAwait(true);
         if (!failed)
         {
             _pendingConsent = null;
@@ -272,7 +285,10 @@ public sealed class McpSettingsViewModel : ObservableModel
     public async Task CheckAsync(string name, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(name);
-        _ = _checking.Add(name);
+        if (!_checking.Add(name))
+        {
+            return;
+        }
         Refresh();
         try
         {
@@ -334,6 +350,7 @@ public sealed class McpSettingsViewModel : ObservableModel
     // Returns true when the action failed with an expected failure.
     private async Task<bool> RunAsync(Func<Task> action)
     {
+        var version = ++_actionVersion;
         _pending++;
         _actionFailure = string.Empty;
         _actionResult = string.Empty;
@@ -351,10 +368,15 @@ public sealed class McpSettingsViewModel : ObservableModel
         finally
         {
             _pending--;
+            // An action that finishes after a newer one started does not clear the newer action's message. Its own failure is still shown.
+            if (failure is not null || version == _actionVersion)
+            {
+                _actionFailure = failure ?? string.Empty;
+            }
+
+            Refresh();
         }
 
-        _actionFailure = failure ?? string.Empty;
-        Refresh();
         return failure is not null;
     }
 
@@ -373,15 +395,14 @@ public sealed class McpSettingsViewModel : ObservableModel
             new McpActionCommand(() => OpenConfigFileAsync(file.Origin, CancellationToken.None))))];
         _notices = [.. snapshot.Notices.OrderByDescending(notice => notice.Severity).Select(notice => new McpNoticeRow(notice))];
         _presetRows = [.. _source.Presets.Select(choice => BuildPresetRow(choice, entries))];
-        if (_pendingConsent is { } prompt && !entries.Exists(entry => string.Equals(entry.Name, prompt.Name, StringComparison.Ordinal) && entry.Status == McpServerStatusKind.NeedsConsent))
+        // The prompt stays open only while its server still waits for approval of the declaration it showed. A changed declaration has another identity.
+        if (_pendingConsent is { } prompt && !entries.Exists(entry => string.Equals(entry.Name, prompt.Name, StringComparison.Ordinal)
+            && entry.Status == McpServerStatusKind.NeedsConsent && string.Equals(entry.ConsentIdentity, prompt.ConsentIdentity, StringComparison.Ordinal)))
         {
             _pendingConsent = null;
         }
 
-        if (_loaded)
-        {
-            _state = ComputeState(snapshot);
-        }
+        _state = StateFor(snapshot);
 
         Publish();
     }
@@ -410,6 +431,17 @@ public sealed class McpSettingsViewModel : ObservableModel
             entries.Exists(entry => string.Equals(entry.Name, id, StringComparison.Ordinal)),
             CanAddTemplate,
             new McpActionCommand(() => AddPresetAsync(id, CancellationToken.None)));
+    }
+
+    // The one rule for the page state. A failed load holds Error until a load succeeds, so a refresh from the last snapshot cannot replace it.
+    private McpViewState StateFor(McpSettingsSnapshot snapshot)
+    {
+        if (_loadFailed)
+        {
+            return McpViewState.Error;
+        }
+
+        return _loaded ? ComputeState(snapshot) : _state;
     }
 
     private McpViewState ComputeState(McpSettingsSnapshot snapshot)

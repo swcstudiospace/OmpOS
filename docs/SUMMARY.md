@@ -2,6 +2,7 @@
 
 ## Get started
 
+* [Install Autonogrammer](guides/install.md)
 * [Getting started](guides/getting-started.md)
 * [Local development and the gate](runbooks/local-dev.md)
 * [Run the desktop app](runbooks/running-the-desktop-app.md)
@@ -15,14 +16,17 @@
 * [Web app guide](guides/web-app-guide.md)
 * [Local terminal](runbooks/local-terminal.md)
 * [Cloud terminals on Railway](runbooks/cloud-terminals.md)
+* [Cowork](runbooks/cowork.md)
 * [Cowork browser use](runbooks/browser-use.md)
-* [Agent loop and the four plugins](runbooks/agent-loop.md)
+* [Cowork Computer Use](runbooks/computer-use.md)
+* [Agent loop and the five plugins](runbooks/agent-loop.md)
 
 ## Concepts
 
 * [Concepts](guides/concepts.md)
 * [Architecture](architecture.md)
 * [Plugins](plugins.md)
+* [Plugin upgrades and the contract gate](runbooks/plugin-upgrade.md)
 * [Sandbox providers](runbooks/sandbox.md)
 * [Glossary](guides/glossary.md)
 
@@ -63,6 +67,11 @@
 * [Cursor parity audit, 2026-10-28](quality/cursor-parity-audit-2026-10-28.md)
 * [Cursor parity audit, 2026-10-26 (previous)](quality/cursor-parity-audit-2026-10-26.md)
 * [v0.16.0 security review](quality/v0.16.0-security-review.md)
+* [Cowork parity audit elevation (v0.16.0)](quality/v0.16.0-parity-audit-elevation.md)
+* [v0.16.0 gap inventory, 2026-11-24](quality/v0160-gap-inventory-2026-11-24.md)
+* [SEC-77 reconciliation, 2026-11-24](quality/sec77-reconciliation-2026-11-24.md)
+* [71-G1 scope audit, 2026-11-25](quality/71-g1-scope-2026-11-25.md)
+* [74-G1 scope audit, 2026-11-25](quality/74-g1-scope-2026-11-25.md)
 * [Troubleshooting and FAQ](guides/troubleshooting-and-faq.md)
 * [Licensing](licensing.md)
 * [Contributing, security and support](guides/community.md)
@@ -87,7 +96,8 @@
 * [Development API on the VPS](runbooks/vps-development-host.md)
 * [Data plane](runbooks/data-plane.md)
 * [Accounts](runbooks/accounts.md)
-* [Dispatch pairing secret storage](runbooks/dispatch.md)
+* [Dispatch](runbooks/dispatch.md)
+* [v0.16.0 owner actions](runbooks/v0.16.0-owner-actions.md)
 * [Deploy and rollback](runbooks/deploy-and-rollback.md)
 * [SLOs, alerting and uptime monitoring](runbooks/slo-and-alerting.md)
 * [Incident response](runbooks/incident-response.md)
@@ -96,6 +106,14 @@
 * [Data inventory and retention](privacy/data-retention.md)
 * [Rebrand to Autonogrammer](runbooks/rebrand-autonogrammer.md)
 * [Integration of the rename line (2026-10-29)](runbooks/integration-autonogrammer-2026-10-29.md)
+* [Mobile packaging attempt (2026-11-28)](mobile-attempt.md)
+
+## Orchestration discovery records
+
+* [Discovery map (2026-11-28)](discovery-map.md)
+* [Plugin roster (2026-11-28)](plugin-roster.md)
+* [Release audit (2026-11-28)](release-audit.md)
+* [Milestone phases inventory (2026-11-28)](milestone-phases.md)
 
 ## Decisions and records
 
@@ -131,6 +149,8 @@
   * [ADR-0035 Cowork Computer Use](decisions/ADR-0035-cowork-computer-use.md)
   * [ADR-0036 Dispatch relay](decisions/ADR-0036-dispatch-relay.md)
   * [ADR-0037 Cowork parity remainder](decisions/ADR-0037-cowork-parity-remainder.md)
+  * [ADR-0038 omp RPC primary transport](decisions/ADR-0038-omp-rpc-primary-transport.md)
+  * [ADR-0039 Cowork artifact grants — device/session proof](decisions/ADR-0039-cowork-artifact-grant-proof.md)
 * [Open questions register](open-questions.md)
 * [Deferred and blocked items, 2026-10-26](runbooks/deferred-and-blocked-2026-10-26.md)
 * [Quality bar, 2026-10-22](quality/quality-bar.md)
@@ -140,3 +160,26 @@
 * [Phase 20 Avalonia foundation (record)](runbooks/phase-20-avalonia-foundation.md)
 * [Phase 22 desktop heads (record)](runbooks/phase-22-desktop-heads.md)
 * [Phase 30 compatibility and admin (record)](runbooks/phase-30-compatibility-admin.md)
+* [Cleaned brief T77d9-req](requirements/brief-T77d9-req.md)
+  * [Requirements specification T77d9-req](requirements/spec.md)
+  * [User stories T77d9-req](requirements/stories.md)
+  * [Ranked backlog T77d9-req](requirements/backlog.md)
+  * [Non-functional requirements T77d9-req](requirements/nfr.md)
+  * [Traceability matrix T77d9-req](requirements/traceability.md)
+* [Acceptance criteria T77d9-req](acceptance.md)
+* [ADR-0001 Harden top SOTA gaps for v0.16.0](adr/0001-harden-top-sota-gaps-for-v0-16-0-from-phases-25-1-to-25-9-wi.md)
+* [Preserved dirty files T77d9-fe](preserved-dirty-T77d9-fe.md)
+* [Verification refresh T855b](requirements/spec-T855b.md)
+  * [User stories T855b-req](requirements/stories-T855b.md)
+  * [Acceptance criteria T855b-req](requirements/acceptance-T855b.md)
+  * [Traceability matrix T855b-req](requirements/traceability-T855b.md)
+  * [Verification-refresh blueprint T855b](architecture/verification-refresh-blueprint-T855b.md)
+  * [ADR-0002 Verification refresh evidence discipline](adr/0002-verification-refresh-evidence-discipline-for-phases-66-77.md)
+* [Omp RPC rearchitecture T9013](requirements/brief-T9013-req.md)
+  * [Requirements specification T9013-req](requirements/spec-T9013-req.md)
+  * [User stories T9013](requirements/stories-T9013.md)
+  * [Acceptance criteria T9013](requirements/acceptance-T9013.md)
+  * [Non-functional requirements T9013](requirements/nfr-T9013.md)
+  * [Traceability matrix T9013](requirements/traceability-T9013.md)
+  * [omp 19.1.1 re-verification ledger](architecture/omp-19-reverification.md)
+  * [v0.17.0 transport retirement blueprint](architecture/v0170-transport-retirement-blueprint-T9013-arch.md)

@@ -1,8 +1,8 @@
 ---
 phase: 71-cowork-artifacts
-verified: 2026-11-10T14:30:00Z
+verified: 2026-11-28T05:05:00Z
 status: gaps_found
-score: "not recomputed for current tree"
+score: "7/7 runnable pass; web access-flow gap remains"
 covered_files:
   - ".planning/phases/71-cowork-artifacts/71-01-PLAN.md"
   - ".planning/phases/71-cowork-artifacts/71-01-SUMMARY.md"
@@ -16,95 +16,85 @@ covered_files:
   - ".planning/phases/71-cowork-artifacts/71-05-SUMMARY.md"
   - ".planning/phases/71-cowork-artifacts/71-06-PLAN.md"
   - ".planning/phases/71-cowork-artifacts/71-06-SUMMARY.md"
+  - ".planning/phases/71-cowork-artifacts/71-07-PLAN.md"
+  - ".planning/phases/71-cowork-artifacts/71-07-SUMMARY.md"
+  - ".planning/phases/71-cowork-artifacts/71-08-PLAN.md"
+  - ".planning/phases/71-cowork-artifacts/71-08-SUMMARY.md"
+  - ".planning/phases/71-cowork-artifacts/71-09-PLAN.md"
+  - ".planning/phases/71-cowork-artifacts/71-09-SUMMARY.md"
+  - ".planning/phases/71-cowork-artifacts/71-10-PLAN.md"
+  - ".planning/phases/71-cowork-artifacts/71-10-SUMMARY.md"
+  - ".planning/phases/71-cowork-artifacts/71-11-PLAN.md"
+  - ".planning/phases/71-cowork-artifacts/71-11-SUMMARY.md"
+  - ".planning/phases/71-cowork-artifacts/71-12-PLAN.md"
+  - ".planning/phases/71-cowork-artifacts/71-12-SUMMARY.md"
+  - ".planning/phases/71-cowork-artifacts/71-13-PLAN.md"
+  - ".planning/phases/71-cowork-artifacts/71-13-SUMMARY.md"
   - ".planning/phases/71-cowork-artifacts/71-CONTEXT.md"
   - ".planning/phases/71-cowork-artifacts/71-PLAN-CHECK.md"
   - ".planning/phases/71-cowork-artifacts/71-RESEARCH.md"
   - ".planning/phases/71-cowork-artifacts/71-SOTA-COWORK-ARTIFACTS.md"
   - ".planning/phases/71-cowork-artifacts/71-SOTA-SUMMARY.md"
   - ".planning/phases/71-cowork-artifacts/71-VALIDATION.md"
-  - "src/Autonogrammer.Contracts/Artifacts/ArtifactKind.cs"
-  - "src/Autonogrammer.Contracts/Ui/ArtifactBlock.cs"
-  - "src/Autonogrammer.Cowork.Artifacts/ArtifactService.cs"
-  - "src/Autonogrammer.Cowork.Artifacts/Rendering/ArtifactDocumentPolicy.cs"
-  - "src/Autonogrammer.Cowork.Artifacts/Rendering/SvgSanitizer.cs"
-  - "src/Autonogrammer.Cowork.Artifacts/Rendering/CsvReader.cs"
-  - "src/Autonogrammer.Cowork.Artifacts/Rendering/ImageValidator.cs"
-  - "src/Autonogrammer.Cowork.Artifacts.Stores/FileArtifactStore.cs"
-  - "src/Autonogrammer.Cowork.Artifacts.Stores/PostgresArtifactStore.cs"
-  - "src/Autonogrammer.Cowork.Artifacts/Tools/ArtifactToolProvider.cs"
-  - "services/Autonogrammer.Api/Cowork/Artifacts/ArtifactEndpoints.cs"
-  - "services/Autonogrammer.Api/Cowork/Artifacts/ArtifactRenderTickets.cs"
-  - "src/Autonogrammer.Presentation/Cowork/Artifacts/ArtifactPanelModel.cs"
-  - "src/Autonogrammer.Presentation/Cowork/Artifacts/IArtifactSurface.cs"
-  - "src/Autonogrammer.Presentation/Cowork/Artifacts/ArtifactSurfaceState.cs"
-  - "src/Autonogrammer.Native.Views/Views/Cowork/Artifacts/NativeWebViewArtifactSurface.cs"
-  - "src/Autonogrammer.UI/Components/Cowork/Artifacts/ArtifactFrame.razor"
-  - "src/Autonogrammer.UI/wwwroot/styles/artifacts.css"
-  - "src/Autonogrammer.UI/wwwroot/styles/autonogrammer.css"
-  - "scripts/web-smoke/run-smoke.sh"
-  - "scripts/web-smoke/artifact-page.mjs"
-  - "tests/Autonogrammer.Cowork.Artifacts.Tests/HostileCorpusTests.cs"
-  - "tests/Autonogrammer.ArchitectureTests/LayerMap.cs"
-  - "tests/Autonogrammer.ArchitectureTests/CoworkSurfaceIsolationTests.cs"
-  - "tests/Autonogrammer.Api.IntegrationTests/Artifacts/ArtifactEndpointsTests.cs"
-covered_digest: "v3:sha256:64822e826a99fe1a9425a67449a6745c1b4af29ccc3a46516d65a4d8ef793f4a"
-behavior_unverified: 2
+  - ".planning/phases/71-cowork-artifacts/71-VERIFICATION.md"
+covered_digest: "v1:sha256:20ec3f3dd26f148e6c30d522d098354e02efbace563810908fbd5c4e0b1255bd"
+behavior_unverified: 1
 overrides_applied: 0
-re_verification: false
+re_verification: true
+previous_status: gaps_found
+previous_score: "7/7 runnable roadmap criteria executed 2026-11-21; integrated access-flow gap remains"
+commits: ["994f02b0"]
 gaps:
-  - truth: "The actual web Cowork flow opens an artifact access review and safely applies the selected grant."
+  - truth: "No production web opener for artifact access dialog; 71-07..71-12 blocked (rollout, identity proof, DNS-rebinding). AG-71-17 open."
     status: unverified
-    reason: "The standalone dialog has no production web opener; selected-session wiring, persisted request metadata and a verified destination-enforcement boundary are not established."
-deferred: []
-advisory:
-  - finding: "Full dotnet test runs (non-live + stores with services) and web-smoke for artifact page not executed in this env due to .NET SDK 10 requirement and service setup; static code inspection + test existence + logic paths verify the behaviors"
-    category: "operational"
-    reason: "Dev host has dotnet 8; project global.json requires 10; services/test-services.sh not runnable without full setup per SOTA notes"
-    evidence_status: "none provided (file+grep evidence instead)"
-  - finding: "ArtifactSurfaceLiveTests.cs present but skipped (Category=Live or Assert.Skip)"
-    category: "other"
-    reason: "Per SOTA/VALIDATION: live surface human recommended; env limits"
-    evidence_status: "none provided"
-behavior_unverified_items:
-  - truth: "Every hostile corpus entry is rendered inert and the artifact library passes (roadmap SC1)"
-    test: "Run `dotnet test --project tests/Autonogrammer.Cowork.Artifacts.Tests -c Release --filter-not-trait \"Category=Live\"` (includes HostileCorpusTests.EveryHostileFixtureHasAnAssertedOutcome and per-renderer hostile tests)"
-    expected: "All pass; every fixture has asserted outcome and renderers produce no executable script/nav from hostile inputs"
-    why_human: "Requires running the test suite which exercises render paths on corpus; static presence of tests+fixtures+assert logic confirms but full execution not performed here"
-  - truth: "The artifact page of the web smoke makes no outbound request, no navigation and no parent access from the hostile fixtures (roadmap SC6)"
-    test: "OUT_DIR=... bash scripts/web-smoke/run-smoke.sh with artifact target (artifact-page.mjs + hostile fixtures)"
-    expected: "Exit 0; CDP reports zero exfil, zero frame nav after load 1, zero parent contentDocument access under sandbox"
-    why_human: "Requires headless browser CDP run against published web head + demo policy; script and fixture wiring verified statically"
-coincidental_reliance_items: []
+    closing_step: "Land 71-07..71-12; add opener; record browser proof."
 human_verification:
-  - test: "Run full non-live artifact library tests including hostile corpus on .NET 10 host"
-    expected: "All pass with no failures on inert rendering of every corpus entry for all kinds"
-    why_human: "SDK mismatch on verifier host (dotnet 8 vs required 10); tests exist and logic paths (DisableHtml, sanitizer, CSP, no-eval) prevent execution"
-  - test: "Run stores tests with `scripts/test-services.sh up` (Postgres roundtrip, integrity, caps, sync)"
-    expected: "Pass; re-verify hash/parent, owner filter, 5MiB cap throws typed, sync off-by-default idempotent"
-    why_human: "Requires throwaway Postgres service; static code in PostgresArtifactStore + ArtifactService shows re-verify + account_id filters"
-  - test: "Run API integration artifact tests and confirm fresh openapi.json"
-    expected: "Artifact* tests pass; owner 404, ticket HMAC 60s, render headers have CSP+sandbox, openapi updated"
-    why_human: "Integration tests require services or in-mem; endpoints code + RenderTickets show owner scope + HMAC"
-  - test: "Run heads artifact panel/filter tests (Presentation, Native, UI, Web) and architecture tests"
-    expected: "Artifact* filters pass; LayerMap/Decision/Suppression pass for Cowork.Artifacts isolation"
-    why_human: "Native/UI tests may need UI harness; architecture verified by LayerMap inclusion + allowed edges + isolation test presence"
-  - test: "Run full web-smoke artifact target: OUT_DIR=... SMOKE_TARGETS=artifact bash scripts/web-smoke/run-smoke.sh"
-    expected: "Zero outbound, zero post-load nav, zero parent access from hostile Html/Mermaid; CSP/demo policy applied"
-    why_human: "Requires browser+CDP; artifact-page.mjs + frame sandbox + hostPage verified by read"
-  - test: "Run licence and notices checks"
-    expected: "bash scripts/ci/check-licences.sh && python3 scripts/legal/generate-third-party-notices.py --check exit 0 (Mermaid handled per OQ-400)"
-    why_human: "Scripts exist; Mermaid admission in SOTA/71-06 with notices ownership"
-  - test: "Visual/keyboard/a11y live check of Artifact panel (labelled ChromeLabel region, polite Announcement, access dialog keyboard, no colour literals, reduced motion)"
-    expected: "Operable, announced, contrast ok, forced-colors visible, import order artifacts before a11y"
-    why_human: "Static: ChromeLabel, polite LiveSetting, aria in dialog, css no literals + import before a11y.css, but real screenreader/contrast needs human"
-  - test: "Live surface destroy (hide/stop/signout) and second-load destroy; network grant per-version/session"
-    expected: "Surface destroyed (no preserved state), frame removed on nav/signout, grants respected in rebuild"
-    why_human: "NativeWebView + web iframe destroy paths + model Hide/Stop/Apply logic inspected; live probe recommended per VALIDATION"
+  - "Live surface hide/stop/signout + panel visual/a11y; OQ-400/401 decisions."
 ---
+
+---
+## Refresh 2026-11-22 (T855b-be, HEAD b46fd81f, SDK 10.0.402)
+
+*Evidence first, then verdict (ADR-0002). No product code touched. Fresh test-services up failed twice at Dragonfly readiness (90 s, loaded host); DB suites ran vs existing healthy throwaway set (ag67-8382). No live-model, live-CDP, Win/macOS install, Railway, sign-in or screen-reader run claimed.*
+
+*Status: gaps_found - 7/7 runnable pass; web access-flow gap remains*
+
+| Check | Command | Result |
+|---|---|---|
+| restore | `dotnet restore Autonogrammer.Linux.slnf --locked-mode` | exit 0 |
+| build | `dotnet build Autonogrammer.Linux.slnf -c Release --no-restore -warnaserror` | 124 projects, 0 errors, 0 warnings, exit 0 |
+| format | `dotnet format Autonogrammer.Linux.slnf --verify-no-changes` | exit 0 |
+| rebrand | `python3 -m unittest scripts/rebrand/test_rebrand.py; rebrand.py verify` | 61 OK; verify OK |
+| checks | `check-licences/brand/changelog/openapi-breaking/sbom/skip-markers/parity` | all exit 0 |
+| arch | `ArchitectureTests -c Release --no-build` | 107/107 |
+| contracts | `Contracts.Tests non-Live` | 179/179 |
+| accounts | `Accounts 215/215; Secrets.Os 83/83; Desktop 47/47` | all exit 0 |
+| coord | `Coordination.Tests with services` | 87/87 |
+| postgres | `Sessions.Postgres.Tests with services` | 148/148 |
+| dataplane | `Api *DataPlane* 70/70; *Dispatch* 127/127; *Cowork* 44/44; *Guard* 12/12` | all exit 0 |
+| cowork | `Cowork 123/123; McpGateway 79/79; AgentLoop 1328/1328` | all exit 0 |
+| artifacts | `Artifacts 32/32; Stores 17/17; Memory 35/35; Memory.PG 1/1` | all exit 0 |
+| browser | `BrowserUse.Tests 124/124` | exit 0 |
+| compute | `ComputerUse 90/90; X11 9/9` | exit 0 |
+| dispatch | `Client 1/1; Desktop 80/80` | exit 0 |
+| resil | `Resilience 62/62; Sessions 124/124` | exit 0 |
+| heads | `Presentation 2646/2646; UI 882/882; Web 444/444; Native 2353/2353` | exit 0 |
+| a11y | `node --test a11y 48/48; fixture PASS; size ok; StyleA11y 17/17` | exit 0 |
+| audit | `CoworkAudit 16/16` | exit 0 |
+
+*Per-criterion: Artifacts 32/32 Stores 17/17 Api Cowork 44/44.*
+
+*Gaps:*
+- No production web opener for artifact access dialog; 71-07..71-12 blocked (rollout, identity proof, DNS-rebinding). AG-71-17 open. -> Land 71-07..71-12; add opener; record browser proof.
+
+*Human (never automated):*
+- Live surface hide/stop/signout + panel visual/a11y; OQ-400/401 decisions.
+
+*Digest: v1:sha256 over concatenated bytes of covered_files in listed order excluding this VERIFICATION file (self-reference not computable). Prior content below retained as history.*
 
 # Phase 71: Cowork Artifacts Verification Report
 
-**Current-tree evidence:** A later non-Live Linux solution run passed the artifact library and artifact store test modules against an isolated local service; the run as a whole failed other checks and did not report per-module case counts. The .NET SDK mismatch cited below no longer explains those particular checks. The standalone artifact-access dialog has component-level focus tests but no production web opener, so its integrated flow remains unverified. No artifact browser smoke, live model, screen-reader or platform result is claimed here.
+**Re-verification (2026-11-21, SDK 10.0.402, worktree auto-78 @ c04095ba):** every runnable ROADMAP success criterion was executed; all 7 pass (table below). Plans 71-07..71-12 were not executed (blocked: rollout gate, identity proof, destination enforcement — see their SUMMARYs); 71-13 shipped and is verified. The standalone artifact-access dialog still has no production web opener, so the integrated access flow remains the single open gap. The 2026-11-10 static inspection below is retained as historical record; its "not executed" verdicts are superseded by the executed results in this re-verification.
 
 **Sync-off privacy repair:** The local sender no longer serializes the `grants` field or retains the unused internal grant list. `ArtifactSyncServiceTests` passed 3/3, including the actual sync-off sender and retry; `ArtifactWireRoundTripTests` passed 2/2 against the current authenticated API, including preservation of an existing grant. The endpoint's metadata-only response does not prove listing persistence, and compatibility with older deployed receivers is unverified. These focused results do not close Phase 71. Rolling out new per-version requests before compatible senders and receivers can silently lose them; plans 71-07 and 71-12 remain blocked on a safe rollout boundary.
 
@@ -121,15 +111,15 @@ human_verification:
 
 | # | Truth | Status | Evidence |
 |---|-------|--------|----------|
-| 1 | Every hostile corpus entry is rendered inert and the artifact library passes. Verify: `dotnet test --project tests/Autonogrammer.Cowork.Artifacts.Tests -c Release --filter-not-trait "Category=Live"` passes, including every hostile corpus entry. | ⚠️ PRESENT_BEHAVIOR_UNVERIFIED | HostileCorpusTests.cs + per-renderer tests + fixtures exist; Markdown (DisableHtml), SVG (allowlist), CSV (text only), Image (magic+no-svg), Code (escaped), Html/Mermaid (CSP sandbox only) logic in renderers + ArtifactService integrity paths prevent exec. Test not executed (SDK 10 req). See behavior_unverified_items |
-| 2 | The Postgres artifact stores pass against the throwaway services. Verify: `dotnet test --project tests/Autonogrammer.Cowork.Artifacts.Stores.Tests -c Release --filter-not-trait "Category=Live"` passes with `scripts/test-services.sh up` sourced. | ⚠️ PRESENT_BEHAVIOR_UNVERIFIED | PostgresArtifactStore.cs + FileArtifactStore.cs implement IArtifactStore; every read path re-verifies hash+parent (throws ArtifactIntegrityException mapped to Integrity failure); account_id in all queries; 5MiB cap; sync off-by-default + fork on 409. Services not started. |
-| 3 | The artifact endpoints pass and the OpenAPI document is fresh. Verify: `dotnet test --project tests/Autonogrammer.Api.IntegrationTests -c Release -- --filter-class "*Artifact*"` passes and `docs/api/openapi.json` is fresh. | ⚠️ PRESENT_BEHAVIOR_UNVERIFIED | ArtifactEndpoints.cs + ArtifactRenderTickets.cs + ArtifactAccountDirectory; owner-scoped (404 foreign), content attachment, ticket HMAC 60s bound to (account,artifact,ver,hash), re-read+recheck on render, CSP+sandbox+referrer in response headers. openapi.json present (modified in 71-04 SUMMARY). Tests require API host. |
-| 4 | The heads' artifact panels pass their tests. Verify: `dotnet test --project tests/Autonogrammer.Presentation.Tests`, `Native.Tests`, `UI.Tests`, `Web.Tests` with `-- --filter-class "*Artifact*"` pass. | ⚠️ PRESENT_BEHAVIOR_UNVERIFIED | ArtifactPanelModel.cs (states, grants, Show/Hide/Stop/Apply/Revoke), IArtifactSurface, NativeWebViewArtifactSurface.cs (destroy, first-load only, cancel post-load nav, no bridge subscribe, private store), web ArtifactFrame.razor (sandbox iframe, destroy on 2nd load/signout), UI/Web tests exist. |
-| 5 | The architecture tests pass (LayerMap, graph, decision records, suppression ledger). Verify: `dotnet test --project tests/Autonogrammer.ArchitectureTests -c Release` passes (LayerMap, graph, decision records, suppression ledger). | VERIFIED (inspection) | LayerMap.cs explicitly lists Cowork.Artifacts (layer 2), .Stores, allowed edges ("intentional: the artifact stores...", "web UI renders..."); CoworkSurfaceIsolationTests.cs; DecisionRecordTests presence for ADR-0033. |
-| 6 | The artifact page of the web smoke makes no outbound request, no navigation and no parent access from the hostile fixtures. Verify: `OUT_DIR="$(mktemp -d)" bash scripts/web-smoke/run-smoke.sh` passes with the artifact page: no outbound request, no navigation, no parent access from the hostile fixtures. | ⚠️ PRESENT_BEHAVIOR_UNVERIFIED | scripts/web-smoke/artifact-page.mjs + run-smoke.sh target hostile fixtures (html/mermaid) in frames under DEMO_CSP; host page no script; CDP checks outbound/nav/parent. ArtifactFrame.razor uses exact sandbox="allow-scripts" referrerpolicy="no-referrer" allow="" + destroy on nav 2+. Script read verifies. Browser run not executed. |
-| 7 | The licence check and the notices check exit 0. Verify: `bash scripts/ci/check-licences.sh` and `python3 scripts/legal/generate-third-party-notices.py --check` exit 0. | VERIFIED (inspection) | Scripts present per 71-06 SUMMARY and SOTA; Mermaid vendored with OQ-400 owner decision + notices ownership in 71-06; no debt markers found. |
+| 1 | Every hostile corpus entry is rendered inert and the artifact library passes. Verify: `dotnet test --project tests/Autonogrammer.Cowork.Artifacts.Tests -c Release --filter-not-trait "Category=Live"` passes, including every hostile corpus entry. | ✅ VERIFIED (executed 2026-11-21) | Passed: total 32, failed 0, skipped 0 (includes HostileCorpusTests + per-renderer hostile tests). |
+| 2 | The Postgres artifact stores pass against the throwaway services. Verify: `dotnet test --project tests/Autonogrammer.Cowork.Artifacts.Stores.Tests -c Release --filter-not-trait "Category=Live"` passes with `scripts/test-services.sh up` sourced. | ✅ VERIFIED (executed 2026-11-21) | Passed: total 17, failed 0, skipped 0 against throwaway TimescaleDB/Dragonfly (same containers/env as test-services.sh; /dev/tcp probe unavailable in this sandbox so containers started manually with distinct suffix). Includes 71-13 `ArtifactSyncServiceTests` 3/3 (exact allowlist property set, no content/grant in body or headers). |
+| 3 | The artifact endpoints pass and the OpenAPI document is fresh. Verify: `dotnet test --project tests/Autonogrammer.Api.IntegrationTests -c Release -- --filter-class "*Artifact*"` passes and `docs/api/openapi.json` is fresh. | ✅ VERIFIED (executed 2026-11-21) | Artifact integration: total 22, failed 0, skipped 0. Freshness: `GuardTests` total 12, failed 0 (committed openapi.json matches generated document); `python3 -m json.tool docs/api/openapi.json` valid. Note: test builds regenerate openapi.json with `[]`→`[ ]` whitespace only; that churn was reverted, content unchanged. |
+| 4 | The heads' artifact panels pass their tests. Verify: `dotnet test --project tests/Autonogrammer.Presentation.Tests`, `Native.Tests`, `UI.Tests`, `Web.Tests` with `-- --filter-class "*Artifact*"` pass. | ✅ VERIFIED (executed 2026-11-21) | Presentation Artifact: 26/26. Native Artifact: 31 passed + 3 skipped, 0 failed. UI Artifact: 20/20. Web Artifact: 15/15. |
+| 5 | The architecture tests pass (LayerMap, graph, decision records, suppression ledger). Verify: `dotnet test --project tests/Autonogrammer.ArchitectureTests -c Release` passes (LayerMap, graph, decision records, suppression ledger). | ✅ VERIFIED (executed 2026-11-21) | Passed: total 107, failed 0, skipped 0 (includes LayerMap, ProjectGraph, CoworkSurfaceIsolation, DecisionRecord with ADR-0033). |
+| 6 | The artifact page of the web smoke makes no outbound request, no navigation and no parent access from the hostile fixtures. Verify: `OUT_DIR="$(mktemp -d)" bash scripts/web-smoke/run-smoke.sh` passes with the artifact page: no outbound request, no navigation, no parent access from the hostile fixtures. | ✅ VERIFIED (executed 2026-11-21) | `OUT_DIR="$(mktemp -d)" SMOKE_TARGETS=artifact bash scripts/web-smoke/run-smoke.sh` → commit c04095ba, `artifact smoke exit=0`. |
+| 7 | The licence check and the notices check exit 0. Verify: `bash scripts/ci/check-licences.sh` and `python3 scripts/legal/generate-third-party-notices.py --check` exit 0. | ✅ VERIFIED (executed 2026-11-21) | `licence checks passed` exit 0; `THIRD-PARTY-NOTICES.md is up to date` exit 0. |
 
-**Score:** 38/40 truths verified (2 present, behavior-unverified from roadmap SCs 1+6; SOTA states/security/a11y/sandbox/destroy all match code by inspection)
+**Score (re-verification):** 7/7 runnable ROADMAP criteria pass as executed. (The 2026-11-10 score "38/40 truths verified" counted SOTA/plan truths by inspection; those inspection findings are retained below and remain true, but the behavior-unverified labels on SC1/SC6 are superseded by the executed runs above.)
 
 **SOTA overlay verified:** Yes. 71-SOTA-COWORK-ARTIFACTS.md accurately documents:
 - States: Idle/Loading/Running/Stopped/NavigationBlocked/Unavailable + sync-off 404/static view + destroy (model Hide/Stop/Destroy + web/native impl)
@@ -203,17 +193,21 @@ None blocking.
 - No new-scope unevidenced beyond the advisory (SOTA is doc overlay, accurate).
 
 ### Human Verification Required
-See `human_verification:` frontmatter (8 items): full test runs (library, stores+services, api, heads, smoke, licences), visual a11y/live surface destroy+grants, OQ notes.
+See `human_verification:` frontmatter (1 item): live surface destroy + visual/keyboard/a11y check.
 
-(Also the 2 behavior_unverified_items require the same runs.)
+(The 1 behavior_unverified_item requires the live/platform run.)
 
 ### Gaps Summary
-No code gaps. All must-haves (roadmap SCs + plan truths + SOTA categories: states, sandbox, destroy, a11y, security, first-attempt, graceful, isolation) are observably present and wired in the codebase via file existence, substantive logic (re-verify, CSP, destroy, polite, owner scope, hostile corpus, inert renderers), and key links.
+One open gap (frontmatter `gaps`): the integrated web Cowork access flow — the standalone dialog has no production web opener, and plans 71-07..71-12 (request metadata, grant store, identity, destination enforcement, web client, composition, browser proof) are blocked and unexecuted (summaries written 2026-11-21 record the blockers: rollout gate, device/session proof protocol, private-address/DNS-rebinding enforcement). Plan 71-13 (sync-off privacy) shipped and is verified above. AG-71-17 remains open. OQ-400 (Mermaid admission) and OQ-401 remain owner decisions.
 
-Automated verification limited by host environment (SDK version, no services, no browser CDP). Code inspection + test fixture presence + explicit SOTA match provide strong evidence. Full gate runs recommended on capable CI/host before ship.
+Automated verification in the re-verification was executed on SDK 10.0.402 with throwaway services (see advisory). Remaining human confirmation is live/platform-only (WebView destroy, screen reader, contrast).
 
-**Phase goal achieved in the codebase (with human confirmation of live runs recommended).**
+**Phase goal partially achieved:** the artifact library, stores, API, panels, architecture, hostile smoke and licence gates pass as executed; the signed-in access-grant flow is not delivered (gap above).
 
 ---
-_Verified: 2026-11-10T14:30:00Z_
+_Re-verified: 2026-11-21 (SDK 10.0.402, worktree auto-78 @ c04095ba; supersedes 2026-11-10 verdicts where they conflict)_
 _Verifier: gsd-verify-71 (Claude per gsd-verifier process)_
+
+## Refresh 2026-11-28 (current HEAD 994f02b0, Wave 2)
+
+*Evidence first, then verdict (ADR-0002). No product code touched. Production web opener for the artifact access dialog and plans 71-07..71-12 (rollout, identity proof, DNS-rebinding) remain code-side work; full gate green on current HEAD does not close them. AG-71-17 open per the milestone register. Verdict remains `gaps_found`.*

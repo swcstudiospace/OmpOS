@@ -8,7 +8,7 @@ namespace Autonogrammer.Presentation.Remote;
 /// The Remote environments settings page: the saved ssh environments with their status and findings, the hosts of the user's ssh config that can be
 /// added, an add and edit form, the connection test and the host trust terminal. Nothing connects at load: a host is contacted only when the user presses
 /// Test connection or starts a session. The model never throws out of a command: a failure becomes the announcement (a polite live region) and, for a
-/// test, a finding on the row. Session heads report the live state of their connection with <see cref="SetConnectionState"/>.
+/// test, a finding on the row.
 /// </summary>
 public sealed class RemoteEnvironmentsViewModel : ObservableModel
 {
@@ -19,7 +19,7 @@ public sealed class RemoteEnvironmentsViewModel : ObservableModel
     private RemoteEnvironmentsState _state = RemoteEnvironmentsState.Loading;
     private RemoteProfileRow? _selected;
     private RemoteProfileEditor? _editor;
-    private CancellationTokenSource? _testRun;
+    private readonly Dictionary<string, CancellationTokenSource> _testRuns = new(StringComparer.Ordinal);
     private string _announcement = string.Empty;
     private string _loadError = string.Empty;
     private string? _warning;
@@ -238,34 +238,56 @@ public sealed class RemoteEnvironmentsViewModel : ObservableModel
         }
 
         using var run = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        _testRun = run;
+        _testRuns[row.Id] = run;
         row.BeginTest();
         Announcement = "Testing " + row.DisplayName + ".";
         try
         {
             // The continuation must run on the context that owns the model, so the context is captured.
             var report = await _host.TestConnectionAsync(row.Ssh, run.Token).ConfigureAwait(true);
-            row.ApplyReport(report);
-            Announcement = row.DisplayName + ": " + row.StatusLabel + ". " + row.StatusDetail;
+            // A reload during the test replaces the row. The outcome belongs to the row that is listed now.
+            var current = Current(row);
+            current.ApplyReport(report);
+            Announcement = current.DisplayName + ": " + current.StatusLabel + ". " + current.StatusDetail;
         }
         catch (OperationCanceledException)
         {
-            row.EndTest();
+            Current(row).EndTest();
             Announcement = "The test of " + row.DisplayName + " was cancelled.";
         }
         catch (Exception fault) when (fault is not OutOfMemoryException)
         {
-            row.ApplyTestFailure("The connection test could not run. " + fault.Message);
-            Announcement = row.DisplayName + ": " + row.StatusLabel + ".";
+            var current = Current(row);
+            current.ApplyTestFailure("The connection test could not run. " + fault.Message);
+            Announcement = current.DisplayName + ": " + current.StatusLabel + ".";
         }
         finally
         {
-            _testRun = null;
+            _testRuns.Remove(row.Id);
+            StatusesChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 
-    /// <summary>Cancels the connection test that is running. It does nothing when none is.</summary>
-    public void CancelTest() => _testRun?.Cancel();
+    /// <summary>Raised when a connection test ended, so a view that shows the outcome (the New session picker) reads it again.</summary>
+    public event EventHandler? StatusesChanged;
+
+    /// <summary>Gets the status an environment shows: a running test, else the outcome of the last test.</summary>
+    /// <param name="profileId">The identifier of the environment.</param>
+    /// <returns>The status, or null when the environment is not listed.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="profileId"/> is null.</exception>
+    public RemoteEnvironmentStatus? StatusOf(string profileId) => Find(profileId)?.Status;
+
+    /// <summary>Cancels the connection test of one environment that is running. It does nothing when none is.</summary>
+    /// <param name="row">The environment.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="row"/> is null.</exception>
+    public void CancelTest(RemoteProfileRow row)
+    {
+        ArgumentNullException.ThrowIfNull(row);
+        if (_testRuns.TryGetValue(row.Id, out var run))
+        {
+            run.Cancel();
+        }
+    }
 
     /// <summary>Opens the interactive terminal in which the user confirms the host key. It does not throw.</summary>
     /// <param name="row">The environment.</param>
@@ -292,53 +314,13 @@ public sealed class RemoteEnvironmentsViewModel : ObservableModel
         }
     }
 
-    /// <summary>Shows the live state of the connection of a session running on an environment.</summary>
-    /// <param name="profileId">The identifier of the environment.</param>
-    /// <param name="state">The connection state of the session.</param>
-    /// <param name="reconnectAttempt">The retry number while reconnecting, or 0.</param>
-    /// <param name="turnInterrupted">Whether the connection was lost while a turn was running.</param>
-    /// <returns><see langword="true"/> when the environment is listed.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="profileId"/> is null.</exception>
-    public bool SetConnectionState(string profileId, RemoteConnectionState state, int reconnectAttempt = 0, bool turnInterrupted = false)
-    {
-        var row = Find(profileId);
-        if (row is null)
-        {
-            return false;
-        }
-
-        row.ApplyConnection(state, reconnectAttempt, turnInterrupted);
-        Announcement = row.DisplayName + ": " + row.StatusLabel + ".";
-        return true;
-    }
-
-    /// <summary>Shows that ssh is signing in for a session on an environment.</summary>
-    /// <param name="profileId">The identifier of the environment.</param>
-    /// <returns><see langword="true"/> when the environment is listed.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="profileId"/> is null.</exception>
-    public bool ReportAuthenticating(string profileId)
-    {
-        var row = Find(profileId);
-        row?.ApplyAuthenticating();
-        return row is not null;
-    }
-
-    /// <summary>Removes the live state of an environment, so its row shows the outcome of the last test again.</summary>
-    /// <param name="profileId">The identifier of the environment.</param>
-    /// <returns><see langword="true"/> when the environment is listed.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="profileId"/> is null.</exception>
-    public bool ClearConnectionState(string profileId)
-    {
-        var row = Find(profileId);
-        row?.ClearConnection();
-        return row is not null;
-    }
-
     private RemoteProfileRow? Find(string profileId)
     {
         ArgumentNullException.ThrowIfNull(profileId);
         return _rows.FirstOrDefault(row => string.Equals(row.Id, profileId, StringComparison.Ordinal));
     }
+
+    private RemoteProfileRow Current(RemoteProfileRow row) => Find(row.Id) ?? row;
 
     private void ApplyRows(RemoteProfileList list)
     {
