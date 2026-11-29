@@ -47,6 +47,14 @@
                         Grid.Column="1"
                         VerticalAlignment="Center" />
 
+      <!-- The streaming indicator sits in the spacer column, left-aligned so it follows the chip: it keeps its size and only turns
+           transparent while the session is not streaming, so the header never shifts. -->
+      <local:StreamingIndicator x:Name="StreamingView"
+                                Grid.Row="0"
+                                Grid.Column="2"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center" />
+
       <WrapPanel x:Name="ActionsRow"
                  Grid.Row="1"
                  Grid.Column="0"

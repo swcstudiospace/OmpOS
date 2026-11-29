@@ -934,6 +934,7 @@
   <x:Double x:Key="Autonogrammer.Size.ThreadMinWidth">400</x:Double>
   <x:Double x:Key="Autonogrammer.Size.ThreadContentMaxWidth">760</x:Double>
   <x:Double x:Key="Autonogrammer.Size.SessionRowMinHeight">48</x:Double>
+  <x:Double x:Key="Autonogrammer.Size.Avatar">28</x:Double>
   <x:Double x:Key="Autonogrammer.Size.StageRowMinHeight">28</x:Double>
   <x:Double x:Key="Autonogrammer.Size.ChipHeight">20</x:Double>
   <x:Double x:Key="Autonogrammer.Size.IconSize">16</x:Double>

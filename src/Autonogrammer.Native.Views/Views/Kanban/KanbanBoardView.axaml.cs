@@ -31,6 +31,7 @@ internal partial class KanbanBoardView : UserControl
 
     private readonly ModelWatcher<KanbanBoardModel> _watch;
     private readonly Dictionary<string, KanbanCardView> _cardViews = new(StringComparer.Ordinal);
+    private readonly HashSet<KanbanCardView> _seenCards = [];
     private readonly Dictionary<string, ColumnParts> _columns = new(StringComparer.Ordinal);
     private List<List<KanbanCardView>> _layout = [];
     private CancellationTokenSource? _detailsLifetime;
@@ -252,13 +253,56 @@ internal partial class KanbanBoardView : UserControl
 
         foreach (var gone in _cardViews.Keys.Where(id => !models.ContainsKey(id)).ToList())
         {
+            _seenCards.Remove(_cardViews[gone]);
             _cardViews.Remove(gone);
         }
 
+        var parentsBefore = ParentColumns();
         ReconcileColumnChildren(desired);
+        FadeAppearingAndMovedCards(desired, parentsBefore);
 
         _layout = layout;
         EnsureCurrent();
+    }
+
+    /// <summary>Gets the column each card on the board sits in at the moment, by card.</summary>
+    /// <returns>The column key of every drawn card.</returns>
+    private Dictionary<KanbanCardView, string> ParentColumns()
+    {
+        var parents = new Dictionary<KanbanCardView, string>();
+        foreach (var (key, parts) in _columns)
+        {
+            foreach (var child in parts.Cards.Children)
+            {
+                parents[(KanbanCardView)child] = key;
+            }
+        }
+
+        return parents;
+    }
+
+    /// <summary>
+    /// Fades in the cards that appeared with this update and the cards that landed in another column (Phase 83-03): a card that only
+    /// changed place inside its column, or did not change at all, is left alone, so a busy board does not shimmer on every refresh.
+    /// The fade is the card's own <see cref="KanbanCardView.FadeIn"/> on the catalogue's card transition; under reduced motion the
+    /// card simply appears.
+    /// </summary>
+    /// <param name="desired">The cards of each column after the update.</param>
+    /// <param name="parentsBefore">The column of each card before the update.</param>
+    private void FadeAppearingAndMovedCards(Dictionary<string, List<KanbanCardView>> desired, Dictionary<KanbanCardView, string> parentsBefore)
+    {
+        foreach (var (key, views) in desired)
+        {
+            foreach (var view in views)
+            {
+                var appeared = _seenCards.Add(view);
+                var moved = parentsBefore.TryGetValue(view, out var before) && !string.Equals(before, key, StringComparison.Ordinal);
+                if (appeared || moved)
+                {
+                    view.FadeIn();
+                }
+            }
+        }
     }
 
     private void ReconcileColumnChildren(Dictionary<string, List<KanbanCardView>> desired)

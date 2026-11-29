@@ -55,14 +55,29 @@ public sealed class KanbanMarkupTests
         }
     }
 
-    /// <summary>The Kanban styles use tokens for the focus ring and holds no animation outside the skeleton pulse.</summary>
+    /// <summary>The Kanban styles use tokens for the focus ring and hold no animation of their own.</summary>
     [Fact]
-    public void TheKanbanStylesUseTokensAndAnimateOnlyTheSkeleton()
+    public void TheKanbanStylesUseTokensAndHoldNoAnimation()
     {
         var styles = Markup("KanbanStyles.axaml");
 
         styles.ShouldContain("Autonogrammer.Color.AccentPurple", Case.Sensitive);
-        Regex.Count(styles, "<Animation\\b", RegexOptions.NonBacktracking | RegexOptions.CultureInvariant).ShouldBe(1);
-        styles.ShouldContain("skeleton-pulse", Case.Sensitive);
+        Regex.Count(styles, "<Animation\\b", RegexOptions.NonBacktracking | RegexOptions.CultureInvariant).ShouldBe(0);
+    }
+
+    /// <summary>
+    /// The loading skeleton pattern is generalised (Phase 83-03): it lives in the shared control library, not in the Kanban sheet, so
+    /// every surface draws the same skeleton, its pulse still on the motion token.
+    /// </summary>
+    [Fact]
+    public void TheSkeletonPatternLivesInTheSharedControlLibrary()
+    {
+        var library = File.ReadAllText(Path.Combine(
+            ShellHarness.RepoRoot(), "src", "Autonogrammer.Native.Views", "Themes", "AutonogrammerControls.axaml"));
+
+        library.ShouldContain("Border.skeleton", Case.Sensitive);
+        library.ShouldContain("skeleton-pulse", Case.Sensitive);
+        library.ShouldContain("Autonogrammer.Motion.Duration.SkeletonPulse", Case.Sensitive);
+        Markup("KanbanStyles.axaml").ShouldNotContain("skeleton", Case.Sensitive);
     }
 }

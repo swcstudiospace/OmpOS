@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Autonogrammer.Native.Views.AgentPanel"
+             x:Class="Autonogrammer.Native.Views.AgentPanel.AgentAvatar"
+             Focusable="False"
+             AutomationProperties.AccessibilityView="Raw">
+
+  <UserControl.Styles>
+    <StyleInclude Source="avares://Autonogrammer.Native.Views/Views/AgentPanel/PanelStyles.axaml" />
+  </UserControl.Styles>
+
+  <!-- The agent's avatar (Phase 83-03): a raised disc at the avatar size holding the status glyph, with a presence dot in the status
+       role at its lower right corner, ringed by the surface colour so it reads as a badge on the disc. The whole element is decorative:
+       the status words beside it and the row's accessible name carry the meaning. -->
+  <Panel Width="{DynamicResource Autonogrammer.Size.Avatar}"
+         Height="{DynamicResource Autonogrammer.Size.Avatar}">
+    <Border x:Name="Disc"
+            Background="{DynamicResource Autonogrammer.Color.SurfaceRaised}"
+            BorderBrush="{DynamicResource Autonogrammer.Color.Border}"
+            BorderThickness="{DynamicResource Autonogrammer.Border.Hairline}"
+            CornerRadius="{DynamicResource Autonogrammer.Radius.Pill}">
+      <local:StageIcon x:Name="Icon"
+                       Width="{DynamicResource Autonogrammer.Size.IconSize}"
+                       Height="{DynamicResource Autonogrammer.Size.IconSize}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center" />
+    </Border>
+    <Border x:Name="Dot"
+            Width="10"
+            Height="10"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Bottom"
+            BorderBrush="{DynamicResource Autonogrammer.Color.Surface}"
+            BorderThickness="2"
+            CornerRadius="{DynamicResource Autonogrammer.Radius.Pill}" />
+  </Panel>
+
+</UserControl>
