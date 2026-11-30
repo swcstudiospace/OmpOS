@@ -278,6 +278,88 @@ public sealed partial class CssContractTests
         css.ShouldContain("transition-duration: 0.01ms !important");
     }
 
+    /// <summary>The motion family is the desktop catalogue (Phase 83-04): the Autonogrammer.Motion durations and easings as custom
+    /// properties. Motion does not change with the colour variant, so the family is declared once on :root and neither Dark
+    /// block repeats it.</summary>
+    [Fact]
+    public void MotionTokensMatchTheDesktopCatalogue()
+    {
+        var light = CssSources.EffectiveTokens(CssSources.Theme.Light);
+        light["--autonogrammer-duration-fast"].ShouldBe("100ms");
+        light["--autonogrammer-duration"].ShouldBe("200ms");
+        light["--autonogrammer-duration-slow"].ShouldBe("320ms");
+        light["--autonogrammer-duration-skeleton-pulse"].ShouldBe("1.6s");
+        light["--autonogrammer-duration-running-pulse"].ShouldBe("1.2s");
+        light["--autonogrammer-ease-out"].ShouldBe("cubic-bezier(0.215, 0.61, 0.355, 1)");
+        light["--autonogrammer-ease-in-out"].ShouldBe("cubic-bezier(0.645, 0.045, 0.355, 1)");
+        light["--autonogrammer-ease-linear"].ShouldBe("linear");
+
+        string[] motion = ["--autonogrammer-duration-fast", "--autonogrammer-duration", "--autonogrammer-duration-slow", "--autonogrammer-duration-skeleton-pulse", "--autonogrammer-duration-running-pulse", "--autonogrammer-ease-out", "--autonogrammer-ease-in-out", "--autonogrammer-ease-linear"];
+        foreach (var theme in new[] { CssSources.Theme.Dark, CssSources.Theme.System })
+        {
+            var own = CssSources.OwnTokens(theme);
+            var effective = CssSources.EffectiveTokens(theme);
+            foreach (var token in motion)
+            {
+                own.ShouldNotContainKey(token, $"{token} is declared once on :root; the {theme} block must not repeat it");
+                effective[token].ShouldBe(light[token], $"{token} must not change with the colour variant");
+            }
+        }
+    }
+
+    /// <summary>Reduced motion zeroes every catalogue duration, not only the two the first web motion pass shipped: the operating
+    /// system query and the Settings choice both still the slow duration and the skeleton and running pulses.</summary>
+    [Fact]
+    public void ReducedMotionZeroesEveryCatalogueDuration()
+    {
+        var css = CssSources.StripComments(CssSources.ReadStyle("base.css"));
+        foreach (var token in new[] { "--autonogrammer-duration-fast", "--autonogrammer-duration", "--autonogrammer-duration-slow", "--autonogrammer-duration-skeleton-pulse", "--autonogrammer-duration-running-pulse" })
+        {
+            (css.Split(token + ": 0ms").Length - 1).ShouldBe(2, $"{token} must be zeroed by the media query and by the data-motion choice");
+        }
+    }
+
+    /// <summary>The focus ring is never animated (the desktop catalogue's focus-visible rule, Phase 83-03): no stylesheet transitions
+    /// the outline, and no rule uses the all shorthand that would sweep the ring into a transition.</summary>
+    [Fact]
+    public void FocusRingIsNeverAnimated()
+    {
+        foreach (var file in CssSources.AllCssFiles())
+        {
+            var name = Path.GetFileName(file);
+            var css = CssSources.StripComments(File.ReadAllText(file));
+            TransitionAllPattern().IsMatch(css).ShouldBeFalse($"{name} uses the transition all shorthand, which would animate the focus ring");
+            foreach (Match declaration in TransitionDeclarationPattern().Matches(css))
+            {
+                declaration.Groups["value"].Value.ShouldNotContain("outline", Case.Insensitive, $"{name} transitions the outline: the focus ring must land in the same frame as the focus change");
+            }
+        }
+    }
+
+    /// <summary>Every transition and animation timing in the shared styles comes from the motion tokens (SOTA-83-1: no surface
+    /// hand-rolls a timing). The only literal times allowed are the zeroes of the reduced-motion catch-alls.</summary>
+    [Fact]
+    public void MotionTimingsComeFromTheTokens()
+    {
+        foreach (var file in Directory.GetFiles(CssSources.StylesDirectory, "*.css"))
+        {
+            var name = Path.GetFileName(file);
+            if (name is "tokens.css" or "base.css")
+            {
+                continue;
+            }
+
+            var css = CssSources.StripComments(File.ReadAllText(file));
+            foreach (Match declaration in TransitionDeclarationPattern().Matches(css))
+            {
+                foreach (Match time in TimeLiteralPattern().Matches(declaration.Groups["value"].Value))
+                {
+                    time.Value.ShouldBeOneOf("0s", "0ms", "0.01ms");
+                }
+            }
+        }
+    }
+
     private static double ResolvePixels(string value, IReadOnlyDictionary<string, string> tokens)
     {
         var token = TokenReference().Match(value);
@@ -332,6 +414,15 @@ public sealed partial class CssContractTests
 
     [GeneratedRegex("@import url\\('(?<value>[^']+)'\\)", RegexOptions.ExplicitCapture, matchTimeoutMilliseconds: 2000)]
     private static partial Regex ImportPattern();
+
+    [GeneratedRegex("(?:transition|animation)(?:-[a-z]+)?\\s*:\\s*(?<value>[^;]+);", RegexOptions.ExplicitCapture, matchTimeoutMilliseconds: 2000)]
+    private static partial Regex TransitionDeclarationPattern();
+
+    [GeneratedRegex("transition\\s*:\\s*all\\b", RegexOptions.None, matchTimeoutMilliseconds: 2000)]
+    private static partial Regex TransitionAllPattern();
+
+    [GeneratedRegex("\\d+(?:\\.\\d+)?(?:ms|s)\\b", RegexOptions.None, matchTimeoutMilliseconds: 2000)]
+    private static partial Regex TimeLiteralPattern();
 
     [GeneratedRegex("#[0-9a-fA-F]{8}\\b|#[0-9a-fA-F]{6}\\b|#[0-9a-fA-F]{3}\\b", RegexOptions.None, matchTimeoutMilliseconds: 2000)]
     private static partial Regex ColourLiteralPattern();

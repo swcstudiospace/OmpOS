@@ -74,6 +74,20 @@
   height: 12px;
   background: var(--autonogrammer-surface-active);
   border-radius: var(--autonogrammer-radius-4);
+  animation: autonogrammer-skeleton-pulse var(--autonogrammer-duration-skeleton-pulse) var(--autonogrammer-ease-in-out) infinite;
+}
+
+/* The skeleton pulse (Phase 83-04): the desktop skeleton cycle, opacity 1 to 0.5 and back over the SkeletonPulse duration.
+   The reduced-motion catch-all in base.css stills it. */
+@keyframes autonogrammer-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
 }
 
 /* The board. It scrolls sideways; a column never shrinks below its own width. */
@@ -154,6 +168,7 @@
   border: 1px solid var(--autonogrammer-border);
   border-radius: var(--autonogrammer-radius-8);
   box-shadow: var(--autonogrammer-shadow-card);
+  transition: background-color var(--autonogrammer-duration-fast) var(--autonogrammer-ease-out), transform var(--autonogrammer-duration) var(--autonogrammer-ease-in-out), opacity var(--autonogrammer-duration) var(--autonogrammer-ease-out);
 }
 
 .autonogrammer-kanban-card:hover {
@@ -225,6 +240,23 @@
   font-weight: var(--autonogrammer-font-weight-medium);
   line-height: var(--autonogrammer-line-height-small);
   white-space: nowrap;
+}
+
+/* The Running glyph pulses on the desktop RunningPulse cycle (Phase 83-04): opacity 1 to 0.5 and back over 1.2 s. The chip
+   also carries the status word, so the pulse never carries the meaning alone; reduced motion stills it (base.css). */
+.autonogrammer-kanban-status-chip svg[data-icon='Running'] {
+  animation: autonogrammer-running-pulse var(--autonogrammer-duration-running-pulse) var(--autonogrammer-ease-in-out) infinite;
+}
+
+@keyframes autonogrammer-running-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
 }
 
 .autonogrammer-kanban-status-chip[data-tone='primary'] {

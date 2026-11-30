@@ -18,7 +18,7 @@ html[data-surface="cowork"] .autonogrammer-code-only {
 
 .autonogrammer-cowork-dock {
   inline-size: var(--autonogrammer-cowork-dock-width);
-  transition: inline-size var(--autonogrammer-duration) var(--autonogrammer-ease);
+  transition: inline-size var(--autonogrammer-duration) var(--autonogrammer-ease-out);
 }
 
 .autonogrammer-surface-chip {

@@ -62,6 +62,19 @@
   white-space: pre-wrap;
 }
 
+/* Streaming appearance (Phase 83-04, the desktop motion-stream entry): a streamed block fades in as it arrives, once, over
+   the Normal duration with EaseOut. The reduced-motion catch-all in base.css collapses the animation, so under reduced
+   motion the block simply appears: the desktop contract. */
+.autonogrammer-block.autonogrammer-streaming {
+  animation: autonogrammer-stream-in var(--autonogrammer-duration) var(--autonogrammer-ease-out);
+}
+
+@keyframes autonogrammer-stream-in {
+  from {
+    opacity: 0;
+  }
+}
+
 .autonogrammer-error {
   border-left: 4px solid var(--autonogrammer-error);
 }
