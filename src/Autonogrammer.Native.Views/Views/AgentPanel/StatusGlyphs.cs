@@ -89,6 +89,19 @@ internal static class StatusGlyphs
         _ => "tone-secondary",
     };
 
+    /// <summary>Returns the style class that fills a presence dot in a tone.</summary>
+    /// <param name="tone">The tone.</param>
+    /// <returns>A class name such as <c>presence-warning</c>.</returns>
+    internal static string FillClassOf(StatusTone tone) => tone switch
+    {
+        StatusTone.Primary => "presence-primary",
+        StatusTone.Success => "presence-success",
+        StatusTone.Warning => "presence-warning",
+        StatusTone.Error => "presence-error",
+        StatusTone.Accent => "presence-accent",
+        _ => "presence-secondary",
+    };
+
     private static (string Data, StatusTone Stroke) Entry(string? key) =>
         key is not null && Table.TryGetValue(key, out var entry) ? entry : Table[StatusIcon.Info];
 }

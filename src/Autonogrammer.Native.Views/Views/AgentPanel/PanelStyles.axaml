@@ -95,6 +95,85 @@
     </Style>
   </Style>
 
+  <!-- The presence dot of the agent avatar: a small disc in the colour role of the row's status, worn at the disc's corner. Colour is
+       never the only signal: the status words and the glyph inside the disc carry the meaning with it. -->
+  <Style Selector="Border.presence-primary">
+    <Setter Property="Background" Value="{DynamicResource Autonogrammer.Color.TextPrimary}" />
+  </Style>
+  <Style Selector="Border.presence-secondary">
+    <Setter Property="Background" Value="{DynamicResource Autonogrammer.Color.TextSecondary}" />
+  </Style>
+  <Style Selector="Border.presence-success">
+    <Setter Property="Background" Value="{DynamicResource Autonogrammer.Color.StatusSuccess}" />
+  </Style>
+  <Style Selector="Border.presence-warning">
+    <Setter Property="Background" Value="{DynamicResource Autonogrammer.Color.StatusWarning}" />
+  </Style>
+  <Style Selector="Border.presence-error">
+    <Setter Property="Background" Value="{DynamicResource Autonogrammer.Color.StatusError}" />
+  </Style>
+  <Style Selector="Border.presence-accent">
+    <Setter Property="Background" Value="{DynamicResource Autonogrammer.Color.AccentPurple}" />
+  </Style>
+
+  <!-- The streaming dots (Phase 83-03): three dots that breathe in sequence while a session streams. One animation, three delays, every
+       timing from the motion tokens (the RunningPulse cycle, staggered by Fast and Normal). The indicator adds these classes only while
+       motion is full; under reduced motion the classes are never present and the dots stand still. -->
+  <Style Selector="Ellipse.streaming-dot">
+    <Setter Property="Fill" Value="{DynamicResource Autonogrammer.Color.AccentPurple}" />
+    <Setter Property="Width" Value="6" />
+    <Setter Property="Height" Value="6" />
+  </Style>
+  <Style Selector="Ellipse.streaming-dot.wave-0">
+    <Style.Animations>
+      <Animation Duration="{DynamicResource Autonogrammer.Motion.Duration.RunningPulse}" IterationCount="INFINITE">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0.25" />
+        </KeyFrame>
+        <KeyFrame Cue="50%">
+          <Setter Property="Opacity" Value="1" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="0.25" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Ellipse.streaming-dot.wave-1">
+    <Style.Animations>
+      <Animation Duration="{DynamicResource Autonogrammer.Motion.Duration.RunningPulse}"
+                 Delay="{DynamicResource Autonogrammer.Motion.Duration.Fast}"
+                 IterationCount="INFINITE">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0.25" />
+        </KeyFrame>
+        <KeyFrame Cue="50%">
+          <Setter Property="Opacity" Value="1" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="0.25" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Ellipse.streaming-dot.wave-2">
+    <Style.Animations>
+      <Animation Duration="{DynamicResource Autonogrammer.Motion.Duration.RunningPulse}"
+                 Delay="{DynamicResource Autonogrammer.Motion.Duration.Normal}"
+                 IterationCount="INFINITE">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0.25" />
+        </KeyFrame>
+        <KeyFrame Cue="50%">
+          <Setter Property="Opacity" Value="1" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="0.25" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
   <!-- The chip shape, the buttons (primary, destructive, chip-button), the focus rule and the reduced-motion overrides live in
        Themes/AutonogrammerControls.axaml, which the application includes once. -->
 

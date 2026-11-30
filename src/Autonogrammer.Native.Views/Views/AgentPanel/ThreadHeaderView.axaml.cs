@@ -1,6 +1,7 @@
 using Autonogrammer.Native.Views.Display;
 using Autonogrammer.Presentation.AgentPanel;
 using Autonogrammer.Presentation.Commands.Handlers;
+using Autonogrammer.Presentation.State;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -41,6 +42,9 @@ internal partial class ThreadHeaderView : UserControl
 
     /// <summary>Occurs when Show pipeline of the panel notice is pressed, so the owner can open the stage rows of the pipeline strip.</summary>
     public event EventHandler? ShowPipelineRequested;
+
+    /// <summary>Gets the streaming indicator of the header, for the tests.</summary>
+    internal StreamingIndicator Streaming => StreamingView;
 
     /// <summary>Gets or sets the control after Close on the title line. The shell leaves it empty.</summary>
     public object? Trailing
@@ -92,6 +96,7 @@ internal partial class ThreadHeaderView : UserControl
         StatusChipView.Text = row?.StatusText;
         StatusChipView.IconKey = row?.IconKey;
         StatusChipView.Tone = row is null ? StatusTone.Secondary : StatusGlyphs.ToneOf(row.Status);
+        StreamingView.Active = session?.Session.State == SessionViewState.Streaming;
         AutomationProperties.SetName(StatusChipView, AgentPanelViewText.StatusName(row?.StatusText));
 
         ResumeButton.IsVisible = session is { IsLost: true, IsClosed: false };

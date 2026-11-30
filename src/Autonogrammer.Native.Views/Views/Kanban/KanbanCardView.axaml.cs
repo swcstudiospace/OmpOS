@@ -5,6 +5,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 namespace Autonogrammer.Native.Views.Kanban;
@@ -22,6 +23,7 @@ internal partial class KanbanCardView : UserControl
     private readonly ModelWatcher<KanbanCardViewModel> _watch;
     private PointerPressedEventArgs? _press;
     private bool _attached;
+    private bool _dragDimmed;
 
     /// <summary>Creates a card with no model.</summary>
     public KanbanCardView()
@@ -39,6 +41,53 @@ internal partial class KanbanCardView : UserControl
 
     /// <summary>Gets whether the drag grip is drawn.</summary>
     internal bool IsGripVisible => DragGrip.IsVisible;
+
+    /// <summary>Gets the outer frame of the card: the border that carries the catalogue's card transition.</summary>
+    internal Border CardFrame => Frame;
+
+    /// <summary>Gets whether the card is dimmed because a drag of it is in flight.</summary>
+    internal bool IsDragDimmed => _dragDimmed;
+
+    /// <summary>
+    /// Fades the card in on the catalogue's card transition (Phase 83-03): the frame first snaps to transparent with its transitions
+    /// lifted, so the transition does not animate the snap itself; the posted restore then lets the motion-card transition carry the
+    /// card in. A card that is not on screen yet does not fade - there is nothing to see it arrive in - and under reduced motion nothing
+    /// is set either: the catalogue removes the transition there, and the card simply appears. The fade
+    /// never blocks input and never moves layout: only the frame's own opacity changes.
+    /// </summary>
+    internal void FadeIn()
+    {
+        if (!_attached || MotionProbe.IsReduced(this))
+        {
+            return;
+        }
+
+        var transitions = Frame.Transitions;
+        if (transitions is not null)
+        {
+            Frame.Transitions = null;
+        }
+
+        Frame.Opacity = 0;
+        if (transitions is not null)
+        {
+            Frame.Transitions = transitions;
+        }
+
+        Dispatcher.UIThread.Post(() => Frame.Opacity = 1);
+    }
+
+    /// <summary>
+    /// Dims the card while a drag of it is in flight and restores it when the drag ends (Phase 83-03): the motion-card transition
+    /// animates the change under full motion and the catalogue's override makes it a plain state change under reduced motion. The dim
+    /// carries no meaning alone: the drop highlight on the column and the hand cursor say where the card can go.
+    /// </summary>
+    /// <param name="dimmed">True while the drag is in flight.</param>
+    internal void SetDragDimmed(bool dimmed)
+    {
+        _dragDimmed = dimmed;
+        Frame.Opacity = dimmed ? 0.55 : 1;
+    }
 
     private Flyout SteerFlyout => (Flyout)SteerButton.Flyout!;
 
@@ -179,10 +228,18 @@ internal partial class KanbanCardView : UserControl
         }
     }
 
-    private static async Task DragAsync(PointerPressedEventArgs press, string sessionId)
+    private async Task DragAsync(PointerPressedEventArgs press, string sessionId)
     {
-        using var transfer = TransferOf(sessionId);
-        await DragDrop.DoDragDropAsync(press, transfer, DragDropEffects.Move).ConfigureAwait(true);
+        SetDragDimmed(true);
+        try
+        {
+            using var transfer = TransferOf(sessionId);
+            await DragDrop.DoDragDropAsync(press, transfer, DragDropEffects.Move).ConfigureAwait(true);
+        }
+        finally
+        {
+            SetDragDimmed(false);
+        }
     }
 
     private static DataTransfer TransferOf(string sessionId)

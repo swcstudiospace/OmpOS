@@ -7,6 +7,21 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+## [0.20.36] - 2026-11-30
+
+### Changed
+
+- Phase 83-03 brings the Muse-grade motion and polish of Phase 83 to the Kanban board, the composer and the Agent Panel. Kanban
+  cards carry the catalogue's `motion-card` transition: a card that appears or lands in another column fades in on it, and the card
+  being dragged dims while its drag is in flight. The composer's prompt carries `motion-selection`, and its pending label - the send
+  and streaming feedback - fades in on `motion-stream` while a run is active. Every agent rail row now leads with an avatar: the
+  stage glyph on a raised disc with a presence dot filled in the row's status role, hidden with the glyph when the Status indicators
+  switch is off; a new `Autonogrammer.Size.Avatar` token sizes the disc. The thread header gains a streaming indicator - three dots
+  breathing in sequence on the motion tokens while the session streams, standing still under reduced motion, and only ever turning
+  transparent when idle, so the header never shifts. The loading skeleton pattern is generalised into the shared control library, so
+  every surface draws the same skeleton. Nothing moves under reduced motion, no timing on these surfaces is a literal, and light and
+  dark draw identically. (SPE-41413)
+
 ## [0.20.35] - 2026-11-30
 
 ### Changed
@@ -753,6 +768,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.32]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.31...v0.20.32
 [0.20.33]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.32...v0.20.33
 [0.20.34]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.33...v0.20.34
+[0.20.36]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.35...v0.20.36
 [0.20.35]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.34...v0.20.35
 [0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
 [0.20.17]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.16...v0.20.17

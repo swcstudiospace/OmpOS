@@ -38,6 +38,19 @@
     </Setter>
   </Style>
 
+  <!-- Keyboard focus is the exception to the BorderBrush transition above: the :focus-visible ring is the focus
+       indication itself, so it must land in the same frame as the focus change, never interpolate towards it.
+       While a motion-selection control is keyboard-focused, only its Background keeps transitioning. -->
+  <Style Selector=":is(TemplatedControl).motion-selection:focus-visible">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background"
+                         Duration="{DynamicResource Autonogrammer.Motion.Duration.Fast}"
+                         Easing="{DynamicResource Autonogrammer.Motion.Easing.EaseOut}" />
+      </Transitions>
+    </Setter>
+  </Style>
+
   <!-- Card move: a card gliding to a new place (a transform the surface sets), with its fade. -->
   <Style Selector=":is(Control).motion-card">
     <Setter Property="Transitions">
@@ -106,6 +119,11 @@
     </Setter>
   </Style>
   <Style Selector=".reduced-motion :is(TemplatedControl).motion-selection">
+    <Setter Property="Transitions">
+      <Transitions />
+    </Setter>
+  </Style>
+  <Style Selector=".reduced-motion :is(TemplatedControl).motion-selection:focus-visible">
     <Setter Property="Transitions">
       <Transitions />
     </Setter>

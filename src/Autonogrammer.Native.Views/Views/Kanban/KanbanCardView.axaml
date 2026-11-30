@@ -21,7 +21,7 @@
   <!-- One task card (spec 4.10), about 112 px tall: title and kind tag, model and provider, status chip and last activity, stale and disconnected
        words, the Substrate fields in one wrapping row, and Steer, which is always visible. The outer Frame keeps the transparent 2 px ring border. -->
   <Border x:Name="Frame"
-          Classes="kanban-card">
+          Classes="kanban-card motion-card">
     <Border Classes="card kanban-card-face">
       <StackPanel Spacing="{DynamicResource Autonogrammer.Gap.Compact}">
 

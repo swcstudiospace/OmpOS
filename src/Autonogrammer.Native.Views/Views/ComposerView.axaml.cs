@@ -25,6 +25,7 @@ internal partial class ComposerView : UserControl
 {
     private const string SendName = "Send message";
     private const string SteerName = "Steer message";
+    private const string StreamClass = "motion-stream";
 
     private int _inFlight;
     private RunInputScheduler? _runs;
@@ -174,6 +175,16 @@ internal partial class ComposerView : UserControl
     internal Grid ContextRowControl => ContextRow;
 
     /// <summary>Copies the draft into the prompt and binds the model, mode and thinking chips when the data context changes.</summary>
+    /// <inheritdoc />
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+
+        // The run-state refresh ran once in the constructor, before the view had a window to read the motion mode from: run it again
+        // now the ancestors are known, so the pending label's stream class matches the window the composer actually sits in.
+        RefreshRunState();
+    }
+
     protected override void OnDataContextChanged(EventArgs e)
     {
         base.OnDataContextChanged(e);
@@ -681,6 +692,26 @@ internal partial class ComposerView : UserControl
         var label = PendingLabelText();
         PendingLabel.Text = label;
         PendingLabel.IsVisible = label.Length > 0;
+
+        // The pending label is the composer's send and streaming feedback (Phase 83-03): while motion is full it fades in on the
+        // catalogue's stream animation when it appears; under reduced motion the class is never added and the label simply appears.
+        // The words themselves are the static cue, and the label's own row was already reserved by the layout, so nothing shifts.
+        SetClass(PendingLabel, StreamClass, label.Length > 0 && !MotionProbe.IsReduced(this));
+    }
+
+    private static void SetClass(StyledElement element, string name, bool on)
+    {
+        if (on)
+        {
+            if (!element.Classes.Contains(name))
+            {
+                element.Classes.Add(name);
+            }
+        }
+        else
+        {
+            element.Classes.Remove(name);
+        }
     }
 
     private string PendingLabelText()

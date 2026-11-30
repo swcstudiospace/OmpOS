@@ -63,8 +63,12 @@
     <Style Selector="ListBoxItem:selected TextBlock.row-title">
       <Setter Property="FontWeight" Value="{DynamicResource Autonogrammer.Font.Weight.Semibold}" />
     </Style>
-    <!-- The Status indicators switch off: the glyph of every row hides. The status words and the row's accessible text stay, so assistive technology still gets the status. -->
+    <!-- The Status indicators switch off: the glyph of every row hides, and the avatar with it (Phase 83-03) - its disc and dot are
+         status indicators too. The status words and the row's accessible text stay, so assistive technology still gets the status. -->
     <Style Selector="ListBox.no-status-indicators local|StageIcon">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="ListBox.no-status-indicators local|AgentAvatar">
       <Setter Property="IsVisible" Value="False" />
     </Style>
     <!-- Keyboard focus: a 2 px AccentPurple ring on the whole row, whose padding gives up 1 px a side as the border grows. -->
@@ -201,9 +205,10 @@
               <Grid ColumnDefinitions="Auto,*"
                     ColumnSpacing="{DynamicResource Autonogrammer.Gap.Sm}">
 
-                <local:StageIcon IconKey="{CompiledBinding IconKey}"
-                                 VerticalAlignment="Top"
-                                 Margin="0,1,0,0" />
+                <local:AgentAvatar IconKey="{CompiledBinding IconKey}"
+                                   Tone="{CompiledBinding Status, Converter={x:Static local:StatusGlyphs.RowTone}}"
+                                   VerticalAlignment="Top"
+                                   Margin="0,1,0,0" />
 
                 <StackPanel Grid.Column="1">
 

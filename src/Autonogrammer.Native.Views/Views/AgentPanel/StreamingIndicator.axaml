@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Autonogrammer.Native.Views.AgentPanel.StreamingIndicator"
+             Focusable="False"
+             IsHitTestVisible="False"
+             AutomationProperties.AccessibilityView="Raw">
+
+  <UserControl.Styles>
+    <StyleInclude Source="avares://Autonogrammer.Native.Views/Views/AgentPanel/PanelStyles.axaml" />
+  </UserControl.Styles>
+
+  <!-- Three dots that breathe in sequence while the session streams (Phase 83-03). The control keeps its size whether or not it is
+       active - only the dots' opacity changes - so the header never shifts when streaming starts or stops. The status words of the chip
+       beside it are the static cue; the dots alone carry no meaning. -->
+  <StackPanel x:Name="Dots"
+              Orientation="Horizontal"
+              Spacing="{DynamicResource Autonogrammer.Gap.Xs}"
+              VerticalAlignment="Center"
+              Opacity="0">
+    <Ellipse x:Name="Dot0" Classes="streaming-dot" />
+    <Ellipse x:Name="Dot1" Classes="streaming-dot" />
+    <Ellipse x:Name="Dot2" Classes="streaming-dot" />
+  </StackPanel>
+
+</UserControl>

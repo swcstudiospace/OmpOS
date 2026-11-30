@@ -45,7 +45,7 @@
       <Panel>
 
         <TextBox x:Name="PromptInput"
-                 Classes="composer"
+                 Classes="composer motion-selection"
                  AutomationProperties.Name="Message"
                  AutomationProperties.HelpText="{x:Static panel:AgentPanelViewText.ComposerHint}"
                  ToolTip.Tip="{x:Static panel:AgentPanelViewText.ComposerHint}"

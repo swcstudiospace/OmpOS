@@ -71,27 +71,4 @@
     <Setter Property="FontSize" Value="{DynamicResource Autonogrammer.Font.Size.Mono}" />
   </Style>
 
-  <!-- Loading skeleton: static bars. The view adds skeleton-pulse only while motion is full, never under reduced motion. -->
-  <Style Selector="Border.skeleton">
-    <Setter Property="Background" Value="{DynamicResource Autonogrammer.Color.SurfaceActive}" />
-    <Setter Property="CornerRadius" Value="{DynamicResource Autonogrammer.Radius.Sm}" />
-    <Setter Property="Height" Value="{DynamicResource Autonogrammer.Size.ChipHeight}" />
-    <Setter Property="HorizontalAlignment" Value="Stretch" />
-  </Style>
-  <Style Selector="Border.skeleton.skeleton-pulse">
-    <Style.Animations>
-      <Animation Duration="{DynamicResource Autonogrammer.Motion.Duration.SkeletonPulse}" IterationCount="INFINITE">
-        <KeyFrame Cue="0%">
-          <Setter Property="Opacity" Value="1" />
-        </KeyFrame>
-        <KeyFrame Cue="50%">
-          <Setter Property="Opacity" Value="0.5" />
-        </KeyFrame>
-        <KeyFrame Cue="100%">
-          <Setter Property="Opacity" Value="1" />
-        </KeyFrame>
-      </Animation>
-    </Style.Animations>
-  </Style>
-
 </Styles>
