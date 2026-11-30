@@ -142,14 +142,14 @@
     border-right: 1px solid var(--autonogrammer-border);
     transform: translateX(-100%);
     visibility: hidden;
-    transition: transform var(--autonogrammer-duration) var(--autonogrammer-ease), visibility 0s linear var(--autonogrammer-duration);
+    transition: transform var(--autonogrammer-duration) var(--autonogrammer-ease-out), visibility 0s linear var(--autonogrammer-duration);
   }
 
   .autonogrammer-shell[data-drawer='open'] .autonogrammer-rail {
     transform: none;
     visibility: visible;
     box-shadow: var(--autonogrammer-shadow-popup);
-    transition: transform var(--autonogrammer-duration) var(--autonogrammer-ease), visibility 0s linear 0s;
+    transition: transform var(--autonogrammer-duration) var(--autonogrammer-ease-out), visibility 0s linear 0s;
   }
 
   .autonogrammer-rail .autonogrammer-rail-bar {

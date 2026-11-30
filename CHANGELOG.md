@@ -7,6 +7,23 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+## [0.20.37] - 2026-11-30
+
+### Changed
+
+- Phase 83-04 brings the Web surface to parity with the desktop motion catalogue. The web design tokens in `tokens.css` now
+  carry the full motion family at the desktop values - Fast 100 ms, Normal 200 ms, Slow 320 ms, the skeleton pulse at 1.6 s and
+  the running pulse at 1.2 s, with CubicEaseOut and CubicEaseInOut drawn as their cubic-bezier equivalents and LinearEasing as
+  linear - declared once on `:root`, because motion does not change with the colour variant. The surfaces consume the catalogue
+  as the desktop does: the Kanban card takes the card entry (its hover fill at Fast, transform and opacity at Normal), the agent
+  rail row takes the selection entry, the dialog fades in at Fast and settles from a 0.98 scale over Normal, a streamed block
+  fades in on the stream entry, the Kanban skeleton bars pulse on the SkeletonPulse cycle and the Running status glyph pulses on
+  the RunningPulse cycle, each paired with its word so motion never carries the meaning alone. Every easing is read from the
+  named tokens (the hand-rolled keyword easing in the dispatch strip is gone), the focus ring is never transitioned, and reduced
+  motion - the operating-system query or the Settings choice - zeroes every catalogue duration. Pinned by the extended
+  `CssContractTests`: the motion token values, the reduced-motion zeroes, the focus rule and the token-only timing scan.
+  (SPE-41414)
+
 ## [0.20.36] - 2026-11-30
 
 ### Changed
@@ -769,6 +786,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.33]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.32...v0.20.33
 [0.20.34]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.33...v0.20.34
 [0.20.36]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.35...v0.20.36
+[0.20.37]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.36...v0.20.37
 [0.20.35]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.34...v0.20.35
 [0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
 [0.20.17]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.16...v0.20.17

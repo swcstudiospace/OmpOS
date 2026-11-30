@@ -112,10 +112,20 @@
   --autonogrammer-focus-width: 2px;
   --autonogrammer-focus-offset: 2px;
 
-  /* Motion. data-motion="reduce" and the reduced-motion media query set the durations to zero (see base.css). */
-  --autonogrammer-duration-fast: 120ms;
+  /* Motion (Phase 83-04): the CSS rendering of the desktop motion scale (Autonogrammer.Motion.* in AutonogrammerTokens.axaml,
+     applied through the MotionStyles.axaml catalogue). The values are the desktop values: Fast 100 ms, Normal 200 ms, Slow 320 ms,
+     the skeleton pulse at 1.6 s and the running pulse at 1.2 s; CubicEaseOut and CubicEaseInOut are drawn as their cubic-bezier
+     equivalents and LinearEasing as linear. Motion does not change with the colour variant, so the family is declared once on
+     :root and neither Dark block repeats it. data-motion="reduce" and the reduced-motion media query set the durations to
+     zero (see base.css). */
+  --autonogrammer-duration-fast: 100ms;
   --autonogrammer-duration: 200ms;
-  --autonogrammer-ease: cubic-bezier(0.2, 0, 0, 1);
+  --autonogrammer-duration-slow: 320ms;
+  --autonogrammer-duration-skeleton-pulse: 1.6s;
+  --autonogrammer-duration-running-pulse: 1.2s;
+  --autonogrammer-ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --autonogrammer-ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --autonogrammer-ease-linear: linear;
 
   /* Stacking. */
   --autonogrammer-z-sticky: 20;

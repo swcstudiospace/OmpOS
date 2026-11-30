@@ -34,7 +34,7 @@
   background: var(--autonogrammer-surface-sunken);
   color: var(--autonogrammer-text);
   padding: var(--autonogrammer-gap-8) var(--autonogrammer-gap-12);
-  transition: background-color var(--autonogrammer-duration) ease;
+  transition: background-color var(--autonogrammer-duration) var(--autonogrammer-ease-out);
 }
 
 .autonogrammer-dispatch-cancel {

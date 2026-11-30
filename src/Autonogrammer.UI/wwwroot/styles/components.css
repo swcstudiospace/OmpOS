@@ -20,7 +20,7 @@
   font-weight: var(--autonogrammer-font-weight-medium);
   line-height: var(--autonogrammer-line-height-label);
   text-align: center;
-  transition: background-color var(--autonogrammer-duration-fast) var(--autonogrammer-ease), border-color var(--autonogrammer-duration-fast) var(--autonogrammer-ease);
+  transition: background-color var(--autonogrammer-duration-fast) var(--autonogrammer-ease-out), border-color var(--autonogrammer-duration-fast) var(--autonogrammer-ease-out);
 }
 
 .autonogrammer-btn:hover {
@@ -215,7 +215,7 @@
   font-size: var(--autonogrammer-font-size-body);
   line-height: var(--autonogrammer-line-height-body);
   text-align: left;
-  transition: background-color var(--autonogrammer-duration-fast) var(--autonogrammer-ease);
+  transition: background-color var(--autonogrammer-duration-fast) var(--autonogrammer-ease-out);
 }
 
 .autonogrammer-list-row:hover {
@@ -253,6 +253,9 @@
 
 /* Dialog: a native <dialog> opened with showModal() (focus trap, Escape and inert background come from the platform). */
 .autonogrammer-dialog {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity var(--autonogrammer-duration-fast) var(--autonogrammer-ease-out), transform var(--autonogrammer-duration) var(--autonogrammer-ease-out);
   max-width: min(var(--autonogrammer-content-max), calc(100vw - 2 * var(--autonogrammer-gap-12)));
   max-height: calc(100dvh - 2 * var(--autonogrammer-gap-12));
   padding: 0;
@@ -265,6 +268,16 @@
 
 .autonogrammer-dialog::backdrop {
   background: var(--autonogrammer-scrim);
+}
+
+/* The dialog's entry (Phase 83-04, the desktop motion-dialog entry): it fades in at Fast and settles from a 0.98 scale over
+   Normal, both with EaseOut. The starting style only runs as the dialog opens; the reduced-motion catch-all in base.css
+   collapses the transition, so under reduced motion the dialog simply appears. */
+@starting-style {
+  .autonogrammer-dialog {
+    opacity: 0;
+    transform: scale(0.98);
+  }
 }
 
 .autonogrammer-dialog-header {
@@ -331,7 +344,7 @@
   background: var(--autonogrammer-surface-raised);
   border: 1px solid var(--autonogrammer-border-strong);
   border-radius: var(--autonogrammer-radius-pill);
-  transition: background-color var(--autonogrammer-duration-fast) var(--autonogrammer-ease);
+  transition: background-color var(--autonogrammer-duration-fast) var(--autonogrammer-ease-out);
 }
 
 .autonogrammer-toggle::before {
@@ -343,7 +356,7 @@
   height: 16px;
   background: var(--autonogrammer-border-strong);
   border-radius: var(--autonogrammer-radius-pill);
-  transition: transform var(--autonogrammer-duration-fast) var(--autonogrammer-ease), background-color var(--autonogrammer-duration-fast) var(--autonogrammer-ease);
+  transition: transform var(--autonogrammer-duration-fast) var(--autonogrammer-ease-out), background-color var(--autonogrammer-duration-fast) var(--autonogrammer-ease-out);
 }
 
 .autonogrammer-toggle[aria-checked='true'] {
@@ -380,7 +393,7 @@
   font-size: var(--autonogrammer-font-size-label);
   font-weight: var(--autonogrammer-font-weight-medium);
   line-height: var(--autonogrammer-line-height-label);
-  transition: background-color var(--autonogrammer-duration-fast) var(--autonogrammer-ease);
+  transition: background-color var(--autonogrammer-duration-fast) var(--autonogrammer-ease-out);
 }
 
 .autonogrammer-segment:hover {

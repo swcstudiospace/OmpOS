@@ -80,6 +80,7 @@
   font-size: var(--autonogrammer-font-size-label);
   line-height: var(--autonogrammer-line-height-label);
   text-align: left;
+  transition: background-color var(--autonogrammer-duration-fast) var(--autonogrammer-ease-out);
 }
 
 .autonogrammer-agent-row:hover {

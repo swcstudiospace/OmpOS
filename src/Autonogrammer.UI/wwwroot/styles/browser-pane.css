@@ -6,7 +6,7 @@
 }
 
 .autonogrammer-browser-pane-chrome {
-  transition: inline-size var(--autonogrammer-duration) var(--autonogrammer-ease);
+  transition: inline-size var(--autonogrammer-duration) var(--autonogrammer-ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {

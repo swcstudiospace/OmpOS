@@ -161,6 +161,9 @@ pre {
   :root:not([data-motion='full']) {
     --autonogrammer-duration-fast: 0ms;
     --autonogrammer-duration: 0ms;
+    --autonogrammer-duration-slow: 0ms;
+    --autonogrammer-duration-skeleton-pulse: 0ms;
+    --autonogrammer-duration-running-pulse: 0ms;
     scroll-behavior: auto;
   }
 
@@ -177,6 +180,9 @@ pre {
 :root[data-motion='reduce'] {
   --autonogrammer-duration-fast: 0ms;
   --autonogrammer-duration: 0ms;
+  --autonogrammer-duration-slow: 0ms;
+  --autonogrammer-duration-skeleton-pulse: 0ms;
+  --autonogrammer-duration-running-pulse: 0ms;
   scroll-behavior: auto;
 }
 
