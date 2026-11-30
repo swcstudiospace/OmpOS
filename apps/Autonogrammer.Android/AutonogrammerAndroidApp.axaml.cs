@@ -1,9 +1,9 @@
-using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Markup.Xaml;
 using Autonogrammer.Native;
 using Autonogrammer.Native.Engine;
 using Autonogrammer.Native.Views.Sessions;
 using Autonogrammer.Presentation.AgentPanel;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Markup.Xaml;
 
 namespace Autonogrammer.Android;
 
@@ -25,7 +25,8 @@ public sealed partial class AutonogrammerAndroidApp : Avalonia.Application
     /// Shows the main view once the single-view lifetime is available. The workspace is the app's private files folder, which
     /// is created before the view is built. The view is not rooted in the current directory, which is not an Android folder.
     /// The view is built with the motion preference read from the Android "Remove animations" setting, so the application
-    /// styles can remove the shared transitions.
+    /// styles can remove the shared transitions. The saved theme preference is applied to the application before the view
+    /// is built, so the first frame already carries it; the markup's Light request is only the pre-settings default (OQ-94).
     /// </summary>
     public override void OnFrameworkInitializationCompleted()
     {
@@ -33,6 +34,7 @@ public sealed partial class AutonogrammerAndroidApp : Avalonia.Application
         {
             var workspaceRoot = Environment.GetFolderPath(Environment.SpecialFolder.Personal);
             Directory.CreateDirectory(workspaceRoot);
+            RequestedThemeVariant = AndroidTheme.VariantOf(AndroidTheme.Read(workspaceRoot));
             var motion = AndroidMotion.Read();
             _panel = UnconnectedAgentPanel.Create(new UnconnectedToolApprovalBridge(), workspaceRoot, motion);
             singleView.MainView = new MainView(_panel, workspaceRoot, motion);
