@@ -7,6 +7,19 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+## [0.20.38] - 2026-11-30
+
+### Changed
+
+- Phase 83-05 closes Phase 83. The Android head now honours the saved theme preference: before the shared main view is
+  built, the application applies the variant of the `theme` member of the settings file (`system` follows the platform,
+  Light remains the default when no usable value is saved, OQ-94), read by the new `AndroidTheme` reader in the same shape
+  as the head's existing motion reader. The Android application markup still requests Light before any setting is read, as
+  the desktop markup does. The phase's verification record and UAT record are written in
+  `.planning/phases/83-muse-grade-ui-motion-and-polish/83-VERIFICATION.md` and `83-UAT.md`: the full Linux gate, the
+  hard-coded-literal scan, the accessibility pass (contrast in both variants, focus visibility, reduced-motion
+  absoluteness) and the 60fps/degrade note, with SOTA-83-1..8 traced to their evidence. (SPE-41415)
+
 ## [0.20.37] - 2026-11-30
 
 ### Changed
@@ -786,6 +799,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.33]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.32...v0.20.33
 [0.20.34]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.33...v0.20.34
 [0.20.36]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.35...v0.20.36
+[0.20.38]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.37...v0.20.38
 [0.20.37]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.36...v0.20.37
 [0.20.35]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.34...v0.20.35
 [0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
