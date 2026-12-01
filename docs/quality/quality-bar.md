@@ -215,7 +215,7 @@ One row per SUP id. Full text of each decision is the SUP row in `docs/open-ques
 | SUP-148 | skip | `Assert.Skip` | `tests/Autonogrammer.Harness.AgentLoop.Tests/Sessions/AgentSessionRegistryTests.cs` | kept | Environment precondition (tool, OS or privilege). |
 | SUP-149 | skip | `Assert.Skip` | `tests/Autonogrammer.Harness.AgentLoop.Tests/Steering/FileSteeringChannelTests.cs` | kept | Environment precondition (tool, OS or privilege). |
 | SUP-150 | skip | `Assert.Skip` | `tests/Autonogrammer.Harness.Providers.Tests/ProviderRegistryTests.cs` | kept | Environment precondition (tool, OS or privilege). |
-| SUP-151 | skip | `Assert.Skip` | `tests/Autonogrammer.Harness.Rpc.Tests/OmpVersionProbeOutputCapTests.cs` | kept | Environment precondition (tool, OS or privilege). |
+| SUP-151 | skip | `Assert.Skip` | `tests/Autonogrammer.Harness.Rpc.Tests/OmpVersionProbeOutputCapTests.cs` | fixed | Removed: the file was deleted in the Phase 85 probe dedup (Rpc now uses the launcher probe); the open-questions row was removed with it. |
 | SUP-152 | skip | `Assert.Skip` | `tests/Autonogrammer.Native.Tests/AgentLoop/EngineProcessTests.cs` | kept | Environment precondition (tool, OS or privilege). |
 | SUP-153 | skip | `Assert.SkipUnless` | `tests/Autonogrammer.Sandbox.Tests/ProcessRunnerCancelDuringSpawnRegressionTests.cs` | kept | Environment precondition (tool, OS or privilege). |
 | SUP-154 | skip | `Assert.SkipUnless` | `tests/Autonogrammer.Sandbox.Tests/ProcessRunnerCancelDuringSpawnRegressionTests.cs` | kept | Environment precondition (tool, OS or privilege). |
