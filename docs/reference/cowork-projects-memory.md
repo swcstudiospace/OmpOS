@@ -101,7 +101,7 @@ The following is the intended durable PostgreSQL contract, subject to the phase 
 
 **Operational limits:** Keys used before schema expansion have no durable history. Mixed old and new writers cannot guarantee deduplication; rollout and application rollback require the quiescence gates in the [data-plane runbook](../runbooks/data-plane.md#durable-cowork-memory-rollout-and-retention-gates). Destructive rollback drops replay and tombstone history; reapplying the schema cannot recover it. That runbook specifies scheduled bounded cleanup even for idle tenants, lag monitoring, roles, separate owner approval and backup/restore safeguards. None of those operations is authorized by this phase.
 
-**Integration hold:** The parent keeps partially executed 75-12 stopped until all 74.1 plans and phase verification pass, then owns dependency sequencing and acceptance. Injected PostgreSQL tests in 74.1 do not prove enabled-production registration. The later 75-12 check must use actual enabled-production composition, without in-memory fallback, and two independent API hosts on a freshly migrated run-owned schema: same account/key/payload replays across restart with one underlying row, changed payload conflicts, and another account is isolated. Its project ownership, cap, restart, deletion-race and no-fallback checks and the 74.1 HTTP suite must also run. This reference does not mark 75-12 complete.
+**Integration hold:** Released by the owner 2026-12-01 after 74.1 verification (plan-03 review recorded) and the 75-11 starter shipment; R-22 sequencing (R-20 verification first, then 75-11 re-running the 74.1 HTTP checks) is satisfied by this lane's runs. Injected PostgreSQL tests in 74.1 do not prove enabled-production registration. The later 75-12 check must use actual enabled-production composition, without in-memory fallback, and two independent API hosts on a freshly migrated run-owned schema: same account/key/payload replays across restart with one underlying row, changed payload conflicts, and another account is isolated. Its project ownership, cap, restart, deletion-race and no-fallback checks and the 74.1 HTTP suite must also run. This reference does not mark 75-12 complete.
 
 **Store impls:** InMemory, Http (desktop), Postgres (GIN tsquery).
 
@@ -123,13 +123,9 @@ Target `session` (Cowork or Code) + preset + approvalMode + optional project/fol
 
 **Skip refuse:** unless FilesystemIsolated.
 
-**Starter:** Cowork → `CoworkSessionHost`; Code keeps `HeadAutomationSessions`.
+**Starter:** Cowork → `CoworkSessionHost` via `ScheduledCoworkSessionStarter` (shipped 2026-12-01, R-22): creates the session, records project link, trusted folders and memory mode (`MemoryOff` false, the interactive default) in session metadata, opens it and sends the scheduled prompt as the first turn. Approval is gated by the scheduler runner before the starter runs (Manual/Auto wait and are cancelled unattended; Skip requires filesystem isolation); the engine default model applies. A start that fails after creation closes the partial session; a run that never starts leaves no turn behind. Signed-out: refused, no session created. Code keeps `HeadAutomationSessions` and never sees Cowork sessions.
 
-**Awake only:** scheduler runs while desktop open. Device-off deferred.
-
-**Degraded:** `ScheduleLate`, `ScheduleSkippedTooOld`, `WaitingForApproval`, `ApprovalTimedOut`, `SkipRefusedNoIsolation`.
-
-**Tests:** SessionTargetTests, MissedRunTests (manual TimeProvider), UnattendedApprovalTests, ScheduledCoworkSessionStarterTests.
+**Tests:** SessionTargetTests, MissedRunTests (manual TimeProvider), UnattendedApprovalTests, ScheduledCoworkSessionStarterTests (6/6, 2026-12-01).
 
 ## Surfaces and web (AG-75-10, D-28,29)
 

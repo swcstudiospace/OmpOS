@@ -683,6 +683,9 @@ internal sealed class AgentHead : IAsyncDisposable
             // A local automation starts its run in a session of this head, through the panel's own models.
             // Supplied services stay borrowed through registration; only the returned head owns them.
             services?.Automations.Attach(new HeadAutomationSessions(host, dispatch));
+            // A scheduled Cowork run starts a project-aware session on the Cowork host. The host exists by now;
+            // when nobody is signed in the starter refuses the run instead of opening a session.
+            services?.Automations.AttachSessionStarters([new ScheduledCoworkSessionStarter(() => cowork.Sessions)]);
             loading = panel.BeginInitialising();
             retainedBrowser = browser.Retain();
             var head = CompleteHead(host, catalog, panel, board, settings, cowork, loading, retainedBrowser, computer, options, dispatch, selectMostRecent, detailsInterval, services);
