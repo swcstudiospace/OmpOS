@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Autonogrammer.Native.Views.Spaces"
+             x:Class="Autonogrammer.Native.Views.Spaces.SpaceSwitcherView"
+             Padding="0">
+
+  <UserControl.Styles>
+    <StyleInclude Source="avares://Autonogrammer.Native.Views/Views/AgentPanel/PanelStyles.axaml" />
+
+    <!-- One row per Space: a button stretched to the switcher width, its content left-aligned. Keyboard focus is the
+         global Button:focus-visible ring (Themes/AutonogrammerControls.axaml), which this style does not override. -->
+    <Style Selector="Button.space-row">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="MinHeight" Value="{DynamicResource Autonogrammer.Size.ControlHeight}" />
+    </Style>
+    <!-- The active Space: the Selected fill and an accent border, with a heavier label. The Selected class is also the
+         programmatic mark, so selection is never carried by colour alone. -->
+    <Style Selector="Button.space-row.Selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource Autonogrammer.Color.Selected}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Autonogrammer.Color.AccentPurple}" />
+    </Style>
+    <Style Selector="Button.space-row.Selected TextBlock.space-name">
+      <Setter Property="FontWeight" Value="{DynamicResource Autonogrammer.Font.Weight.Semibold}" />
+    </Style>
+  </UserControl.Styles>
+
+  <StackPanel Spacing="{DynamicResource Autonogrammer.Gap.Sm}">
+    <StackPanel x:Name="SpaceRows"
+                Spacing="{DynamicResource Autonogrammer.Gap.Xs}"
+                AutomationProperties.Name="Spaces" />
+
+    <!-- The empty state: plain words and the one action that creates the first Space. -->
+    <StackPanel x:Name="EmptyPanel"
+                Spacing="{DynamicResource Autonogrammer.Gap.Sm}"
+                IsVisible="False">
+      <TextBlock x:Name="EmptyText"
+                 Text="No spaces yet"
+                 Classes="muted"
+                 TextWrapping="Wrap"
+                 AutomationProperties.Name="No spaces yet" />
+      <Button x:Name="CreateSpaceButton"
+              Classes="primary"
+              Focusable="True"
+              HorizontalAlignment="Left"
+              Content="Create space"
+              AutomationProperties.Name="Create space" />
+    </StackPanel>
+  </StackPanel>
+
+</UserControl>

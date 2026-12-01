@@ -96,6 +96,17 @@ public sealed class ThemeContrastTests
         [FocusRing] = RoleUse.NonText,
         [BorderStrong] = RoleUse.NonText,
         [Border] = RoleUse.Decorative,
+        // The avatar disc fills (Phase 87): the colour identifies the subject while the initials on the disc carry the
+        // identity, so the fills enter no product here. Their one drawn pair, AccentPurpleOn over each fill, is checked
+        // at 4.5:1 in both variants by AvatarViewTests.
+        ["Autonogrammer.Color.Avatar.Purple"] = RoleUse.Decorative,
+        ["Autonogrammer.Color.Avatar.Teal"] = RoleUse.Decorative,
+        ["Autonogrammer.Color.Avatar.Amber"] = RoleUse.Decorative,
+        ["Autonogrammer.Color.Avatar.Rose"] = RoleUse.Decorative,
+        ["Autonogrammer.Color.Avatar.Green"] = RoleUse.Decorative,
+        ["Autonogrammer.Color.Avatar.Blue"] = RoleUse.Decorative,
+        ["Autonogrammer.Color.Avatar.Orange"] = RoleUse.Decorative,
+        ["Autonogrammer.Color.Avatar.Slate"] = RoleUse.Decorative,
     };
 
     private static readonly string[] TextForegrounds = RolesWith(RoleUse.Text);

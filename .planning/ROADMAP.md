@@ -1596,3 +1596,10 @@ Planned 2026-11-23. Phases 79 and 80 executed and verified 2026-11-24 (80 passed
 | 83. ACP/RPC boundary and remote parity | TBD | Planned; depends on Phases 80, 82 |
 | 84. SOTA quality and cutover gate | 84-01-PLAN.md | Complete (flip landed 2026-11-26; RPC default, ACP rollback) |
 | 85. Supervision and observability (follow-up) | 85-01-PLAN.md | Complete 2026-12-01 (see 85-SUMMARY.md); CI on PR |
+
+## v0.18.0 Spaces, Avatars and Muse-clean UI (planned 2026-12-01, HITL settled)
+
+- [x] **Phase 86: Spaces data and model** - Space wraps WorkspaceSet; unique trimmed names per user; versioned SpaceStore. (SPE-42593)
+- [x] **Phase 87: Unified Avatars and customisation** - AvatarSpec/Palette + Native AvatarView for User/Agent/Space; presets only, no uploads. (SPE-42594)
+- [x] **Phase 88: Muse-clean Cursor-logic UI** - SpaceListModel, Native SpaceSwitcherView, Web Avatar/SpaceSwitcher; Shell A calm + palette. (SPE-42595)
+- [x] **Phase 89: SOTA quality verification and merge** - Gates green, CHANGELOG/version, PR to main Greptile skipped. (SPE-42596)

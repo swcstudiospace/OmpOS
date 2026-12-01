@@ -24,6 +24,18 @@
       <SolidColorBrush x:Key="Autonogrammer.Color.TextSecondary">#55555a</SolidColorBrush>
       <SolidColorBrush x:Key="Autonogrammer.Color.AccentPurple">#6d28d9</SolidColorBrush>
       <SolidColorBrush x:Key="Autonogrammer.Color.AccentPurpleOn">#ffffff</SolidColorBrush>
+
+      <!-- Avatar disc colours (Phase 87): the eight stable colour keys of the unified avatar. Each is a deep shade that the
+           AccentPurpleOn text colour (white in this variant) reads on at 4.5:1 or better; the Dark variant pairs its light
+           shades with the same role (near-black there). The initials, not the colour, carry the identity. -->
+      <SolidColorBrush x:Key="Autonogrammer.Color.Avatar.Purple">#6d28d9</SolidColorBrush>
+      <SolidColorBrush x:Key="Autonogrammer.Color.Avatar.Teal">#0f766e</SolidColorBrush>
+      <SolidColorBrush x:Key="Autonogrammer.Color.Avatar.Amber">#b45309</SolidColorBrush>
+      <SolidColorBrush x:Key="Autonogrammer.Color.Avatar.Rose">#be123c</SolidColorBrush>
+      <SolidColorBrush x:Key="Autonogrammer.Color.Avatar.Green">#166534</SolidColorBrush>
+      <SolidColorBrush x:Key="Autonogrammer.Color.Avatar.Blue">#1d4ed8</SolidColorBrush>
+      <SolidColorBrush x:Key="Autonogrammer.Color.Avatar.Orange">#c2410c</SolidColorBrush>
+      <SolidColorBrush x:Key="Autonogrammer.Color.Avatar.Slate">#475569</SolidColorBrush>
       <SolidColorBrush x:Key="Autonogrammer.Color.FocusRing">#5b21b6</SolidColorBrush>
       <SolidColorBrush x:Key="Autonogrammer.Color.StatusSuccess">#166534</SolidColorBrush>
       <SolidColorBrush x:Key="Autonogrammer.Color.StatusWarning">#92400e</SolidColorBrush>
@@ -446,6 +458,17 @@
       <SolidColorBrush x:Key="Autonogrammer.Color.TextSecondary">#a3a3a3</SolidColorBrush>
       <SolidColorBrush x:Key="Autonogrammer.Color.AccentPurple">#a78bfa</SolidColorBrush>
       <SolidColorBrush x:Key="Autonogrammer.Color.AccentPurpleOn">#141414</SolidColorBrush>
+
+      <!-- Avatar disc colours (Phase 87): light shades that the AccentPurpleOn text colour (near-black in this variant)
+           reads on at 4.5:1 or better. The initials, not the colour, carry the identity. -->
+      <SolidColorBrush x:Key="Autonogrammer.Color.Avatar.Purple">#a78bfa</SolidColorBrush>
+      <SolidColorBrush x:Key="Autonogrammer.Color.Avatar.Teal">#2dd4bf</SolidColorBrush>
+      <SolidColorBrush x:Key="Autonogrammer.Color.Avatar.Amber">#fbbf24</SolidColorBrush>
+      <SolidColorBrush x:Key="Autonogrammer.Color.Avatar.Rose">#fda4af</SolidColorBrush>
+      <SolidColorBrush x:Key="Autonogrammer.Color.Avatar.Green">#4ade80</SolidColorBrush>
+      <SolidColorBrush x:Key="Autonogrammer.Color.Avatar.Blue">#93c5fd</SolidColorBrush>
+      <SolidColorBrush x:Key="Autonogrammer.Color.Avatar.Orange">#fdba74</SolidColorBrush>
+      <SolidColorBrush x:Key="Autonogrammer.Color.Avatar.Slate">#cbd5e1</SolidColorBrush>
       <SolidColorBrush x:Key="Autonogrammer.Color.FocusRing">#c4b5fd</SolidColorBrush>
       <SolidColorBrush x:Key="Autonogrammer.Color.StatusSuccess">#4ade80</SolidColorBrush>
       <SolidColorBrush x:Key="Autonogrammer.Color.StatusWarning">#fbbf24</SolidColorBrush>

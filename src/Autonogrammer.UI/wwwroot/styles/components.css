@@ -406,3 +406,83 @@
   box-shadow: var(--autonogrammer-shadow-card), 0 0 0 1px var(--autonogrammer-tint-border);
   color: var(--autonogrammer-accent);
 }
+
+/* Avatars and the Space switcher: a colour-keyed disc (data-color) and a listbox of Spaces. Colours come from tokens only. */
+.autonogrammer-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--autonogrammer-control-height);
+  height: var(--autonogrammer-control-height);
+  background: var(--autonogrammer-tint-strong);
+  border: 1px solid var(--autonogrammer-tint-border);
+  border-radius: var(--autonogrammer-radius-pill);
+  color: var(--autonogrammer-accent);
+  font-size: var(--autonogrammer-font-size-small);
+  font-weight: var(--autonogrammer-font-weight-semibold);
+  line-height: var(--autonogrammer-line-height-small);
+}
+
+.autonogrammer-space-switcher [role='listbox'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--autonogrammer-gap-2);
+}
+
+.autonogrammer-space-option {
+  display: flex;
+  align-items: center;
+  gap: var(--autonogrammer-gap-8);
+  min-height: var(--autonogrammer-control-height);
+  padding: var(--autonogrammer-gap-4) var(--autonogrammer-gap-8);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--autonogrammer-radius-6);
+  color: var(--autonogrammer-text);
+  font-size: var(--autonogrammer-font-size-label);
+  line-height: var(--autonogrammer-line-height-label);
+  text-align: left;
+}
+
+.autonogrammer-space-option:hover {
+  background: var(--autonogrammer-hover);
+}
+
+.autonogrammer-space-option[aria-selected='true'] {
+  background: var(--autonogrammer-selected);
+  border-color: var(--autonogrammer-border);
+}
+
+.autonogrammer-space-name {
+  font-weight: var(--autonogrammer-font-weight-medium);
+}
+
+.autonogrammer-space-workspace {
+  color: var(--autonogrammer-text-secondary);
+  font-size: var(--autonogrammer-font-size-small);
+  line-height: var(--autonogrammer-line-height-small);
+}
+
+.autonogrammer-space-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--autonogrammer-gap-8);
+  color: var(--autonogrammer-text-secondary);
+  font-size: var(--autonogrammer-font-size-label);
+  line-height: var(--autonogrammer-line-height-label);
+}
+
+.autonogrammer-space-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--autonogrammer-gap-8);
+}
+
+.autonogrammer-space-skeleton-bar {
+  display: block;
+  min-height: var(--autonogrammer-control-height);
+  background: var(--autonogrammer-hover);
+  border-radius: var(--autonogrammer-radius-6);
+}
