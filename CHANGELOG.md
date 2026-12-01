@@ -14,6 +14,8 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 - Artifact grant store hardens the 71-07 contract (R-14 increment, 2026-12-01): origin requests and change notes round-trip through create/update, grants upsert/replace/delete per key and survive reopen, cross-account isolation holds, and session-scope grants are refused at both stores. Rollout gate and DNS/proof work remain open.
 
+- Browser navigation boundary ships the owner-chosen D-12 BlockList (R-17, descopes D-13 Strict, 2026-12-01): Chromium connections block file/chrome-extension/devtools/view-source/javascript/data/blob top-level schemes independently of NavigationGate (verified on headless Chrome 153); Strict Allowlist stays descoped as mutually exclusive in the pinned API.
+
 ## [0.20.39] - 2026-12-01
 
 ### Changed
