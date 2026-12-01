@@ -154,9 +154,11 @@ jobs:
           dotnet test Autonogrammer.Linux.slnf -c Release --no-build --max-parallel-test-modules 2 --report-trx --coverlet --coverlet-output-format cobertura --results-directory TestResults -- --filter-not-trait "Category=Live"
       - name: Coverage floor (per-assembly line coverage must meet scripts/ci/coverage-floors.txt)
         run: |
-          report="$(find . -maxdepth 2 -name 'coverage.cobertura.xml' -print -quit)"
-          [ -n "$report" ] || { echo "::error::no coverage.cobertura.xml found; the coverlet step produced no report" >&2; exit 2; }
-          python3 scripts/ci/check-coverage.py --cobertura "$report" --floors scripts/ci/coverage-floors.txt --report
+          mapfile -t reports < <(find TestResults -name 'coverage.cobertura.*.xml' | sort)
+          [ ${#reports[@]} -gt 0 ] || { echo "::error::no coverage.cobertura.*.xml found under TestResults; the coverlet step produced no reports" >&2; exit 2; }
+          flags=()
+          for report in "${reports[@]}"; do flags+=(--cobertura "$report"); done
+          python3 scripts/ci/check-coverage.py "${flags[@]}" --floors scripts/ci/coverage-floors.txt --report
       - name: Stop test services
         if: always()
         run: |

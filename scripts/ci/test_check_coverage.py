@@ -52,6 +52,24 @@ class CheckCoverageTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("Autonogrammer.Harness.Rpc", out)
 
+    def test_lines_covered_in_any_file_count_as_covered(self):
+        other = COVERAGE.replace('hits="1"', 'hits="0"', 1)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            first = root / "a.xml"
+            first.write_text(COVERAGE, encoding="utf-8")
+            second = root / "b.xml"
+            second.write_text(other, encoding="utf-8")
+            floors = root / "floors.txt"
+            floors.write_text("Autonogrammer.Harness.Rpc 50\n", encoding="utf-8")
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = check_coverage.main(
+                    ["--cobertura", str(first), "--cobertura", str(second), "--floors", str(floors), "--report"]
+                )
+            self.assertEqual(code, 0)
+            self.assertIn("Autonogrammer.Harness.Rpc", out.getvalue())
+
     def test_breach_fails_with_the_assembly_name(self):
         code, _, err = self.run_gate(COVERAGE, "Autonogrammer.Harness.Rpc 51\n")
 

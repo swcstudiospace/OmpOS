@@ -30,25 +30,31 @@ def load_floors(path):
     return floors
 
 
-def load_levels(path):
-    levels = {}
-    root = ET.parse(path).getroot()
-    for package in root.iter("package"):
-        name = package.get("name", "")
-        covered = total = 0
-        for cls in package.iter("class"):
-            for line in cls.iter("line"):
-                total += 1
-                if int(line.get("hits", "0")) > 0:
-                    covered += 1
-        if total:
-            levels[name] = 100.0 * covered / total
-    return levels
+def load_levels(paths):
+    hits = {}
+    for path in paths:
+        root = ET.parse(path).getroot()
+        for package in root.iter("package"):
+            for cls in package.iter("class"):
+                filename = cls.get("filename", "")
+                for line in cls.iter("line"):
+                    key = (package.get("name", ""), filename, line.get("number", ""))
+                    if int(line.get("hits", "0")) > 0:
+                        hits[key] = True
+                    else:
+                        hits.setdefault(key, False)
+    totals = {}
+    covered = {}
+    for (name, _, _), hit in hits.items():
+        totals[name] = totals.get(name, 0) + 1
+        if hit:
+            covered[name] = covered.get(name, 0) + 1
+    return {name: 100.0 * covered.get(name, 0) / total for name, total in totals.items() if total}
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Enforce per-assembly coverage floors.")
-    parser.add_argument("--cobertura", required=True)
+    parser.add_argument("--cobertura", required=True, action="append", help="Cobertura XML report; repeat for each test project. Lines covered in any file count as covered.")
     parser.add_argument("--floors", required=True)
     parser.add_argument("--report", action="store_true")
     args = parser.parse_args(argv)
@@ -61,7 +67,7 @@ def main(argv=None):
     try:
         levels = load_levels(args.cobertura)
     except (OSError, ET.ParseError) as error:
-        print(f"check-coverage: cannot read {args.cobertura}: {error}", file=sys.stderr)
+        print(f"check-coverage: cannot read {','.join(args.cobertura)}: {error}", file=sys.stderr)
         return 2
 
     failures = []
