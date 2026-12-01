@@ -7,6 +7,16 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMAP.md`). They overlapped in time, and only 0.9.1 was closed formally: the date of each other version is the day of its last recorded work or audit. Phase numbers refer to that roadmap.
 
 ## [Unreleased]
+
+## [0.20.39] - 2026-12-01
+
+### Changed
+
+- Phase 85 closes the supervision and desktop observability slice (SOTA-80-1..6). The RPC session supervisor, desktop
+  observability, coverage gate, contract versions and unified probe land with the Rpc->OmpLauncher lock refresh; the
+  stale SUP-151 skip-marker row for the deleted probe file is removed from the ledger (quality-bar flipped to fixed)
+  and `sbom.spdx.json` is regenerated, so the repository checks pass at the merge head.
+
 ## [0.20.38] - 2026-11-30
 
 ### Changed
@@ -800,6 +810,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.34]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.33...v0.20.34
 [0.20.36]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.35...v0.20.36
 [0.20.38]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.37...v0.20.38
+[0.20.39]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.38...v0.20.39
 [0.20.37]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.36...v0.20.37
 [0.20.35]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.34...v0.20.35
 [0.20.24]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.23...v0.20.24
