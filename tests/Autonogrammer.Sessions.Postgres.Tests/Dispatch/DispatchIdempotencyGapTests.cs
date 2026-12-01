@@ -151,6 +151,24 @@ public sealed class DispatchIdempotencyGapTests(PostgresServerFixture server) : 
         }
     }
 
+    /// <summary>An ambiguous legacy row never replays: same-key enqueue reports reuse even with a matching fingerprint, and replay returns no original.</summary>
+    [Fact]
+    public async Task LegacyAmbiguousRowFailsClosed()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var store = await CreateStoreAsync(TimeProvider.System, ct).ConfigureAwait(true);
+        await store.CreateDeviceAsync(Device(), ct).ConfigureAwait(true);
+        var now = DateTimeOffset.UtcNow;
+        await InsertLegacyRowAsync(_schemas[^1], "legacy-1", now, ct).ConfigureAwait(true);
+
+        // Same key and same fingerprint: occupied but unprovable, so reuse — never a replay of the legacy command.
+        (await store.EnqueueAsync(Command("cmd-new", "legacy-1", "fp", now), ct).ConfigureAwait(true)).Status.ShouldBe(DispatchEnqueueStatus.IdempotencyKeyReused);
+        (await store.ReplayAsync(Command("cmd-new", "legacy-1", "fp", now), ct).ConfigureAwait(true))!.Status.ShouldBe(DispatchEnqueueStatus.IdempotencyKeyReused);
+
+        // A different fingerprint is likewise a conflict, not a new acceptance.
+        (await store.EnqueueAsync(Command("cmd-other", "legacy-1", "other", now), ct).ConfigureAwait(true)).Status.ShouldBe(DispatchEnqueueStatus.IdempotencyKeyReused);
+    }
+
     /// <summary>Two store instances over one schema serialize concurrent equal-key inserts: one accepted, one replay of it.</summary>
     [Fact]
     public async Task ConcurrentSameKeyEnqueuesExactlyOneOriginal()

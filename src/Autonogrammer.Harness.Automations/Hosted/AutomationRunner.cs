@@ -72,6 +72,19 @@ public sealed class AutomationRunner : IAsyncDisposable
     /// <returns>True when a target is registered.</returns>
     public bool HasTarget(AutomationTargetKind kind) => _targets.ContainsKey(kind);
 
+    /// <summary>Registers a session starter after construction. The desktop attaches the Cowork starter once its host exists; at most one starter per surface. Call before the scheduler starts runs.</summary>
+    /// <param name="starter">The starter.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="starter"/> is null.</exception>
+    /// <exception cref="ArgumentException">A starter for the surface is already registered.</exception>
+    public void RegisterSessionStarter(IScheduledSessionStarter starter)
+    {
+        ArgumentNullException.ThrowIfNull(starter);
+        if (!_starters.TryAdd(starter.Surface, starter))
+        {
+            throw new ArgumentException($"More than one session starter has the surface '{starter.Surface}'.", nameof(starter));
+        }
+    }
+
     /// <summary>Asks for a run. The run is admitted or refused at once; an admitted run continues in the background.</summary>
     /// <param name="automation">The automation to run. It need not be enabled: the caller decides whether a trigger may start it.</param>
     /// <param name="trigger">What started the run.</param>

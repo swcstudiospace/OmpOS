@@ -96,8 +96,41 @@ GOOD_CONTENT = {
 }
 
 
+def make_tar(files=None):
+    if files is None:
+        files = {"image/manifest.json": b'{"image":"test"}', "image/layer.tar": payload(20000)}
+    buffer = io.BytesIO()
+    with tarfile.open(fileobj=buffer, mode="w") as archive:
+        for name, data in files.items():
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            archive.addfile(info, io.BytesIO(data))
+    return buffer.getvalue()
+
+
+GOOD_TAR = make_tar()
+GOOD_SPDX = b'{"spdxVersion": "SPDX-2.3", "packages": []}'
+
+IMAGE_TARS = ("autonogrammer-agent-worker", "autonogrammer-api")
+
+
 def name_for(suffix, version=VERSION):
     return f"Autonogrammer-{version}-{suffix}"
+
+
+def image_name_for(image, version=VERSION):
+    return f"{image}-v{version}.tar"
+
+
+def spdx_name_for(version=VERSION):
+    return f"autonogrammer-v{version}.spdx.json"
+
+
+def all_names(version=VERSION):
+    names = [name_for(suffix, version) for suffix in GOOD_CONTENT]
+    names += [image_name_for(image, version) for image in IMAGE_TARS]
+    names.append(spdx_name_for(version))
+    return sorted(names)
 
 
 class Case(unittest.TestCase):
@@ -116,6 +149,10 @@ class Case(unittest.TestCase):
             if only is not None and not any(suffix.startswith(rid) for rid in only):
                 continue
             self.put(name_for(suffix, version), overrides.get(suffix, data))
+        if only is None:
+            for image in IMAGE_TARS:
+                self.put(image_name_for(image, version), overrides.get(image, GOOD_TAR))
+            self.put(spdx_name_for(version), overrides.get("spdx", GOOD_SPDX))
 
     def run_main(self, *extra, version=VERSION, platform=None):
         argv = ["--dir", self.dir, "--version", version]
@@ -147,7 +184,7 @@ class PresenceTests(Case):
         code, out = self.run_main()
         self.assertEqual(code, 0, out)
         self.assertEqual(self.errors(out), [])
-        self.assertIn("6 files verified for version 0.20.0", out)
+        self.assertIn("9 files verified for version 0.20.0", out)
         for suffix in GOOD_CONTENT:
             self.assertIn(name_for(suffix), out)
 
@@ -196,6 +233,7 @@ class PresenceTests(Case):
     def test_sums_file_and_dotfiles_are_ignored(self):
         self.populate()
         self.put("SHA256SUMS-desktop", b"stale\n")
+        self.put("SHA256SUMS-images", b"stale\n")
         self.put(".DS_Store", b"x")
         code, out = self.run_main()
         self.assertEqual(code, 0, out)
@@ -243,7 +281,7 @@ class MagicTests(Case):
         self.populate()
         problems, rows = vda.verify(self.dir, VERSION, "all")
         self.assertEqual(problems, [])
-        self.assertEqual(len(rows), 6)
+        self.assertEqual(len(rows), 9)
 
     def test_dmg_smaller_than_trailer_is_bad(self):
         self.assert_bad("osx-arm64.dmg", b"koly", "smaller than the 512-byte UDIF trailer")
@@ -373,14 +411,14 @@ class PlatformTests(Case):
                 self.assertIn("2 files verified", out)
                 code, out = self.run_main()  # the same directory is incomplete for "all"
                 self.assertEqual(code, 1)
-                self.assertEqual(len(self.errors(out)), 4)
+                self.assertEqual(len(self.errors(out)), 7)
 
     def test_platform_filter_flags_other_rids_files_as_unexpected(self):
         self.populate()
         code, out = self.run_main(platform="linux-x64")
         self.assertEqual(code, 1)
         errors = self.errors(out)
-        self.assertEqual(len(errors), 4, out)
+        self.assertEqual(len(errors), 7, out)
         self.assertTrue(all("unexpected file" in line for line in errors))
 
     def test_same_version_file_of_another_platform_is_unexpected_not_a_version_clash(self):
@@ -408,6 +446,74 @@ class PlatformTests(Case):
         self.assertEqual(len(self.errors(out)), 2, out)
 
 
+class AllPlatformTests(Case):
+    def test_all_expects_desktop_images_and_spdx(self):
+        self.populate()
+        code, out = self.run_main(platform="all")
+        self.assertEqual(code, 0, out)
+        self.assertIn("9 files verified", out)
+        for image in IMAGE_TARS:
+            self.assertIn(image_name_for(image), out)
+        self.assertIn(spdx_name_for(), out)
+
+    def test_desktop_platform_excludes_images_and_spdx(self):
+        self.populate(only=["linux-x64", "win-x64", "osx-arm64"])
+        code, out = self.run_main(platform="desktop")
+        self.assertEqual(code, 0, out)
+        self.assertIn("6 files verified", out)
+        for image in IMAGE_TARS:
+            self.assertNotIn(image_name_for(image), out)
+        self.assertNotIn(spdx_name_for(), out)
+
+    def test_all_flags_a_missing_image_tar(self):
+        self.populate()
+        os.remove(os.path.join(self.dir, image_name_for("autonogrammer-api")))
+        code, out = self.run_main(platform="all")
+        self.assertEqual(code, 1)
+        self.assertEqual(self.errors(out), [f"::error::verify_desktop_assets: missing {image_name_for('autonogrammer-api')} in {self.dir}"])
+
+    def test_all_flags_a_broken_image_tar(self):
+        self.populate(overrides={"autonogrammer-api": b"not a tar"})
+        code, out = self.run_main(platform="all")
+        self.assertEqual(code, 1)
+        errors = self.errors(out)
+        self.assertEqual(len(errors), 1, out)
+        self.assertIn(image_name_for("autonogrammer-api"), errors[0])
+
+    def test_all_flags_a_non_json_spdx(self):
+        self.populate(overrides={"spdx": b"not json"})
+        code, out = self.run_main(platform="all")
+        self.assertEqual(code, 1)
+        errors = self.errors(out)
+        self.assertEqual(len(errors), 1, out)
+        self.assertIn(spdx_name_for(), errors[0])
+
+    def test_all_flags_a_spdx_without_version(self):
+        self.populate(overrides={"spdx": b'{"packages": []}'})
+        code, out = self.run_main(platform="all")
+        self.assertEqual(code, 1)
+        errors = self.errors(out)
+        self.assertEqual(len(errors), 1, out)
+        self.assertIn("spdxVersion", errors[0])
+
+    def test_wrong_version_image_tar_is_a_version_clash(self):
+        self.populate()
+        os.rename(os.path.join(self.dir, image_name_for("autonogrammer-api")), os.path.join(self.dir, image_name_for("autonogrammer-api", "0.19.0")))
+        code, out = self.run_main(platform="all")
+        self.assertEqual(code, 1)
+        errors = self.errors(out)
+        self.assertEqual(len(errors), 2, out)
+        self.assertTrue(any("carries version 0.19.0" in line for line in errors))
+        self.assertTrue(any("missing " + image_name_for("autonogrammer-api") in line for line in errors))
+
+    def test_per_rid_runs_ignore_both_sums_files(self):
+        self.populate(only=["linux-x64"])
+        self.put("SHA256SUMS-desktop", b"stale\n")
+        self.put("SHA256SUMS-images", b"stale\n")
+        code, out = self.run_main(platform="linux-x64")
+        self.assertEqual(code, 0, out)
+
+
 class SumsTests(Case):
     def sums_path(self):
         return os.path.join(self.dir, "SHA256SUMS-desktop")
@@ -418,7 +524,7 @@ class SumsTests(Case):
         self.assertEqual(code, 0, out)
         with open(self.sums_path(), "rb") as handle:
             lines = handle.read().decode().splitlines()
-        names = sorted(name_for(suffix) for suffix in GOOD_CONTENT)
+        names = all_names()
         self.assertEqual([line.split("  ", 1)[1] for line in lines], names)
         for line in lines:
             digest, name = line.split("  ", 1)
@@ -434,7 +540,7 @@ class SumsTests(Case):
             code, out = self.run_main("--write-sums", target)
             self.assertEqual(code, 0, out)
             self.assertTrue(os.path.isfile(target))
-        self.assertEqual(sorted(os.listdir(self.dir)), sorted(name_for(suffix) for suffix in GOOD_CONTENT))
+        self.assertEqual(sorted(os.listdir(self.dir)), all_names())
 
     def test_rerun_over_an_existing_sums_file_passes(self):
         self.populate()
@@ -463,7 +569,7 @@ class SumsTests(Case):
 
     def test_tampered_file_fails_the_reread_check(self):
         self.populate()
-        names = sorted(name_for(suffix) for suffix in GOOD_CONTENT)
+        names = all_names()
         vda.write_sums(self.dir, names, self.sums_path())
         self.assertEqual(vda.check_sums(self.dir, names, self.sums_path()), [])
         with open(os.path.join(self.dir, name_for("win-x64.zip")), "ab") as handle:
@@ -490,7 +596,7 @@ class SumsTests(Case):
 
     def test_check_sums_rejects_malformed_and_incomplete_files(self):
         self.populate()
-        names = sorted(name_for(suffix) for suffix in GOOD_CONTENT)
+        names = all_names()
         self.put("SHA256SUMS-desktop", b"not a sums line\n")
         problems = vda.check_sums(self.dir, names, self.sums_path())
         self.assertTrue(any("not in sha256sum format" in p for p in problems))
@@ -505,7 +611,7 @@ class CliTests(Case):
         self.populate()
         result = self.run_cli("--dir", self.dir, "--version", VERSION)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("6 files verified", result.stdout)
+        self.assertIn("9 files verified", result.stdout)
 
     def test_exit_1_on_a_problem_with_error_lines(self):
         self.populate()

@@ -132,6 +132,8 @@ The OTLP database header is `X-Greptime-DB-Name=autonogrammer`. Do not list a da
 
 The Dispatch hub holds one long-lived WebSocket per paired device. `Dispatch:Enabled=true` requires `Api:Auth:Mode=Oidc`. Outside Development it refuses `Coordination:Store=InMemory` and requires `Sessions:Store=Postgres`. On `ApplicationStopping` the hub refuses new connections with 503 `hub_draining` and starts closing open sockets in parallel with 1001 and a 5-second cancellation bound per close. `Hosting:ShutdownTimeoutSeconds` defaults to 30 and Railway's `drainingSeconds` is 35; hosted WebSocket draining has not been verified (OQ-420). The source prefix comes from the client address after forwarded-header processing, so `Hosting:ForwardedHeaders:Mode` decides which address the device row records.
 
+Dispatch idempotency (R-19, owner-approved 2026-12-01): new unkeyed commands occupy a sentinel key namespace no caller key can equal, so they never replay as caller keys. Pre-codec legacy rows carry no origin: a same-key enqueue or replay against one reports `IdempotencyKeyReused` instead of replaying — fail closed, no guessed classification, no disclosure. Outside Development the device store cannot resolve without `Sessions:Store=Postgres` plus a registered durable data source; an unreachable data plane trips the resilience circuit (`DataPlaneTimeoutException`) rather than serving. None of this authorizes enabling Dispatch in production.
+
 ## Deploy steps
 
 Each step says whether it has been verified. Steps not yet verified are marked "decided at deploy time".

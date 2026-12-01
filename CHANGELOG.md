@@ -8,6 +8,16 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.40] - 2026-12-01
+
+### Changed
+
+- Dispatch idempotency closes the legacy ambiguity (R-19, R-20 review recorded 2026-12-01): pre-codec rows without key origin now report `IdempotencyKeyReused` instead of replaying, new unkeyed commands keep the sentinel key namespace, and composition refuses without the durable store (`DispatchReadinessNegativeTests`). No production enablement.
+
+- Artifact grant store hardens the 71-07 contract (R-14 increment, 2026-12-01): origin requests and change notes round-trip through create/update, grants upsert/replace/delete per key and survive reopen, cross-account isolation holds, and session-scope grants are refused at both stores. Rollout gate and DNS/proof work remain open.
+
+- Browser navigation boundary ships the owner-chosen D-12 BlockList (R-17, descopes D-13 Strict, 2026-12-01): Chromium connections block file/chrome-extension/devtools/view-source/javascript/data/blob top-level schemes independently of NavigationGate (verified on headless Chrome 153); Strict Allowlist stays descoped as mutually exclusive in the pinned API.
+
 ## [0.20.39] - 2026-12-01
 
 ### Changed
@@ -810,6 +820,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.34]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.33...v0.20.34
 [0.20.36]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.35...v0.20.36
 [0.20.38]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.37...v0.20.38
+[0.20.40]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.39...v0.20.40
 [0.20.39]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.38...v0.20.39
 [0.20.37]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.36...v0.20.37
 [0.20.35]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.34...v0.20.35

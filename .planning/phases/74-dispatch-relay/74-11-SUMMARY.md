@@ -3,12 +3,12 @@ phase: 74-dispatch-relay
 plan: "11"
 subsystem: coordination
 tags: [dispatch, idempotency, postgres, readiness]
-status: not_shipped_blocked
+status: shipped_pending_verification
 ---
 
 # 74-11 Summary
 
-Plan `74-11-PLAN.md` (gap-closure, wave 1, AG-74-3/6/7/12/13/14/17) was re-verified against the current tree on `origin/main` @ `c04095ba`. **This plan has not shipped.** The blockers below were observed in the shipped code, not inferred.
+Plan `74-11-PLAN.md` (gap-closure, wave 1, AG-74-3/6/7/12/13/14/17) was re-verified against the current tree on `origin/main` @ `c04095ba`. **This plan shipped 2026-12-01** on branch `residuals/dispatch-cowork-r19-r20-r22`: owner-approved fail-closed for ambiguous legacy rows (Task 2 decision 2026-12-01), sentinel-namespace separation already on the tree, `DispatchReadinessNegativeTests` added, hosting runbook + CHANGELOG updated. The blockers below were observed in the shipped code before this lane, not inferred.
 
 ## Current tree evidence (2026-11-21)
 

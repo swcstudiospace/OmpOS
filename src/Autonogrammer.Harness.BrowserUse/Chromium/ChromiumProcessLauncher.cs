@@ -37,14 +37,11 @@ public sealed class ChromiumProcessLauncher : IChromiumLauncher
             var transport = CreatePipe(process.StandardInput.BaseStream, process.StandardOutput.BaseStream);
             try
             {
-                var browser = await Puppeteer.ConnectAsync(new ConnectOptions
-                {
-                    BrowserWSEndpoint = "ws://127.0.0.1/devtools/browser/pipe",
-                    TransportFactory = (_, _, _) => Task.FromResult<IConnectionTransport>(transport),
-                }).WaitAsync(cancellationToken).ConfigureAwait(false);
+                var browser = await Puppeteer.ConnectAsync(CreateConnectOptions((_, _, _) => Task.FromResult<IConnectionTransport>(transport))).WaitAsync(cancellationToken).ConfigureAwait(false);
                 transport = null;
                 return new LaunchedChromiumSession(process, browser, request.ProfileDirectory);
             }
+
             finally
             {
                 transport?.Dispose();
@@ -70,6 +67,16 @@ public sealed class ChromiumProcessLauncher : IChromiumLauncher
             throw;
         }
     }
+
+    /// <summary>Builds the connection options for a piped Chromium: no listening port, with the D-12 block list applied independently of <see cref="Policy.NavigationGate"/>.</summary>
+    /// <param name="transportFactory">The pipe transport factory.</param>
+    /// <returns>The connection options.</returns>
+    internal static ConnectOptions CreateConnectOptions(PuppeteerSharp.Transport.TransportFactory transportFactory) => new()
+    {
+        BrowserWSEndpoint = "ws://127.0.0.1/devtools/browser/pipe",
+        TransportFactory = transportFactory,
+        BlockList = [.. Policy.BrowserBlockList.Patterns],
+    };
 
     private static PipeTransport CreatePipe(Stream write, Stream read)
     {

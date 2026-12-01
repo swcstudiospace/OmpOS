@@ -235,6 +235,105 @@ public sealed class PostgresArtifactStoreTests : ArtifactStoreContract, IAsyncLi
 
     private static ArtifactRecord Header(string id) => new(id, Autonogrammer.Contracts.Artifacts.ArtifactKind.Markdown, "Title", "text/markdown", null, "session", null);
 
+    /// <summary>Grant upsert replaces the same artifact/version/scope/device key and delete removes only the selected grant.</summary>
+    [Fact]
+    public async Task Grants_upsert_replace_and_delete_selected()
+    {
+        var account = "grants-" + Guid.NewGuid().ToString("N");
+        using var store = _fixture.CreateStore(account);
+        await SeedVersionsAsync(store, "doc", 2, Token).ConfigureAwait(true);
+        (await store.GetVersionsAsync("doc", Token).ConfigureAwait(true)).Count.ShouldBe(2);
+        var grant = new ArtifactGrantBinding("doc", 1, "abc", ["https://desk.example"], "read", "desk", DateTimeOffset.UnixEpoch);
+        await store.UpsertAsync(grant, Token).ConfigureAwait(true);
+        (await store.ListAsync("doc", Token).ConfigureAwait(true)).ShouldHaveSingleItem();
+
+        await store.UpsertAsync(grant with { Origins = ["https://other.example"] }, Token).ConfigureAwait(true);
+        var listed = await store.ListAsync("doc", Token).ConfigureAwait(true);
+        listed.ShouldHaveSingleItem();
+        listed[0].Origins.ShouldBe(["https://other.example"]);
+
+        await store.UpsertAsync(grant with { Number = 2 }, Token).ConfigureAwait(true);
+        await store.UpsertAsync(grant with { Device = "phone" }, Token).ConfigureAwait(true);
+        (await store.ListAsync("doc", Token).ConfigureAwait(true)).Count.ShouldBe(3);
+
+        await store.DeleteAsync("doc", 2, "read", "desk", Token).ConfigureAwait(true);
+        (await store.ListAsync("doc", Token).ConfigureAwait(true)).Count.ShouldBe(2);
+    }
+
+    /// <summary>Grants survive reopening the store: a new store on the same account reads the same rows.</summary>
+    [Fact]
+    public async Task Grants_survive_reopen()
+    {
+        var account = "reopen-" + Guid.NewGuid().ToString("N");
+        using var first = _fixture.CreateStore(account);
+        await SeedVersionsAsync(first, "doc", 1, Token).ConfigureAwait(true);
+        await first.UpsertAsync(new ArtifactGrantBinding("doc", 1, "abc", ["https://desk.example"], "read", "desk", DateTimeOffset.UnixEpoch), Token).ConfigureAwait(true);
+        using var second = _fixture.CreateStore(account);
+        var listed = await second.ListAsync("doc", Token).ConfigureAwait(true);
+        listed.ShouldHaveSingleItem();
+        listed[0].Origins.ShouldBe(["https://desk.example"]);
+    }
+
+    /// <summary>Session-scoped grants are refused: they are memory-only and must never be persisted.</summary>
+    [Fact]
+    public async Task Grants_reject_session_scope()
+    {
+        using var store = _fixture.CreateStore("sess-" + Guid.NewGuid().ToString("N"));
+        var session = new ArtifactGrantBinding("doc", 1, "abc", ["https://desk.example"], "session", "desk", DateTimeOffset.UnixEpoch);
+        var failure = await Should.ThrowAsync<InvalidOperationException>(() => store.UpsertAsync(session, Token).AsTask()).ConfigureAwait(true);
+        failure.Message.ShouldContain("memory-only");
+        (await store.ListAsync("doc", Token).ConfigureAwait(true)).ShouldBeEmpty();
+    }
+
+    /// <summary>Origin requests and the change note survive create and update round trips; a request is never a grant.</summary>
+    [Fact]
+    public async Task Origin_requests_and_change_note_round_trip()
+    {
+        using var store = _fixture.CreateStore("origin-" + Guid.NewGuid().ToString("N"));
+        var service = new Autonogrammer.Cowork.Artifacts.ArtifactService(
+            store,
+            TimeProvider.System,
+            Microsoft.Extensions.Options.Options.Create(new Autonogrammer.Cowork.Artifacts.ArtifactOptions()));
+        var requests = new List<ArtifactOriginRequest> { new("https://desk.example", "needs the run log") };
+        var created = await service.CreateAsync(
+            Autonogrammer.Contracts.Artifacts.ArtifactKind.Markdown, "Notes", "one"u8.ToArray(), null, null, null, "first note", ArtifactAuthor.Agent, Token, requests).ConfigureAwait(true);
+        created.IsSuccess.ShouldBeTrue();
+        var id = created.Value!.ArtifactId;
+
+        var read = await service.ReadAsync(id, 1, Token).ConfigureAwait(true);
+        read.IsSuccess.ShouldBeTrue();
+        read.Value!.ChangeNote.ShouldBe("first note");
+        read.Value.Requests.Count.ShouldBe(1);
+        read.Value.Requests[0].Origin.ShouldBe("https://desk.example");
+
+        var updated = await service.UpdateAsync(id, 1, "two"u8.ToArray(), "second note", ArtifactAuthor.Agent, Token).ConfigureAwait(true);
+        updated.IsSuccess.ShouldBeTrue();
+        (await service.ReadAsync(id, 2, Token).ConfigureAwait(true)).Value!.ChangeNote.ShouldBe("second note");
+    }
+
+    private static async Task SeedVersionsAsync(PostgresArtifactStore store, string id, int count, CancellationToken cancellationToken)
+    {
+        var previous = System.Text.Encoding.UTF8.GetBytes("v1");
+        await store.MutateAsync(mutation =>
+        {
+            mutation.Insert(
+                new ArtifactRecord(id, Autonogrammer.Contracts.Artifacts.ArtifactKind.Markdown, "Doc", "text/markdown", null, null, null),
+                new ArtifactVersionRecord(id, 1, previous, ArtifactWireContract.Hash(previous), null, null, ArtifactAuthor.Agent, DateTimeOffset.UnixEpoch, null, []));
+            return true;
+        }, cancellationToken).ConfigureAwait(false);
+        for (var number = 2; number <= count; number++)
+        {
+            var bytes = System.Text.Encoding.UTF8.GetBytes("v" + number.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            var parentHash = ArtifactWireContract.Hash(previous);
+            await store.MutateAsync(mutation =>
+            {
+                mutation.Append(new ArtifactVersionRecord(id, number, bytes, ArtifactWireContract.Hash(bytes), number - 1, parentHash, ArtifactAuthor.Agent, DateTimeOffset.UnixEpoch, null, []));
+                return true;
+            }, cancellationToken).ConfigureAwait(false);
+            previous = bytes;
+        }
+    }
+
     private static ArtifactVersionRecord Version(string id, int number, string text, ArtifactVersionRecord? parent)
     {
         var bytes = System.Text.Encoding.UTF8.GetBytes(text);

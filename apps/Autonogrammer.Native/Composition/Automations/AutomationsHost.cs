@@ -1,4 +1,5 @@
 using Autonogrammer.Harness.Automations.Hosted;
+using Autonogrammer.Harness.Automations.Scheduling;
 using Autonogrammer.Presentation.Automations;
 using Autonogrammer.Presentation.Cloud;
 using Autonogrammer.Workspace;
@@ -95,6 +96,18 @@ internal sealed class AutomationsHost : IAsyncDisposable
     {
         ArgumentNullException.ThrowIfNull(sessions);
         Volatile.Write(ref _sessions, sessions);
+    }
+
+    /// <summary>Gives the runner the session starters its Session runs start through. The head calls it once the Cowork host exists; a Session run that fires earlier fails with a message and is recorded.</summary>
+    /// <param name="starters">The starters, at most one per surface.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="starters"/> is null.</exception>
+    public void AttachSessionStarters(IEnumerable<IScheduledSessionStarter> starters)
+    {
+        ArgumentNullException.ThrowIfNull(starters);
+        foreach (var starter in starters)
+        {
+            _runner.RegisterSessionStarter(starter);
+        }
     }
 
     /// <summary>

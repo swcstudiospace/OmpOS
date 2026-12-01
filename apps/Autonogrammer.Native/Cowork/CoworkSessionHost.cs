@@ -84,6 +84,20 @@ internal sealed class CoworkSessionHost : IAgentPanelHost, IAsyncDisposable
         }
     }
 
+    /// <summary>Creates a session for a scheduled run and records its project link, trusted folders and memory mode in session metadata. Project memory applies (MemoryOff is false, the interactive default); approval is gated by the scheduler runner before the starter runs, and the engine default model applies. Fails closed when no account is signed in.</summary>
+    /// <param name="projectId">The project identifier, or null when the run is not in a project.</param>
+    /// <param name="trustedFolders">The trusted folders on this device.</param>
+    /// <param name="cancellationToken">Cancels the create.</param>
+    /// <returns>The session identifier.</returns>
+    public async Task<string> CreateScheduledSessionAsync(string? projectId, IReadOnlyList<string> trustedFolders, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(trustedFolders);
+        var accountKey = CurrentAccountKey() ?? throw new InvalidOperationException("Cowork storage requires a signed-in account.");
+        var id = EnsureRegistry(cancellationToken).Registry.Create(null).Id;
+        new CoworkSessionMetaStore(_options.StateRoot, accountKey).Upsert(id, new CoworkSessionMeta { ProjectId = projectId, TrustedFolders = [.. trustedFolders], MemoryOff = false });
+        await Task.CompletedTask.ConfigureAwait(false);
+        return id;
+    }
 
     /// <inheritdoc />
     public async Task<string> CreateSessionAsync(CancellationToken cancellationToken)

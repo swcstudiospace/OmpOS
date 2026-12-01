@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
-"""Verify the Autonogrammer desktop release files in one directory and optionally write SHA256SUMS-desktop.
+"""Verify the Autonogrammer release files in one directory and optionally write SHA256SUMS-desktop.
 
 Usage:
     python3 scripts/release/verify_desktop_assets.py --dir <dist-dir> --version <VERSION>
-        [--platform all|linux-x64|win-x64|osx-arm64] [--write-sums <path>]
+        [--platform all|desktop|linux-x64|win-x64|osx-arm64] [--write-sums <path>]
 
 VERSION is MAJOR.MINOR.PATCH with an optional prerelease (the tag without its leading "v"). The expected files are
-Autonogrammer-<VERSION>-<rid>.<ext> for the platforms selected. The check fails when a file is missing, empty, of a
-different version, unexpected, too small to be a real installer, does not start (or, for the .dmg, end) with the magic
-bytes of its format, or is structurally broken:
+Autonogrammer-<VERSION>-<rid>.<ext> for the desktop platforms selected, plus, for platform "all" only, the image
+archives autonogrammer-{agent-worker,api}-v<VERSION>.tar and the SBOM autonogrammer-v<VERSION>.spdx.json. The check
+fails when a file is missing, empty, of a different version, unexpected, too small to be a real installer, does not
+start (or, for the .dmg, end) with the magic bytes of its format, or is structurally broken:
   .tar.gz  the gzip stream and every tar member are read to the end (CRC checked) and there is at least one member
-  .zip     the central directory parses, there is at least one entry and every member passes its CRC check
+  .zip     the central directory parses, has at least one entry and every member passes its CRC check
   .deb     the ar container walks member by member to exactly the end of the file, starts with debian-binary and
            holds control.tar* and data.tar*
   .exe     e_lfanew (offset 0x3C) points inside the file at the PE signature
   .dmg     the last 512 bytes begin with the UDIF trailer koly (no deeper parse)
-These are cheap integrity checks, not a proof that the package installs or runs. --write-sums writes a `sha256sum -c`
+  .tar     every tar member is read to the end and there is at least one member
+  .spdx.json  the file parses as JSON with a string spdxVersion member
+These are cheap integrity checks, not a proof that a package installs or runs. --write-sums writes a `sha256sum -c`
 compatible file for the verified files and re-reads it.
 
 Exit codes: 0 verified, 1 a problem was found (one `::error::` line each), 2 bad usage. Stdlib only, no network.
@@ -23,6 +26,7 @@ Exit codes: 0 verified, 1 a problem was found (one `::error::` line each), 2 bad
 import argparse
 import gzip
 import hashlib
+import json
 import os
 import re
 import sys
@@ -32,7 +36,6 @@ import zlib
 
 VERSION_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$")
 PLATFORMS = ("linux-x64", "win-x64", "osx-arm64")
-SUMS_NAME = "SHA256SUMS-desktop"
 ONE_MIB = 1024 * 1024
 CHUNK = 1024 * 1024
 DMG_TRAILER_SIZE = 512
@@ -51,14 +54,38 @@ FILE_SPECS = (
 )
 PREFIX = "Autonogrammer-"
 
+# Image archives and the SBOM ride the release next to the desktop files but follow their own naming: the image name
+# and the tag with its leading "v". They are expected only for platform "all"; the per-RID runs and the desktop sums
+# step ("desktop") never see them.
+IMAGE_TARS = ("autonogrammer-agent-worker", "autonogrammer-api")
+SPDX_NAME = "autonogrammer"
+SUMS_NAMES = ("SHA256SUMS-desktop", "SHA256SUMS-images")
+
 
 def expected_files(version, platform):
-    """Return {file name: (kind, size must exceed)} for the selected platform ("all" or one RID)."""
-    return {
+    """Return {file name: (kind, size must exceed)} for the selected platform ("all", "desktop" or one RID)."""
+    files = {
         f"{PREFIX}{version}-{suffix}": (kind, min_size)
         for rid, suffix, kind, min_size in FILE_SPECS
-        if platform in ("all", rid)
+        if platform in ("all", "desktop", rid)
     }
+    if platform == "all":
+        for image in IMAGE_TARS:
+            files[f"{image}-v{version}.tar"] = ("tar", 0)
+        files[f"{SPDX_NAME}-v{version}.spdx.json"] = ("spdx", 0)
+    return files
+
+
+def image_version(name):
+    """Return the version in an image tar or SBOM name, else None. Templates: <image>-v<version>.tar and autonogrammer-v<version>.spdx.json."""
+    for image in (*IMAGE_TARS, SPDX_NAME):
+        suffix = ".spdx.json" if image == SPDX_NAME else ".tar"
+        prefix = f"{image}-v"
+        if name.startswith(prefix) and name.endswith(suffix):
+            middle = name[len(prefix):-len(suffix)]
+            if VERSION_RE.fullmatch(middle):
+                return middle
+    return None
 
 
 def name_version(name):
@@ -67,7 +94,7 @@ def name_version(name):
     The suffix is matched exactly at the end of the name and the rest must be a whole valid version, so a prerelease
     pattern cannot swallow part of the suffix."""
     if not name.startswith(PREFIX):
-        return None
+        return image_version(name)
     for _rid, suffix, _kind, _min in FILE_SPECS:
         tail = "-" + suffix
         if name.endswith(tail):
@@ -115,6 +142,10 @@ def magic_problem(path, kind, size):
                 return "is smaller than the 512-byte UDIF trailer"
             handle.seek(size - DMG_TRAILER_SIZE)
             return None if handle.read(4) == b"koly" else "does not end with the UDIF trailer (koly)"
+        if kind == "tar":
+            return None
+        if kind == "spdx":
+            return None
     return f"has unknown kind {kind}"
 
 
@@ -136,6 +167,36 @@ def targz_problem(path):
         return f"is not a complete tar.gz archive ({type(error).__name__}: {error})"
     if members == 0:
         return "is a tar.gz archive with no members"
+    return None
+
+
+def tar_problem(path):
+    """Read every tar member to the end of the file; a truncated or corrupt archive raises."""
+    members = 0
+    try:
+        with tarfile.open(path, mode="r|") as archive:
+            for member in archive:
+                members += 1
+                if member.isreg():
+                    data = archive.extractfile(member)
+                    while data.read(CHUNK):
+                        pass
+    except (tarfile.TarError, EOFError, OSError) as error:
+        return f"is not a complete tar archive ({type(error).__name__}: {error})"
+    if members == 0:
+        return "is a tar archive with no members"
+    return None
+
+
+def spdx_problem(path):
+    """The file must parse as JSON with a string spdxVersion member."""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            document = json.load(handle)
+    except (OSError, ValueError) as error:
+        return f"is not parseable JSON ({type(error).__name__}: {error})"
+    if not isinstance(document, dict) or not isinstance(document.get("spdxVersion"), str):
+        return "has no string spdxVersion member"
     return None
 
 
@@ -212,6 +273,10 @@ def structure_problem(path, kind, size):
         return deb_problem(path, size)
     if kind == "exe":
         return exe_problem(path, size)
+    if kind == "tar":
+        return tar_problem(path)
+    if kind == "spdx":
+        return spdx_problem(path)
     return None  # dmg: the trailer check in magic_problem is the whole check
 
 
@@ -224,7 +289,7 @@ def verify(directory, version, platform):
     expected = expected_files(version, platform)
     present = sorted(os.listdir(directory))
     for name in present:
-        if name.startswith(".") or name == SUMS_NAME or name in expected:
+        if name.startswith(".") or name in SUMS_NAMES or name in expected:
             continue
         found = name_version(name)
         if found is not None and found != version:
@@ -293,13 +358,15 @@ def build_parser():
     parser = argparse.ArgumentParser(
         prog="verify_desktop_assets.py",
         description=(
-            "Verify the Autonogrammer desktop release files (name, version, size, magic bytes and container structure of "
-            "the tar.gz, zip, deb and exe files) and optionally write SHA256SUMS-desktop."
+            "Verify Autonogrammer release files (name, version, size, magic bytes and container structure of "
+            "the tar.gz, zip, deb, exe, tar and spdx.json files) and optionally write a SHA256SUMS file. "
+            "Platform 'all' expects the six desktop files plus the two image archives and the SBOM; 'desktop' "
+            "expects only the six desktop files."
         ),
     )
     parser.add_argument("--dir", required=True, dest="directory", help="directory holding the downloaded release files")
     parser.add_argument("--version", required=True, help="MAJOR.MINOR.PATCH[-prerelease], the tag without the leading v")
-    parser.add_argument("--platform", default="all", choices=("all",) + PLATFORMS, help="platform whose files are expected")
+    parser.add_argument("--platform", default="all", choices=("all", "desktop") + PLATFORMS, help="platform whose files are expected")
     parser.add_argument("--write-sums", default=None, dest="sums", metavar="PATH", help="write a sha256sum -c file here")
     return parser
 
