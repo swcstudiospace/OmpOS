@@ -1,7 +1,7 @@
 #pragma warning disable CA2007
 #pragma warning disable MA0004
-
 using Autonogrammer.Cowork.Sessions;
+
 using Autonogrammer.Harness.Automations.Scheduling;
 using Autonogrammer.Native.Cowork;
 using Autonogrammer.Native.Tests.AgentLoop;
