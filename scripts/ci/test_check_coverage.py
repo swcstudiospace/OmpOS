@@ -91,7 +91,7 @@ class CheckCoverageTests(unittest.TestCase):
 
     def test_mixed_filename_styles_merge(self):
         absolute = COVERAGE.replace(
-            'filename="A.cs"', 'filename="home/runner/work/OmpOS/OmpOS/src/A/A.cs"')
+            'filename="A.cs"', 'filename="home/runner/work/example/example/src/A/A.cs"')
         bare = COVERAGE.replace('filename="A.cs"', 'filename="A.cs"')
         bare = bare.replace('number="1" hits="1"', 'number="1" hits="0"')
         bare = bare.replace('number="2" hits="0"', 'number="2" hits="1"')

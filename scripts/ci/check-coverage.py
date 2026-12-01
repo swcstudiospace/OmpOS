@@ -36,7 +36,7 @@ def canon_filename(path):
     Parallel test modules emit the same source file in different styles:
     project-relative (Autonogrammer.Harness.Rpc/OmpRpcClient.cs), repo-relative
     (src/...), or absolute with the leading slash stripped
-    (home/runner/work/OmpOS/OmpOS/src/...). Without canonicalization the same
+    (home/runner/work/example/example/src/...). Without canonicalization the same
     line counts once per style and the union deflates toward zero.
     """
     normalized = path.replace("\\", "/").lstrip("/")
