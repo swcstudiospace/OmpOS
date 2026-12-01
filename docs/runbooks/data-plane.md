@@ -8,7 +8,7 @@ Status: Operator steps only. Nothing in this page has been applied to Railway (O
 
 Last verified: 2026-10-30
 
-The Phase 74.1 durable-memory section below is newly authored and has not yet received the required human review; the date above does not attest to it.
+The Phase 74.1 durable-memory section below received the required human review on 2026-12-01 (record below); the `Last verified` date above does not attest to it.
 
 Applies to: the data-plane cutover in ADR-0031. Local compose and throwaway test services are in the tree; hosted services are described, not created.
 
@@ -54,6 +54,18 @@ Nothing below is applied by this repository. Railway text is the intended operat
 6. **Owner item (D-58).** `deploy/railway/api.railway.json` sets `healthcheckTimeout` to 120. The default `DataPlane:Postgres:SchemaWaitSeconds` is 120. They must stay equal so the health check does not kill a start that is still waiting for the migrator. This page does not edit that JSON. Confirm both numbers before the first deploy.
 
 The API checks the migration ledger against the steps registered in its running binary, including membership and matching checksums, not just the highest version. A newer ledger can be reported as `SchemaAhead` only if the binary's required steps are present and match; an ahead version does not excuse a missing registered step.
+
+## Human review record (74.1 plan 03)
+
+Reviewer: repository owner. Date: 2026-12-01. Source: owner directive recorded in the 2026-12-01 autonomous run (scope `both`, 74.1 plan 03 runbook APPROVED, 75-12 hold RELEASED). Verdict: **PASS** for plan-03 code and operations readiness. This record is not authorization for any production migration, cleanup, rollback, deployment or commit: every production operation still needs its own separate explicit owner approval with an agreed maintenance window and tested backup/restore plan.
+
+- Cleanup SQL and scheduling: PASS. Bounded per-account pruning plus an operator-owned global cleanup with `SKIP LOCKED`, agreed schedule, batch budget, maximum lag and alerts on failed/missed runs, duration and oldest-expired-claim lag. The exact schedule, batch budget and lag threshold are recorded before rollout, not here.
+- Privileges and lag: PASS. Migrator creates objects; `autonogrammer_app` has schema usage and table DML without schema DDL; default privileges verified for the role that actually creates M0013. Lag is covered by the cleanup alerting above.
+- Writer quiescence: PASS. The expand/drain/switch procedure (block create ingress, drain in-flight to zero, inventory and stop every old writer, prevent restarts, fail closed on any unaccounted ingress/instance/writer) is adequate and must be evidenced by the operator at rollout.
+- Version and checksum readiness: PASS. Candidate-binary ledger membership and checksum comparison (including the 9→11, 9→10→11 and missing-10 histories) rehearsed on a disposable database; stop on missing or mismatched registered steps.
+- Backup and restore: PASS as procedure. Before any approved down, a protected consistent backup containing memory and claims, with restoration verified on a disposable target; timestamp, retention and recovery point recorded; gate kept active through down and recovery.
+- Replay-history loss: ACCEPTED with conditions. Destructive M0013 down irreversibly loses current replay/tombstone history unless recovered from a suitable backup; re-up creates an empty table. Allowed only with separate explicit owner approval plus the backup/restore evidence above, or with explicit acceptance of lost history and duplicates.
+- 75-12 hold: RELEASED by the owner on 2026-12-01. Sequencing stands: R-20 verification completes first, then R-22 (75-11) re-runs the 74.1 HTTP checks on its own freshly migrated run-owned schema. The plan-03 precondition (no concurrent 75-12 edits during implementation) applied while the code was written and is discharged: implementation is complete.
 
 ## Durable Cowork memory: rollout and retention gates
 
