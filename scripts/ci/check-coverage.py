@@ -30,15 +30,67 @@ def load_floors(path):
     return floors
 
 
+def canon_filename(path):
+    """Map coverlet's per-project filename styles to one key.
+
+    Parallel test modules emit the same source file in different styles:
+    project-relative (Autonogrammer.Harness.Rpc/OmpRpcClient.cs), repo-relative
+    (src/...), or absolute with the leading slash stripped
+    (home/runner/work/OmpOS/OmpOS/src/...). Without canonicalization the same
+    line counts once per style and the union deflates toward zero.
+    """
+    normalized = path.replace("\\", "/").lstrip("/")
+    for marker in ("/src/", "/tests/"):
+        index = normalized.find(marker)
+        if index >= 0:
+            return normalized[index + len(marker):]
+    for prefix in ("src/", "tests/"):
+        if normalized.startswith(prefix):
+            return normalized[len(prefix):]
+    return normalized
+
 def load_levels(paths):
-    hits = {}
+    """Merge per-project Cobertura reports into per-assembly line coverage.
+
+    Lines covered in any report count as covered. Filenames are canonicalized
+    (see canon_filename); the same source file arrives in several styles
+    (project-relative, repo-relative, absolute, bare, or relative to the
+    project directory), so within one package a path merges into the unique
+    known path it suffix-matches. An ambiguous path keeps its own key rather
+    than merging wrongly.
+    """
+    parsed = []
+    groups = {}
     for path in paths:
         root = ET.parse(path).getroot()
+        parsed.append(root)
         for package in root.iter("package"):
+            name = package.get("name", "")
             for cls in package.iter("class"):
-                filename = cls.get("filename", "")
+                filename = canon_filename(cls.get("filename", ""))
+                base = filename.rsplit("/", 1)[-1]
+                groups.setdefault((name, base), set()).add(filename)
+
+    def resolve(name, filename):
+        candidates = groups.get((name, filename.rsplit("/", 1)[-1]), set())
+        if len(candidates) <= 1 or filename not in candidates:
+            return filename
+        maximal = [c for c in candidates
+                   if not any(o != c and o.endswith("/" + c) for o in candidates)]
+        if len(maximal) == 1:
+            target = maximal[0]
+            if filename == target or target.endswith("/" + filename):
+                return target
+        return filename
+
+    hits = {}
+    for root in parsed:
+        for package in root.iter("package"):
+            name = package.get("name", "")
+            for cls in package.iter("class"):
+                filename = resolve(name, canon_filename(cls.get("filename", "")))
                 for line in cls.iter("line"):
-                    key = (package.get("name", ""), filename, line.get("number", ""))
+                    key = (name, filename, line.get("number", ""))
                     if int(line.get("hits", "0")) > 0:
                         hits[key] = True
                     else:

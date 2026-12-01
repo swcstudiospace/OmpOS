@@ -89,5 +89,32 @@ class CheckCoverageTests(unittest.TestCase):
         self.assertEqual(code, 2)
 
 
+    def test_mixed_filename_styles_merge(self):
+        absolute = COVERAGE.replace(
+            'filename="A.cs"', 'filename="home/runner/work/OmpOS/OmpOS/src/A/A.cs"')
+        bare = COVERAGE.replace('filename="A.cs"', 'filename="A.cs"')
+        bare = bare.replace('number="1" hits="1"', 'number="1" hits="0"')
+        bare = bare.replace('number="2" hits="0"', 'number="2" hits="1"')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            paths = []
+            for name, text in (("a.xml", absolute), ("b.xml", bare)):
+                path = root / name
+                path.write_text(text, encoding="utf-8")
+                paths.append(str(path))
+            floors = root / "floors.txt"
+            floors.write_text("Autonogrammer.Harness.Rpc 100\n", encoding="utf-8")
+            args = ["--floors", str(floors), "--report"]
+            for path in paths:
+                args = ["--cobertura", path] + args
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = check_coverage.main(args)
+            # Line 1 is hit only in the absolute style, line 2 only in the
+            # bare style: the union is 100% only when styles merge.
+            self.assertEqual(code, 0)
+            self.assertIn("100.0%", out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
