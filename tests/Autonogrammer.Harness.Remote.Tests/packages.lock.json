@@ -207,40 +207,40 @@
       "autonogrammer.enginehost": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )",
-          "Autonogrammer.Harness.Abstractions": "[0.20.31, )",
-          "Autonogrammer.Harness.Acp": "[0.20.31, )",
-          "Autonogrammer.Harness.InMemory": "[0.20.31, )",
-          "Autonogrammer.Harness.Rpc": "[0.20.31, )",
+          "Autonogrammer.Contracts": "[0.20.38, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.38, )",
+          "Autonogrammer.Harness.Acp": "[0.20.38, )",
+          "Autonogrammer.Harness.InMemory": "[0.20.38, )",
+          "Autonogrammer.Harness.Rpc": "[0.20.38, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )"
         }
       },
       "autonogrammer.genui": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )"
+          "Autonogrammer.Contracts": "[0.20.38, )"
         }
       },
       "autonogrammer.harness.abstractions": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )"
+          "Autonogrammer.Contracts": "[0.20.38, )"
         }
       },
       "autonogrammer.harness.acp": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Harness.Abstractions": "[0.20.31, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.38, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )"
         }
       },
       "autonogrammer.harness.agentloop": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )",
-          "Autonogrammer.Harness.Abstractions": "[0.20.31, )",
-          "Autonogrammer.Harness.Acp": "[0.20.31, )",
-          "Autonogrammer.Harness.Plugins": "[0.20.31, )",
+          "Autonogrammer.Contracts": "[0.20.38, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.38, )",
+          "Autonogrammer.Harness.Acp": "[0.20.38, )",
+          "Autonogrammer.Harness.Plugins": "[0.20.38, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )"
         }
       },
@@ -250,9 +250,12 @@
       "autonogrammer.harness.inmemory": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )",
-          "Autonogrammer.Harness.Abstractions": "[0.20.31, )"
+          "Autonogrammer.Contracts": "[0.20.38, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.38, )"
         }
+      },
+      "autonogrammer.harness.omplauncher": {
+        "type": "Project"
       },
       "autonogrammer.harness.plugins": {
         "type": "Project"
@@ -263,21 +266,22 @@
       "autonogrammer.harness.remote": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )",
-          "Autonogrammer.Harness.Abstractions": "[0.20.31, )",
-          "Autonogrammer.Harness.Acp": "[0.20.31, )",
-          "Autonogrammer.Harness.AgentLoop": "[0.20.31, )",
-          "Autonogrammer.Harness.Terminal": "[0.20.31, )",
-          "Autonogrammer.Harness.Workspace": "[0.20.31, )",
-          "Autonogrammer.Presentation": "[0.20.31, )",
+          "Autonogrammer.Contracts": "[0.20.38, )",
+          "Autonogrammer.Harness.Abstractions": "[0.20.38, )",
+          "Autonogrammer.Harness.Acp": "[0.20.38, )",
+          "Autonogrammer.Harness.AgentLoop": "[0.20.38, )",
+          "Autonogrammer.Harness.Terminal": "[0.20.38, )",
+          "Autonogrammer.Harness.Workspace": "[0.20.38, )",
+          "Autonogrammer.Presentation": "[0.20.38, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )"
         }
       },
       "autonogrammer.harness.rpc": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Harness.Abstractions": "[0.20.31, )",
-          "Autonogrammer.Harness.Providers": "[0.20.31, )"
+          "Autonogrammer.Harness.Abstractions": "[0.20.38, )",
+          "Autonogrammer.Harness.OmpLauncher": "[0.20.38, )",
+          "Autonogrammer.Harness.Providers": "[0.20.38, )"
         }
       },
       "autonogrammer.harness.terminal": {
@@ -289,23 +293,23 @@
       "autonogrammer.harness.workspace": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Harness.Abstractions": "[0.20.31, )"
+          "Autonogrammer.Harness.Abstractions": "[0.20.38, )"
         }
       },
       "autonogrammer.parser": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )",
+          "Autonogrammer.Contracts": "[0.20.38, )",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.13, )"
         }
       },
       "autonogrammer.presentation": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )",
-          "Autonogrammer.GenUi": "[0.20.31, )",
-          "Autonogrammer.Harness.ComputerUse.Abstractions": "[0.20.31, )",
-          "Autonogrammer.Parser": "[0.20.31, )",
+          "Autonogrammer.Contracts": "[0.20.38, )",
+          "Autonogrammer.GenUi": "[0.20.38, )",
+          "Autonogrammer.Harness.ComputerUse.Abstractions": "[0.20.38, )",
+          "Autonogrammer.Parser": "[0.20.38, )",
           "Markdig": "[1.4.2, )"
         }
       },

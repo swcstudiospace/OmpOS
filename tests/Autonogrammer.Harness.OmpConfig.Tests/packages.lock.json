@@ -204,9 +204,9 @@
       "autonogrammer.harness.ompconfig": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Harness.OmpLauncher": "[0.20.32, )",
-          "Autonogrammer.Harness.Providers": "[0.20.32, )",
-          "Autonogrammer.Harness.Secrets": "[0.20.32, )"
+          "Autonogrammer.Harness.OmpLauncher": "[0.20.38, )",
+          "Autonogrammer.Harness.Providers": "[0.20.38, )",
+          "Autonogrammer.Harness.Secrets": "[0.20.38, )"
         }
       },
       "autonogrammer.harness.omplauncher": {
