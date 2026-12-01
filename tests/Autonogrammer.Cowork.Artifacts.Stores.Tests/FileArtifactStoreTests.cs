@@ -142,6 +142,74 @@ public sealed class FileArtifactStoreTests : ArtifactStoreContract, IDisposable
     private static ArtifactVersionRecord Version(string id, int number, byte[] content, int? parent, string? parentHash) =>
         new(id, number, content, Hash(content), parent, parentHash, ArtifactAuthor.Agent, DateTimeOffset.UnixEpoch, null, []);
 
+    /// <summary>Grant upsert replaces the same artifact/version/scope/device key, delete removes only the selected grant, and both survive reopening the store.</summary>
+    [Fact]
+    public async Task Grants_upsert_replace_delete_and_survive_reopen()
+    {
+        var store = new FileArtifactStore(_root, "grants-acct");
+        var grant = new ArtifactGrantBinding("doc", 1, "abc", ["https://desk.example"], "read", "desk", DateTimeOffset.UnixEpoch);
+        await store.UpsertAsync(grant, Token).ConfigureAwait(true);
+        (await store.ListAsync("doc", Token).ConfigureAwait(true)).ShouldHaveSingleItem();
+
+        var replaced = grant with { Origins = ["https://other.example"] };
+        await store.UpsertAsync(replaced, Token).ConfigureAwait(true);
+        var listed = await store.ListAsync("doc", Token).ConfigureAwait(true);
+        listed.ShouldHaveSingleItem();
+        listed[0].Origins.ShouldBe(["https://other.example"]);
+
+        await store.UpsertAsync(grant with { Number = 2 }, Token).ConfigureAwait(true);
+        await store.UpsertAsync(grant with { Device = "phone" }, Token).ConfigureAwait(true);
+        (await store.ListAsync("doc", Token).ConfigureAwait(true)).Count.ShouldBe(3);
+
+        await store.DeleteAsync("doc", 2, "read", "desk", Token).ConfigureAwait(true);
+        (await store.ListAsync("doc", Token).ConfigureAwait(true)).Count.ShouldBe(2);
+
+        var reopened = new FileArtifactStore(_root, "grants-acct");
+        (await reopened.ListAsync("doc", Token).ConfigureAwait(true)).Count.ShouldBe(2);
+
+        var other = new FileArtifactStore(_root, "other-acct");
+        (await other.ListAsync("doc", Token).ConfigureAwait(true)).ShouldBeEmpty();
+    }
+
+    /// <summary>Session-scoped grants are refused: they are memory-only and must never be persisted.</summary>
+    [Fact]
+    public async Task Grants_reject_session_scope()
+    {
+        var store = new FileArtifactStore(_root, "grants-acct");
+        var session = new ArtifactGrantBinding("doc", 1, "abc", ["https://desk.example"], "session", "desk", DateTimeOffset.UnixEpoch);
+        var failure = await Should.ThrowAsync<InvalidOperationException>(() => store.UpsertAsync(session, Token).AsTask()).ConfigureAwait(true);
+        failure.Message.ShouldContain("memory-only");
+        (await store.ListAsync("doc", Token).ConfigureAwait(true)).ShouldBeEmpty();
+    }
+
+    /// <summary>Origin requests and the change note survive create and update round trips; a request is never a grant.</summary>
+    [Fact]
+    public async Task Origin_requests_and_change_note_round_trip()
+    {
+        var service = new Autonogrammer.Cowork.Artifacts.ArtifactService(
+            new FileArtifactStore(_root, "origin-acct"),
+            TimeProvider.System,
+            Microsoft.Extensions.Options.Options.Create(new Autonogrammer.Cowork.Artifacts.ArtifactOptions()));
+        var requests = new List<Autonogrammer.Cowork.Artifacts.Model.ArtifactOriginRequest> { new("https://desk.example", "needs the run log") };
+        var created = await service.CreateAsync(
+            Autonogrammer.Contracts.Artifacts.ArtifactKind.Markdown, "Notes", "one"u8.ToArray(), null, null, null, "first note", ArtifactAuthor.Agent, Token, requests).ConfigureAwait(true);
+        created.IsSuccess.ShouldBeTrue();
+        var id = created.Value!.ArtifactId;
+
+        var read = await service.ReadAsync(id, 1, Token).ConfigureAwait(true);
+        read.IsSuccess.ShouldBeTrue();
+        read.Value!.ChangeNote.ShouldBe("first note");
+        read.Value.Requests.Count.ShouldBe(1);
+        read.Value.Requests[0].Origin.ShouldBe("https://desk.example");
+        read.Value.Requests[0].Reason.ShouldBe("needs the run log");
+
+        var updated = await service.UpdateAsync(id, 1, "two"u8.ToArray(), "second note", ArtifactAuthor.Agent, Token).ConfigureAwait(true);
+        updated.IsSuccess.ShouldBeTrue();
+        var reread = await service.ReadAsync(id, 2, Token).ConfigureAwait(true);
+        reread.IsSuccess.ShouldBeTrue();
+        reread.Value!.ChangeNote.ShouldBe("second note");
+    }
+
     private static string Hash(ReadOnlySpan<byte> content) => ArtifactWireContract.Hash(content);
 
     private static string ExpectedTenant(string accountId)

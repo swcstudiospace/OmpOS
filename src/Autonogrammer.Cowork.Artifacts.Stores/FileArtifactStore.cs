@@ -114,6 +114,11 @@ public sealed partial class FileArtifactStore : IArtifactStore, IArtifactGrantSt
     public ValueTask UpsertAsync(ArtifactGrantBinding grant, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(grant);
+        if (string.Equals(grant.Scope, "session", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidOperationException("Session grants are memory-only and must not be persisted.");
+        }
+
         cancellationToken.ThrowIfCancellationRequested();
         lock (_catalog)
         {

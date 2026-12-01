@@ -12,7 +12,7 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 - Dispatch idempotency closes the legacy ambiguity (R-19, R-20 review recorded 2026-12-01): pre-codec rows without key origin now report `IdempotencyKeyReused` instead of replaying, new unkeyed commands keep the sentinel key namespace, and composition refuses without the durable store (`DispatchReadinessNegativeTests`). No production enablement.
 
-- Scheduled Cowork starter ships (R-22, 2026-12-01): Session-surface runs create a project-aware Cowork session (project link, trusted folders, memory mode in session metadata) and send the scheduled prompt as the first turn; approval stays gated by the scheduler runner, failures close the partial session, and Code sessions are untouched.
+- Artifact grant store hardens the 71-07 contract (R-14 increment, 2026-12-01): origin requests and change notes round-trip through create/update, grants upsert/replace/delete per key and survive reopen, cross-account isolation holds, and session-scope grants are refused at both stores. Rollout gate and DNS/proof work remain open.
 
 ## [0.20.39] - 2026-12-01
 
