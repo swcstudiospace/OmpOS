@@ -94,3 +94,19 @@ Planning inputs only; each refresh recomputes that file's `covered_digest` per i
 - SEC-77-04: is 74.1 plan 03 still required as scoped, or descoped by an unrecorded owner decision?
 - SEC-77-09: the exact 68-09 candidate A/B entry-point definitions, and the 24-hour bound claimed for all Dragonfly coordination key classes.
 - SEC-77-01: whether a shown-window production variant of the approval broker is constructed anywhere outside `AgentHead.cs:116,250` (both window-unavailable today); none was found on the production path in this pass.
+
+## R-25 closure addendum (2026-12-01, residuals lane)
+
+Owner decisions recorded 2026-12-01: 74.1 plan 03 runbook review APPROVED (record in `docs/runbooks/data-plane.md`, `## Human review record (74.1 plan 03)`); 75-12 hold RELEASED with R-20-first sequencing. This answers the open question above: plan 03 was required as scoped, is now shipped and verified, not descoped.
+
+SEC-77-04 proving run, executed against run-owned disposable TimescaleDB 2.13.1 + Dragonfly v1.27.1 services (this lane, `AUTONOGRAMMER_TEST_SERVICES_NAME=r20`), schema migrated to head (v15, M0001–M0015), API `Autonogrammer.Api` Release build hosted as a real process on loopback (`Development`, `Api:Auth:Mode=OwnerToken` with a generated token + SHA-256 digest, `Sessions:Store=Postgres`, `Cowork:Memory:Enabled=true`, `Harness:Adapter=Rpc`, `Coordination:Store=Dragonfly`):
+
+- `POST /cowork/memory` with `Idempotency-Key: prove-key-1` → 201, id `da88d99a…`.
+- Same key + same body → 201 with the same id (replay, no duplicate).
+- Same key + different body → 409 `idempotency_conflict`.
+- Second key + same body → 201 with a different id (key isolation).
+- No token → 401.
+
+Covered by test suites at the same HEAD (all green): `PostgresMemoryStoreTests` 37/37 (expiry at microsecond precision, expiry-vs-reuse serialization, lost-acknowledgement replay, claim-failure rollback, deletion-wins, account isolation, pause/settings gates), `MemoryApiTests` + `DataPlaneStatusTests` + `DataPlaneStartupGateTests` 37/37 on run-owned services, `Sessions.Postgres.Tests` 157/157.
+
+Remaining limitation (not owner-actionable in this lane): the hosted proof used the single-operator OwnerToken identity, so cross-account isolation over HTTP was proven only in the in-process suites (`CrossAccount_Returns404`, `KeyedCreatesReplayAndIsolateAccounts`), not against the hosted process with two real identities — that needs owner OIDC credentials (overlaps R-06/R-07/R-08). No production migration, rollback or deployment occurred; each still needs its own explicit owner approval.
