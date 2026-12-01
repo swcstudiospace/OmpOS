@@ -99,6 +99,19 @@
                      TextWrapping="Wrap" />
         </StackPanel>
 
+        <StackPanel Orientation="Horizontal"
+                    Spacing="{DynamicResource Autonogrammer.Gap.Xs}"
+                    IsVisible="{CompiledBinding Card.IsUnsupportedContract}">
+          <agent:StageIcon IconKey="{x:Static glyphs:StatusIcon.Alert}"
+                           IsVisible="{CompiledBinding Card.IsUnsupportedContract}" />
+          <TextBlock x:Name="ContractText"
+                     Text="{CompiledBinding Card.ContractText}"
+                     IsVisible="{CompiledBinding Card.IsUnsupportedContract}"
+                     Classes="tone-warning small"
+                     VerticalAlignment="Center"
+                     TextWrapping="Wrap" />
+        </StackPanel>
+
         <TextBlock x:Name="ClosedText"
                    Text="{x:Static local:KanbanCopy.Closed}"
                    IsVisible="{CompiledBinding Card.IsClosed}"

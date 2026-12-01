@@ -1,13 +1,13 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-11-29T20:11:22Z",
+    "created": "2026-12-01T02:04:08Z",
     "creators": [
       "Tool: generate-sbom.py"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://github.com/swcstudiospace/OmpOS/sbom/141f2457daa0dff71927e2e3c8090af62654139b53ba630c5429b2682c4c74e4",
+  "documentNamespace": "https://github.com/swcstudiospace/OmpOS/sbom/0b3c8a51d284eb0757e562555dca7b12980913480ec536cacd18f5bf8c61edd0",
   "name": "Autonogrammer",
   "packages": [
     {
@@ -16706,16 +16706,6 @@
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-Microsoft.Win32.Registry-5.0.0",
-      "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.OmpLauncher.Tests"
-    },
-    {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Windows.Console.ConPTY-1.24.260710001",
-      "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.OmpLauncher.Tests"
-    },
-    {
-      "relatedSpdxElement": "SPDXRef-Package-Porta.Pty-2.2.3",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.OmpLauncher.Tests"
     },

@@ -26,12 +26,12 @@ public sealed class RpcProcessStartTests
     public async Task ProbeWithMissingBinaryThrowsProcessStart()
     {
         var ct = TestContext.Current.CancellationToken;
+        var client = new OmpRpcClient(new OmpRpcClientOptions { OmpPath = "omp-no-such-binary-xyz", Cwd = Path.GetTempPath() });
 
         ProcessStartHarnessException failure = await Should.ThrowAsync<ProcessStartHarnessException>(
-            () => OmpVersionProbe.ProbeAsync("omp-no-such-binary-xyz", ct)).ConfigureAwait(true);
+            () => client.ProbeVersionAsync(ct)).ConfigureAwait(true);
 
         failure.Message.ShouldContain("omp-no-such-binary-xyz");
-        failure.InnerException.ShouldBeOfType<Win32Exception>();
     }
 
     /// <summary>

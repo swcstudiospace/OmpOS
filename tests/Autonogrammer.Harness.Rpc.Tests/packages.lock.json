@@ -207,8 +207,11 @@
       "autonogrammer.harness.abstractions": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )"
+          "Autonogrammer.Contracts": "[0.20.38, )"
         }
+      },
+      "autonogrammer.harness.omplauncher": {
+        "type": "Project"
       },
       "autonogrammer.harness.providers": {
         "type": "Project"
@@ -216,8 +219,9 @@
       "autonogrammer.harness.rpc": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Harness.Abstractions": "[0.20.31, )",
-          "Autonogrammer.Harness.Providers": "[0.20.31, )"
+          "Autonogrammer.Harness.Abstractions": "[0.20.38, )",
+          "Autonogrammer.Harness.OmpLauncher": "[0.20.38, )",
+          "Autonogrammer.Harness.Providers": "[0.20.38, )"
         }
       },
       "Microsoft.Extensions.Configuration": {

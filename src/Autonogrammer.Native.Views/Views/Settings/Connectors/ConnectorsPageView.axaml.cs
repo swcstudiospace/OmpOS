@@ -12,6 +12,7 @@ public partial class ConnectorsPageView : UserControl
 {
     private ConnectorMatrixModel? _matrix;
     private IConnectorCheckSource? _checks;
+    private readonly UiAsyncGuard _guard = new();
 
     /// <summary>Creates a view with no cards.</summary>
     public ConnectorsPageView()
@@ -35,25 +36,23 @@ public partial class ConnectorsPageView : UserControl
         Cards.ItemsSource = cards;
     }
 
-#pragma warning disable VSTHRD100 // The click handler is the button boundary. The check is awaited and a failure stays on the card.
-    private async void OnCheckClick(object? sender, RoutedEventArgs e)
+    private void OnCheckClick(object? sender, RoutedEventArgs e)
     {
-        if (_checks is null || _matrix is null || sender is not Button { Tag: string serverId })
+        if (_checks is { } checks && _matrix is { } matrix && sender is Button { Tag: string serverId })
         {
-            return;
+            _guard.Run(() => ApplyCheckAsync(checks, matrix, serverId), "ConnectorsPageView.Check");
         }
-
-        var snapshot = await _checks.CheckAsync(serverId, CancellationToken.None).ConfigureAwait(true);
-        if (Cards.ItemsSource is not IEnumerable<ConnectorCardModel> cards)
-        {
-            return;
-        }
-
-        var card = cards.FirstOrDefault(item => string.Equals(item.ServerId, serverId, StringComparison.Ordinal));
-        card?.ApplyCheck(snapshot.State, _matrix.Rows(serverId, snapshot.ToolNames), _matrix.ServerState(serverId));
     }
 
-#pragma warning restore VSTHRD100
+    private async Task ApplyCheckAsync(IConnectorCheckSource checks, ConnectorMatrixModel matrix, string serverId)
+    {
+        var snapshot = await checks.CheckAsync(serverId, CancellationToken.None).ConfigureAwait(true);
+        if (Cards.ItemsSource is IEnumerable<ConnectorCardModel> cards)
+        {
+            var card = cards.FirstOrDefault(item => string.Equals(item.ServerId, serverId, StringComparison.Ordinal));
+            card?.ApplyCheck(snapshot.State, matrix.Rows(serverId, snapshot.ToolNames), matrix.ServerState(serverId));
+        }
+    }
 
     // A server-level change writes the server policy, then redraws the card's tool rows, since the server policy sets each tool's effective
     // state. A selection the matrix already holds writes nothing, so the initial binding leaves the permissions file as it is.

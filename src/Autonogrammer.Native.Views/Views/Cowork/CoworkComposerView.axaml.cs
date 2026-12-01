@@ -9,6 +9,7 @@ namespace Autonogrammer.Native.Views.Cowork;
 public partial class CoworkComposerView : UserControl
 {
     private CoworkConversationModel? _model;
+    private readonly UiAsyncGuard _guard = new();
 
     /// <summary>Creates the view.</summary>
     public CoworkComposerView()
@@ -79,28 +80,29 @@ public partial class CoworkComposerView : UserControl
         }
     }
 
-#pragma warning disable VSTHRD100 // The click handler is the button boundary. The model awaits the host.
-    private async void OnSendClick(object? sender, RoutedEventArgs e)
+
+
+    private void OnSendClick(object? sender, RoutedEventArgs e)
     {
-        if (_model is not null)
+        if (_model is { } model)
         {
-            await _model.TrySendAsync().ConfigureAwait(true);
+            _guard.Run(async () => await model.TrySendAsync().ConfigureAwait(false), "CoworkComposerView.Send");
         }
     }
 
-    private async void OnRetryClick(object? sender, RoutedEventArgs e)
+    private void OnRetryClick(object? sender, RoutedEventArgs e)
     {
-        if (_model is not null)
+        if (_model is { } model)
         {
-            await _model.RetryAsync().ConfigureAwait(true);
+            _guard.Run(model.RetryAsync, "CoworkComposerView.Retry");
         }
     }
 
-    private async void OnSteerClick(object? sender, RoutedEventArgs e)
+    private void OnSteerClick(object? sender, RoutedEventArgs e)
     {
-        if (_model is not null)
+        if (_model is { } model)
         {
-            await _model.SteerAsync().ConfigureAwait(true);
+            _guard.Run(model.SteerAsync, "CoworkComposerView.Steer");
         }
     }
 #pragma warning restore VSTHRD100

@@ -54,6 +54,24 @@ public sealed class CoworkSessionMetaStoreTests
         File.ReadAllText(store.FilePath).ShouldBe(oversized);
     }
 
+    [Fact]
+    public void AnUnknownSchemaVersionIsQuarantinedAndReadsAsEmpty()
+    {
+        using var directory = new TempState();
+        var key = CoworkAccountFolder.KeyFromSubject("subject-meta-version");
+        var store = new CoworkSessionMetaStore(directory.Path, key);
+        Directory.CreateDirectory(Path.GetDirectoryName(store.FilePath)!);
+        File.WriteAllText(store.FilePath, """{"schemaVersion":999,"sessions":{"s-1":{"projectId":"p-1"}}}""");
+
+        Should.Throw<InvalidDataException>(() => store.Get("s-1"));
+        Directory.GetFiles(Path.GetDirectoryName(store.FilePath)!, "session-meta.json.quarantined-*").Length.ShouldBe(1);
+        File.Exists(store.FilePath).ShouldBeFalse();
+
+        store.Get("s-1").ShouldBeNull();
+        store.Upsert("s-1", new CoworkSessionMeta { ProjectId = "p-1" });
+        store.Get("s-1").ShouldNotBeNull();
+    }
+
     private sealed class TempState : IDisposable
     {
         public TempState()

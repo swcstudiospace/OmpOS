@@ -18,7 +18,8 @@ public sealed class CoworkSessionMetaStore
 
     /// <summary>The largest file that is read or written, in bytes.</summary>
     public const int MaxFileBytes = 256 * 1024;
-
+    /// <summary>The schema version this build reads and writes. A file with any other version is quarantined and reported as unreadable.</summary>
+    public const int CurrentSchemaVersion = 1;
     private readonly CoworkJsonFile<CoworkSessionMetaDocument> _file;
 
     /// <summary>Initializes a new instance of the <see cref="CoworkSessionMetaStore"/> class.</summary>
@@ -43,7 +44,7 @@ public sealed class CoworkSessionMetaStore
     public CoworkSessionMeta? Get(string sessionId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(sessionId);
-        var document = _file.Read();
+        var document = RequireCurrentSchema(_file.Read());
         return document.Sessions is not null && document.Sessions.TryGetValue(sessionId, out var entry)
             ? ToMeta(entry)
             : null;
@@ -57,6 +58,7 @@ public sealed class CoworkSessionMetaStore
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(sessionId);
         ArgumentNullException.ThrowIfNull(meta);
+        RequireCurrentSchema(_file.Read());
         _file.Update(document =>
         {
             document.Sessions ??= new Dictionary<string, CoworkSessionMetaEntry>(StringComparer.Ordinal);
@@ -69,6 +71,16 @@ public sealed class CoworkSessionMetaStore
                 Extra = document.Sessions.TryGetValue(sessionId, out var existing) ? existing.Extra : null,
             };
         });
+    }
+    private CoworkSessionMetaDocument RequireCurrentSchema(CoworkSessionMetaDocument document)
+    {
+        if (document.SchemaVersion == CurrentSchemaVersion)
+        {
+            return document;
+        }
+
+        _file.Quarantine();
+        throw new InvalidDataException("The Cowork session metadata file has an unsupported schema version: " + document.SchemaVersion + ".");
     }
 
     private static CoworkSessionMeta ToMeta(CoworkSessionMetaEntry entry) =>
@@ -89,7 +101,7 @@ public sealed class CoworkSessionMetaStore
     public IReadOnlyList<CoworkFolderGrant> ListFolderGrants(string sessionId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(sessionId);
-        var document = _file.Read();
+        var document = RequireCurrentSchema(_file.Read());
         if (document.Sessions is null || !document.Sessions.TryGetValue(sessionId, out var entry) || entry.Extra is null || !entry.Extra.TryGetValue("folderGrants", out var element) || element.ValueKind != JsonValueKind.Array)
         {
             return [];

@@ -1567,6 +1567,22 @@ Source: owner directive (parent brief) via task T9013-arch (correlation 901308c5
 
 **Plans**: 84-01-PLAN.md — executed 2026-11-26 (flip landed; see `.planning/phases/84-sota-quality-and-cutover-gate/84-VERIFICATION.md`)
 
+### Phase 85: Supervision and observability (follow-up, re-activated 2026-12-01)
+
+**Goal**: A multi-hour session survives an omp crash and is diagnosable after the fact. Re-activates the superseded v0.18.0 SOTA-80 scope (supervision, desktop observability, coverage gate, contract versions, probe policy) against the post-cutover tree. Delivered: RPC session supervisor, desktop file logging + crash handling + crash-restore marker, CI coverage floor, schemaVersion enforcement with Kanban unsupported-contract state, unified omp version probe with warn-not-fail pin.
+**Requirements**: SOTA-80-1 to SOTA-80-6 (re-derived; see `85-CONTEXT.md` in `.planning/phases/85-supervision-and-observability/`)
+**Depends on**: v0.17.0 phases 79-84 landed (supervision wraps the production RPC transport).
+**UI hint**: no new visuals except the Kanban unsupported-contract card state.
+**Success Criteria** (what must be TRUE):
+  1. The supervisor respawns a dead omp, replays `switch_session` on the same session file and re-admits queued follow-ups; the user sees a reconnect state. Verify: integration test that kills a fake omp mid-prompt.
+  2. The desktop head writes a rolling, size-capped file log with session/checkpoint ids in scope. Verify: logging tests.
+  3. Global handlers log and persist crash markers; async void is absent from production code. Verify: crash tests + architecture test.
+  4. CI fails below a per-assembly coverage floor for `Harness.*` / `Sessions.*`. Verify: gate script + below-floor fixture run.
+  5. Stage/graph files carry `schemaVersion`; observers quarantine unknown versions; Kanban shows an explicit unsupported-contract state. Verify: observer tests with mismatched-version fixtures.
+  6. One `OmpVersionProbe` implementation; the pin warns on newer minor and hard-fails only on `negotiate_protocol` mismatch. Verify: pin tests.
+
+**Plans**: 85-01-PLAN.md — executed 2026-12-01 (see `.planning/phases/85-supervision-and-observability/85-SUMMARY.md`)
+
 ### Progress (v0.17.0)
 
 Planned 2026-11-23. Phases 79 and 80 executed and verified 2026-11-24 (80 passed with the bootstrap caveat in `80-VERIFICATION.md`); 81-01 and 82-01 plans authored. ADR-0038 Accepted 2026-11-26 at the Phase 84 cutover gate (RPC default flip landed; `Harness:Adapter=Acp` remains the supported rollback).
@@ -1579,3 +1595,4 @@ Planned 2026-11-23. Phases 79 and 80 executed and verified 2026-11-24 (80 passed
 | 82. Plugin code-connectivity | TBD | Planned; depends on Phase 80 |
 | 83. ACP/RPC boundary and remote parity | TBD | Planned; depends on Phases 80, 82 |
 | 84. SOTA quality and cutover gate | 84-01-PLAN.md | Complete (flip landed 2026-11-26; RPC default, ACP rollback) |
+| 85. Supervision and observability (follow-up) | 85-01-PLAN.md | Complete 2026-12-01 (see 85-SUMMARY.md); CI on PR |

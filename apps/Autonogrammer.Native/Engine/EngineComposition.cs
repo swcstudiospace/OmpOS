@@ -232,6 +232,7 @@ internal sealed record EngineComposition(InProcessEngineHost Host, IToolApproval
             OmpPath = ompPath ?? "omp",
             EnvironmentVariables = ResolveRpcEnvironment(plan, options),
             ExtraArguments = plan.ExtraArguments,
+            VersionWarning = static message => System.Diagnostics.Trace.TraceWarning($"RPC engine: {message}"),
         };
         var pending = new PendingPermissionResolver();
         var bridge = new EngineToolApprovalBridge(pending, allowedKinds);

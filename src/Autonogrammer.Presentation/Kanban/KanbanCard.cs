@@ -49,6 +49,11 @@ public sealed record KanbanCard
 
     /// <summary>Gets <c>Stale, no recent heartbeat</c> for a stale card, which the view gives to screen readers; null otherwise.</summary>
     public string? StaleLabel { get; init; }
+    /// <summary>Gets whether the card's state file uses a contract version this build cannot read.</summary>
+    public bool IsUnsupportedContract => State?.IsUnsupportedContract ?? false;
+
+    /// <summary>Gets <c>Unsupported contract version</c> for such a card, which the view gives to screen readers; null otherwise.</summary>
+    public string? ContractText { get; init; }
 
     /// <summary>Gets whether the runtime session cannot be reached, which the card draws as its error state.</summary>
     public bool IsError => State?.Status == RuntimeStatus.Unreachable;

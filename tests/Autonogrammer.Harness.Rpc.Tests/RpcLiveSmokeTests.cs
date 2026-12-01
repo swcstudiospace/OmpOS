@@ -57,8 +57,9 @@ public sealed class RpcLiveSmokeTests
     public async Task VersionProbeParsesInstalledRelease()
     {
         var ct = TestContext.Current.CancellationToken;
+        var client = new OmpRpcClient(new OmpRpcClientOptions { OmpPath = "omp", Cwd = Path.GetTempPath() });
 
-        OmpVersion version = await OmpVersionProbe.ProbeAsync("omp", ct).ConfigureAwait(true);
+        OmpVersion version = await client.ProbeVersionAsync(ct).ConfigureAwait(true);
 
         version.Major.ShouldBeGreaterThan(0);
         version.ToString().ShouldStartWith($"{version.Major}.{version.Minor}.");

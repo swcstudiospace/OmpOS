@@ -39,4 +39,11 @@ public sealed record OmpRpcClientOptions
     /// put secrets here: argv is visible to other processes.
     /// </summary>
     public IReadOnlyList<string> ExtraArguments { get; init; } = [];
+
+    /// <summary>
+    /// Gets the callback that receives a warning when the probed omp is outside the verified release line.
+    /// The session still starts: only an unparseable version or a <c>negotiate_protocol</c> mismatch fails the start.
+    /// Null (the default) means the warning is dropped; composition roots that surface omp status should forward it to their log.
+    /// </summary>
+    public Action<string>? VersionWarning { get; init; }
 }

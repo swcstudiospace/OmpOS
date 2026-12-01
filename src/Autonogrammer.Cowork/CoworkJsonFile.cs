@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
 
@@ -89,6 +90,40 @@ internal sealed class CoworkJsonFile<T>
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
             throw new InvalidDataException("The Cowork file could not be read: " + Path.GetFileName(FilePath), exception);
+        }
+    }
+
+    /// <summary>Moves the file aside with a timestamped suffix so a newer or corrupt schema stops being read. Missing files are a no-op.</summary>
+    /// <returns>True when a file was moved.</returns>
+    public bool Quarantine()
+    {
+        lock (_gate)
+        {
+            if (!File.Exists(FilePath))
+            {
+                return false;
+            }
+
+            string stamp = DateTime.UtcNow.ToString("yyyyMMddTHHmmssZ", CultureInfo.InvariantCulture);
+            string target = FilePath + ".quarantined-" + stamp;
+            for (int attempt = 1; File.Exists(target) || Directory.Exists(target); attempt++)
+            {
+                target = FilePath + ".quarantined-" + stamp + "-" + attempt.ToString(CultureInfo.InvariantCulture);
+            }
+
+            try
+            {
+                File.Move(FilePath, target);
+                return true;
+            }
+            catch (IOException)
+            {
+                return false;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return false;
+            }
         }
     }
 

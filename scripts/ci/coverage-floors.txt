@@ -1,0 +1,41 @@
+# Per-assembly line-coverage floors (percent), measured 2026-12-01 on Linux
+# (Debug build, live services unavailable) minus a 2-point margin for
+# Debug-vs-Release drift. Bump a floor only when its assembly's measured level
+# rises; never lower one to make CI pass.
+#
+# Excluded on purpose, with the reason recorded:
+# - Autonogrammer.Harness.ComputerUse.{MacOS,Windows,X11}: per-OS variance; the
+#   Linux gate would pin them near zero.
+# - Autonogrammer.Sessions.Postgres, Autonogrammer.Cowork.Memory.Postgres: need
+#   live services; measure them in CI once the gate runs green, then add floors.
+# - *.Tests, *.Fixtures, *.Probe: test/support assemblies, not product code.
+Autonogrammer.Harness.Abstractions 58
+Autonogrammer.Harness.Acp 83
+Autonogrammer.Harness.Agent 92
+Autonogrammer.Harness.AgentLoop 84
+Autonogrammer.Harness.Automations 89
+Autonogrammer.Harness.BrowserUse 76
+Autonogrammer.Harness.Completion 81
+Autonogrammer.Harness.ComputerUse 75
+Autonogrammer.Harness.ComputerUse.Abstractions 28
+
+Autonogrammer.Harness.InMemory 93
+Autonogrammer.Harness.Isolation 76
+Autonogrammer.Harness.Mcp 87
+Autonogrammer.Harness.McpGateway 91
+Autonogrammer.Harness.Notifications 65
+Autonogrammer.Harness.OmpConfig 86
+Autonogrammer.Harness.OmpLauncher 75
+Autonogrammer.Harness.PluginBundles 67
+Autonogrammer.Harness.Plugins 87
+Autonogrammer.Harness.Providers 81
+Autonogrammer.Harness.Registry 80
+Autonogrammer.Harness.Remote 87
+Autonogrammer.Harness.RemoteProvision 85
+Autonogrammer.Harness.Rpc 78
+Autonogrammer.Harness.Secrets 78
+Autonogrammer.Harness.Secrets.Os 51
+Autonogrammer.Harness.Terminal 82
+Autonogrammer.Harness.Workspace 85
+Autonogrammer.Harness.Worktrees 79
+Autonogrammer.Sessions 93

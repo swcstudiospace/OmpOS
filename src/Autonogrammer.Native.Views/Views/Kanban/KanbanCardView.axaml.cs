@@ -116,7 +116,7 @@ internal partial class KanbanCardView : UserControl
     internal bool IsSteerOpen => SteerFlyout.IsOpen;
 
     /// <summary>Gets the controls that hold text, for a font walk.</summary>
-    internal IEnumerable<TextBlock> TextParts => [TitleText, KindText, ModelText, ActivityText, StaleText, DisconnectedText, ClosedText, TaskField, GraphField, LessonsField, LeaseField];
+    internal IEnumerable<TextBlock> TextParts => [TitleText, KindText, ModelText, ActivityText, StaleText, DisconnectedText, ContractText, ClosedText, TaskField, GraphField, LessonsField, LeaseField];
 
     /// <summary>Makes the card the board's current card: only the current card and its Steer button are tab stops.</summary>
     /// <param name="current">True for the current card.</param>
