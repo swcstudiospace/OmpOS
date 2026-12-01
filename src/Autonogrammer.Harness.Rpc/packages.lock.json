@@ -32,8 +32,11 @@
       "autonogrammer.harness.abstractions": {
         "type": "Project",
         "dependencies": {
-          "Autonogrammer.Contracts": "[0.20.31, )"
+          "Autonogrammer.Contracts": "[0.20.38, )"
         }
+      },
+      "autonogrammer.harness.omplauncher": {
+        "type": "Project"
       },
       "autonogrammer.harness.providers": {
         "type": "Project"

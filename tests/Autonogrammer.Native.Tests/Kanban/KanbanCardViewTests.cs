@@ -128,6 +128,28 @@ public sealed class KanbanCardViewTests
         }, TestContext.Current.CancellationToken).ConfigureAwait(true);
     }
 
+    /// <summary>A card whose state file uses an unreadable contract version says so in words. The contract flag is independent of stale and disconnected.</summary>
+    [Fact]
+    public async Task AnUnsupportedContractSaysSoInWords()
+    {
+        await using var session = TestAppBuilder.StartSession();
+        await session.Dispatch(() =>
+        {
+            using var fixture = KanbanFixture.Open((fake, clock) =>
+            {
+                fake.Sessions.Add(KanbanFixture.Session(clock, "run-1", SessionLifecycle.Running, "Quiet run", minutesAgo: 0));
+            });
+            fixture.Board.SetUnsupportedContract("run-1").ShouldBeTrue();
+            fixture.Settle();
+
+            var words = ViewHarness.VisibleTexts(fixture.View.CardViewOf("run-1")!);
+            words.ShouldContain("Unsupported contract version", StringComparer.Ordinal);
+            words.ShouldNotContain("Disconnected, the engine dropped", StringComparer.Ordinal);
+            AutomationProperties.GetName(fixture.View.CardViewOf("run-1")!).ShouldNotBeNull().ShouldContain("Unsupported contract version", Case.Sensitive);
+            fixture.Board.SetUnsupportedContract("missing-1").ShouldBeFalse();
+        }, TestContext.Current.CancellationToken).ConfigureAwait(true);
+    }
+
     /// <summary>A closed session stays on the board as a card in a terminal column and says it is closed.</summary>
     [Fact]
     public async Task AClosedSessionStaysAsACardInTheArchivedColumn()

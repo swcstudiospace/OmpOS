@@ -36,6 +36,7 @@ public sealed class KanbanBoardModel : ObservableModel, IDisposable
     private const int MaxTitleChars = 200;
     private const int MaxModelChars = 80;
     private const string StaleText = "Stale, no recent heartbeat";
+    private const string UnsupportedContractText = "Unsupported contract version";
     private const string UnreachableText = "Session unreachable";
     private const string NoStatusText = "No status";
     private const string ModelUnknownText = "Model unknown";
@@ -207,6 +208,22 @@ public sealed class KanbanBoardModel : ObservableModel, IDisposable
         }
 
         entry.State = state.WithStale(isStale);
+        Rebuild();
+        return true;
+    }
+
+    /// <summary>Marks the contract of a chat unsupported after a state-file schema check rejected it. The status and the placement are unchanged.</summary>
+    /// <param name="sessionId">The session whose contract was rejected.</param>
+    /// <returns>True when the chat is on the board and has a runtime status; false otherwise, with nothing changed.</returns>
+    public bool SetUnsupportedContract(string sessionId)
+    {
+        ArgumentNullException.ThrowIfNull(sessionId);
+        if (!_entries.TryGetValue(sessionId, out var entry) || entry.State is not { } state)
+        {
+            return false;
+        }
+
+        entry.State = state.WithUnsupportedContract();
         Rebuild();
         return true;
     }
@@ -594,17 +611,12 @@ public sealed class KanbanBoardModel : ObservableModel, IDisposable
         var modelProvider = ModelProviderTextOf(model, provider);
         var stale = state?.IsStale == true;
         var error = state?.Status == RuntimeStatus.Unreachable;
+        var unsupported = state?.IsUnsupportedContract == true;
         var name = $"{title}, {statusText}, {modelProvider}, {lastActivity}";
         var kindText = KindTextOf(entry.Kind);
-        if (stale)
-        {
-            name += ", " + StaleText;
-        }
-
-        if (error)
-        {
-            name += ", " + UnreachableText;
-        }
+        AppendNamePart(ref name, stale, StaleText);
+        AppendNamePart(ref name, error, UnreachableText);
+        AppendNamePart(ref name, unsupported, UnsupportedContractText);
 
         var disconnected = error ? DisconnectedText : null;
         var spoken = $"{name}, {kindText}";
@@ -633,6 +645,7 @@ public sealed class KanbanBoardModel : ObservableModel, IDisposable
             StatusText = statusText,
             StaleLabel = stale ? StaleText : null,
             ErrorText = error ? UnreachableText : null,
+            ContractText = unsupported ? UnsupportedContractText : null,
             AccessibleName = name,
             Kind = entry.Kind,
             KindText = kindText,
@@ -648,6 +661,14 @@ public sealed class KanbanBoardModel : ObservableModel, IDisposable
         SessionKind.Terminal => "Terminal",
         _ => "Chat",
     };
+
+    private static void AppendNamePart(ref string name, bool present, string text)
+    {
+        if (present)
+        {
+            name += ", " + text;
+        }
+    }
 
     /// <summary>A placement the user made, and the runtime status the card had when it was made.</summary>
     private sealed record Placement(UserSettableStatus Status, RuntimeStatus? PlacedAt);

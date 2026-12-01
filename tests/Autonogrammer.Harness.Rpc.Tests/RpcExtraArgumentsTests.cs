@@ -114,10 +114,10 @@ public sealed class RpcExtraArgumentsTests
             }));
     }
 
-    /// <summary>An out-of-pin omp is still refused before the engine spawn even when extra arguments are present.</summary>
+    /// <summary>An out-of-pin omp warns and still starts: the probe stays argument-free and the spawn carries the extra arguments.</summary>
     [Fact]
     [SupportedOSPlatform("linux")]
-    public async Task CreateSessionAsync_OutOfPinWithExtraArguments_ThrowsBeforeEngineSpawn()
+    public async Task CreateSessionAsync_OutOfPinWithExtraArguments_WarnsAndSpawnsWithThem()
     {
         if (!OperatingSystem.IsLinux())
         {
@@ -137,18 +137,24 @@ public sealed class RpcExtraArgumentsTests
                 new UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
                 ct).ConfigureAwait(true);
             File.SetUnixFileMode(ompPath, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+            var warnings = new List<string>();
             var client = new OmpRpcClient(new OmpRpcClientOptions
             {
                 OmpPath = ompPath,
                 Cwd = directory,
                 ExtraArguments = ["--no-extensions", "-e", "/plugins/ext"],
+                VersionWarning = warnings.Add,
             });
 
-            ProcessStartHarnessException failure = await Should.ThrowAsync<ProcessStartHarnessException>(
+            await Should.ThrowAsync<HarnessException>(
                 () => client.CreateSessionAsync(ct)).ConfigureAwait(true);
 
-            failure.Message.ShouldContain("omp 19.0.0 is outside the pinned 19.1.x range.", Case.Sensitive);
-            (await File.ReadAllTextAsync(log, ct).ConfigureAwait(true)).ShouldBe("--version\n");
+            warnings.ShouldHaveSingleItem().ShouldContain("19.0.0", Case.Sensitive);
+            string invocations = await File.ReadAllTextAsync(log, ct).ConfigureAwait(true);
+            string[] lines = invocations.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+            lines[0].ShouldBe("--version");
+            lines.Length.ShouldBeGreaterThan(1, "the engine spawn must follow the probe");
+            lines[1].ShouldContain("--no-extensions", Case.Sensitive);
         }
         finally
         {

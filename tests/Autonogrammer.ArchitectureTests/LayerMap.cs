@@ -104,6 +104,8 @@ internal static class LayerMap
         ("Autonogrammer.Harness.OmpConfig", "Autonogrammer.Harness.Providers"),
         // intentional: the RPC session maps prompt failures through the provider error mapper
         ("Autonogrammer.Harness.Rpc", "Autonogrammer.Harness.Providers"),
+        // intentional: the RPC client probes the installed omp through the launcher's version probe (SOTA-80-6 probe dedup)
+        ("Autonogrammer.Harness.Rpc", "Autonogrammer.Harness.OmpLauncher"),
         // intentional: the remote transport speaks ACP and materialises the AgentLoop launch plan on the remote host
         ("Autonogrammer.Harness.Remote", "Autonogrammer.Harness.Acp"),
         ("Autonogrammer.Harness.Remote", "Autonogrammer.Harness.AgentLoop"),

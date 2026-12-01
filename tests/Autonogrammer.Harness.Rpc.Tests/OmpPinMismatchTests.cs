@@ -7,12 +7,14 @@ using Xunit;
 namespace Autonogrammer.Harness.Rpc.Tests;
 
 /// <summary>
-/// Verifies the omp version pin refuses an out-of-pin release through the public start paths, before the engine
-/// process is spawned.
+/// The omp version gate warns past the verified line and lets the session start: only an unparseable version
+/// fails before any engine spawn, and only a handshake mismatch fails after it.
 /// </summary>
 /// <remarks>
-/// The fake omp is a POSIX shell script. It reports an out-of-pin version for <c>--version</c> and logs every
-/// invocation. An engine spawn would add a line to that log, so the log shows whether the start reached spawning.
+/// The fake omp is a POSIX shell script. It reports the scripted version for <c>--version</c> and logs every
+/// invocation. An engine spawn adds lines to that log, so the log shows whether the start reached spawning.
+/// The fake exits right after reporting, so a spawn that proceeds past the gate fails the handshake immediately
+/// instead of hanging.
 /// </remarks>
 public sealed class OmpPinMismatchTests : IDisposable
 {
@@ -38,15 +40,15 @@ public sealed class OmpPinMismatchTests : IDisposable
         }
     }
 
-    /// <summary>Each out-of-pin release, on either side of the 19.1 line, is refused before any engine spawn.</summary>
-    /// <param name="version">The out-of-pin release the fake omp reports.</param>
+    /// <summary>An off-line release warns and still spawns: the handshake, not the probe, is the hard gate.</summary>
+    /// <param name="version">A release outside the verified 19.1.x line.</param>
     [Theory]
     [InlineData("19.0.0")]
     [InlineData("19.2.0")]
     [InlineData("18.12.6")]
     [InlineData("20.1.0")]
     [SupportedOSPlatform("linux")]
-    public async Task CreateSessionAsync_OutOfPinVersion_ThrowsBeforeEngineSpawn(string version)
+    public async Task CreateSessionAsync_OffLineVersion_WarnsAndSpawns(string version)
     {
         if (!OperatingSystem.IsLinux())
         {
@@ -54,23 +56,33 @@ public sealed class OmpPinMismatchTests : IDisposable
         }
 
         // Arrange
-        WriteFakeOmp(version);
-        var client = new OmpRpcClient(new OmpRpcClientOptions { OmpPath = _ompPath, Cwd = _directory });
+        WriteFakeOmp($"omp/{version}");
+        var warnings = new List<string>();
+        var client = new OmpRpcClient(new OmpRpcClientOptions
+        {
+            OmpPath = _ompPath,
+            Cwd = _directory,
+            VersionWarning = warnings.Add,
+            HandshakeTimeout = TimeSpan.FromSeconds(5),
+            CommandTimeout = TimeSpan.FromSeconds(5),
+        });
         var ct = TestContext.Current.CancellationToken;
 
-        // Act & Assert
-        ProcessStartHarnessException failure = await Should.ThrowAsync<ProcessStartHarnessException>(
-            () => client.CreateSessionAsync(ct)).ConfigureAwait(true);
+        // Act: the start proceeds past the gate and fails the handshake against the exiting fake.
+        await Should.ThrowAsync<HarnessException>(
+            async () => await client.CreateSessionAsync(ct).ConfigureAwait(false)).ConfigureAwait(true);
 
-        failure.Message.ShouldContain($"omp {version} is outside the pinned 19.1.x range.");
-        string invocations = await File.ReadAllTextAsync(_invocationLog, ct).ConfigureAwait(true);
-        invocations.ShouldBe("--version\n");
+        // Assert
+        warnings.ShouldHaveSingleItem().ShouldContain(version, Case.Sensitive);
+        string[] invocations = await File.ReadAllLinesAsync(_invocationLog, ct).ConfigureAwait(true);
+        invocations.Length.ShouldBeGreaterThan(1, "the engine spawn must follow the version probe");
+        invocations[0].ShouldBe("--version");
     }
 
-    /// <summary>The resume path applies the same pin check and refuses an out-of-pin release before any engine spawn.</summary>
+    /// <summary>An unparseable version fails before any engine spawn.</summary>
     [Fact]
     [SupportedOSPlatform("linux")]
-    public async Task ResumeSessionAsync_OutOfPinVersion_ThrowsBeforeEngineSpawn()
+    public async Task CreateSessionAsync_UnparseableVersion_ThrowsBeforeEngineSpawn()
     {
         if (!OperatingSystem.IsLinux())
         {
@@ -78,27 +90,33 @@ public sealed class OmpPinMismatchTests : IDisposable
         }
 
         // Arrange
-        WriteFakeOmp("19.0.0");
-        var client = new OmpRpcClient(new OmpRpcClientOptions { OmpPath = _ompPath, Cwd = _directory });
+        WriteFakeOmp("not a version at all");
+        var warnings = new List<string>();
+        var client = new OmpRpcClient(new OmpRpcClientOptions
+        {
+            OmpPath = _ompPath,
+            Cwd = _directory,
+            VersionWarning = warnings.Add,
+        });
         var ct = TestContext.Current.CancellationToken;
 
         // Act & Assert
-        ProcessStartHarnessException failure = await Should.ThrowAsync<ProcessStartHarnessException>(
-            () => client.ResumeSessionAsync(Path.Combine(_directory, "session.jsonl"), ct)).ConfigureAwait(true);
+        await Should.ThrowAsync<ProcessStartHarnessException>(
+            async () => await client.CreateSessionAsync(ct).ConfigureAwait(false)).ConfigureAwait(true);
 
-        failure.Message.ShouldContain("omp 19.0.0 is outside the pinned 19.1.x range.");
-        string invocations = await File.ReadAllTextAsync(_invocationLog, ct).ConfigureAwait(true);
-        invocations.ShouldBe("--version\n");
+        warnings.ShouldBeEmpty();
+        string[] invocations = await File.ReadAllLinesAsync(_invocationLog, ct).ConfigureAwait(true);
+        invocations.ShouldBe(["--version"]);
     }
 
-    /// <summary>Writes an executable fake omp that reports <paramref name="version"/> and logs each invocation.</summary>
-    /// <param name="version">The release the fake reports for <c>--version</c>.</param>
+    /// <summary>Writes an executable fake omp that prints <paramref name="line"/> and logs each invocation.</summary>
+    /// <param name="line">The line the fake prints for every invocation.</param>
     [SupportedOSPlatform("linux")]
-    private void WriteFakeOmp(string version)
+    private void WriteFakeOmp(string line)
     {
         string script = "#!/bin/sh\n"
             + $"echo \"$*\" >> '{_invocationLog}'\n"
-            + $"echo 'omp/{version}'\n";
+            + $"echo '{line}'\n";
         File.WriteAllText(_ompPath, script, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
         File.SetUnixFileMode(_ompPath, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
     }

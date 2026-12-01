@@ -1,11 +1,13 @@
 using System.Diagnostics.CodeAnalysis;
 using Autonogrammer.Harness.Abstractions;
+using Autonogrammer.Harness.OmpLauncher;
 
 namespace Autonogrammer.Harness.Rpc;
 
 /// <summary>
-/// Composition root for the omp RPC client. Each session start probes the installed version, enforces the
-/// <c>19.1.x</c> pin, spawns the engine, and completes the handshake. A failed start tears the process down.
+/// Composition root for the omp RPC client. Each session start probes the installed version, warns past the
+/// verified <c>19.1.x</c> line, spawns the engine, and completes the handshake. The handshake's
+/// <c>negotiate_protocol</c> mismatch stays the hard version failure (SOTA-80-6). A failed start tears the process down.
 /// </summary>
 /// <remarks>
 /// The pin moved 18.12.x → 19.1.x in Phase 80 on the Phase 79 ledger
@@ -40,12 +42,55 @@ public sealed class OmpRpcClient
 
     /// <summary>Probes the installed omp version without starting an RPC session.</summary>
     /// <param name="cancellationToken">Cancels the probe.</param>
-    public Task<OmpVersion> ProbeVersionAsync(CancellationToken cancellationToken) =>
-        OmpVersionProbe.ProbeAsync(_options.OmpPath, cancellationToken);
+    public async Task<OmpVersion> ProbeVersionAsync(CancellationToken cancellationToken)
+    {
+        string executable = ResolveOnPath(_options.OmpPath);
+        OmpVersionProbeResult result = await OmpLauncher.OmpVersionProbe.ProbeAsync(executable, cancellationToken, argument: "--version").ConfigureAwait(false);
+        return result switch
+        {
+            OmpVersionReported(var text) => OmpVersion.Parse(text),
+            OmpVersionProbeFailed(var failure, _, var detail) => throw new ProcessStartHarnessException(
+                $"Probing '{executable} --version' failed ({failure}): {detail}."),
+            _ => throw new ProcessStartHarnessException($"Probing '{executable} --version' returned an unknown result."),
+        };
+    }
+
+    private static string ResolveOnPath(string ompPath)
+    {
+        if (Path.IsPathRooted(ompPath))
+        {
+            return ompPath;
+        }
+
+        string? path = Environment.GetEnvironmentVariable("PATH");
+        if (!string.IsNullOrEmpty(path))
+        {
+            foreach (string directory in path.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
+            {
+                if (!Path.IsPathRooted(directory))
+                {
+                    continue;
+                }
+
+                string candidate = Path.Combine(directory, ompPath);
+                if (!File.Exists(candidate))
+                {
+                    continue;
+                }
+
+                if (OperatingSystem.IsWindows() || (File.GetUnixFileMode(candidate) & (UnixFileMode.UserExecute | UnixFileMode.GroupExecute | UnixFileMode.OtherExecute)) != UnixFileMode.None)
+                {
+                    return candidate;
+                }
+            }
+        }
+
+        throw new ProcessStartHarnessException($"'{ompPath}' was not found on PATH and is not an absolute path.");
+    }
 
     /// <summary>Starts omp in RPC mode, completes the v2 handshake, and returns a ready session.</summary>
     /// <param name="cancellationToken">Cancels the start.</param>
-    /// <exception cref="ProcessStartHarnessException">The installed omp is outside the pinned release line.</exception>
+    /// <exception cref="ProcessStartHarnessException">The omp executable is missing, unreadable, or unparseable.</exception>
     public Task<IOmpSession> CreateSessionAsync(CancellationToken cancellationToken) =>
         OpenAsync(session => session.CreateAsync(cancellationToken), cancellationToken);
 
@@ -61,10 +106,9 @@ public sealed class OmpRpcClient
     private async Task<IOmpSession> OpenAsync(Func<OmpRpcSession, Task> start, CancellationToken cancellationToken)
     {
         OmpVersion version = await ProbeVersionAsync(cancellationToken).ConfigureAwait(false);
-        if (!version.IsPinnedRelease)
+        if (version is not { Major: OmpVersion.PinnedMajor, Minor: OmpVersion.PinnedMinor })
         {
-            throw new ProcessStartHarnessException(
-                $"omp {version} is outside the pinned {OmpVersion.PinnedMajor}.{OmpVersion.PinnedMinor}.x range.");
+            _options.VersionWarning?.Invoke($"omp {version} is outside the verified {OmpVersion.PinnedMajor}.{OmpVersion.PinnedMinor}.x line; proceeding because only a negotiate_protocol mismatch is a hard failure.");
         }
 
         OmpRpcProcess process = OmpRpcProcess.Start(_options.OmpPath, _options.Cwd, _options.EnvironmentVariables, _options.ExtraArguments);

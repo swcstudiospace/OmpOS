@@ -1,3 +1,5 @@
+using Autonogrammer.Native.Agents;
+using Autonogrammer.Native.Logging;
 using Avalonia;
 
 namespace Autonogrammer.Native;
@@ -24,7 +26,13 @@ internal static class Program
     /// <param name="args">Command-line arguments passed to the desktop lifetime.</param>
     /// <returns>The process exit code.</returns>
     [STAThread]
-    public static int Main(string[] args) => BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+    public static int Main(string[] args)
+    {
+        var loop = AgentLoopEnvironment.Resolve();
+        DesktopLogging.AddFileSink(loop.StateRoot);
+        DesktopLogging.InstallCrashHandler(loop.StateRoot);
+        return BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+    }
 
     /// <summary>
     /// Builds the application with the windowing platform detected at run time. The head of the Agent Panel (the engines of N sessions,

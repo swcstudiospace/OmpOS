@@ -87,6 +87,8 @@ internal sealed class AgentHead : IAsyncDisposable
 
     /// <summary>Gets the Cowork head. Disposed before <see cref="Host"/>.</summary>
     public CoworkHead? Cowork { get; private set; }
+    /// <summary>Gets the crash marker the previous run left behind, or null when it ended cleanly. Read by the session surface to announce recovery.</summary>
+    public CrashRecovery? RecoveredFromCrash { get; private set; }
 
     /// <summary>Gets the bundle composition registered for this head. Remote sessions load no bundles.</summary>
     internal Autonogrammer.Native.Composition.Plugins.BundleComposition? Bundles { get; private set; }
@@ -103,6 +105,7 @@ internal sealed class AgentHead : IAsyncDisposable
     {
         var loop = AgentLoopEnvironment.Resolve();
         var store = new FileSettingsStore(loop.StateRoot);
+        DesktopLogging.AddFileSink(loop.StateRoot);
 
         // Keep the original browser owner until BuildAsync has retained the successful head's reference.
         BrowserUseCompositionResult? browser = null;
@@ -157,6 +160,7 @@ internal sealed class AgentHead : IAsyncDisposable
             models = null;
             computer = null;
             var head = await build.ConfigureAwait(true);
+            head.RecoveredFromCrash = CrashRecovery.ReadLast(loop.StateRoot);
             completed = true;
             return head;
         }

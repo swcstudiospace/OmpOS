@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Autonogrammer.Harness.Abstractions;
 
 namespace Autonogrammer.Harness.Rpc;
@@ -19,6 +20,9 @@ namespace Autonogrammer.Harness.Rpc;
 /// any release outside the 19.1.x line with a <see cref="ProcessStartHarnessException"/> before the engine is spawned
 /// (Phase 79 ledger "Pin decision (D-03)", OQ-524 closed; the 19.1.1 prompt path remains replay-proven over
 /// verified-18.12.6 shapes, so RPC stays opt-in). No path in this factory skips that probe.
+/// </para>
+/// <para>
+/// Every session is wrapped in a <see cref="SupervisedRpcSession"/>: an established session that dies is respawned on the same session file with its queue re-admitted. Start failures pass through unchanged.
 /// </para>
 /// <para>
 /// The <c>prompt</c> argument is accepted for interface parity. The session submits the prompt passed to
@@ -46,9 +50,10 @@ public sealed class RpcHarnessSessionFactory : IHarnessSessionFactory
 
     /// <inheritdoc />
     /// <remarks>Spawns nothing. The engine starts on the returned session's <see cref="IOmpSession.CreateAsync"/>.</remarks>
+    [SuppressMessage("Reliability", "CA2000", Justification = "Ownership of the inner session transfers to the SupervisedRpcSession, which disposes it on swap and at DisposeAsync.")]
     public IOmpSession CreateSession(string prompt)
     {
         ArgumentNullException.ThrowIfNull(prompt);
-        return new RpcHarnessSession(_starter);
+        return new SupervisedRpcSession(_starter, new RpcHarnessSession(_starter));
     }
 }

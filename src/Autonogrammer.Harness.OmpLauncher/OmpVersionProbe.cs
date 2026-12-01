@@ -3,7 +3,7 @@ using System.Text;
 namespace Autonogrammer.Harness.OmpLauncher;
 
 /// <summary>
-/// Runs <c>omp version</c> to read the installed version. The probe runs the executable with exactly one argument,
+/// Runs omp with a single version argument to read the installed version. The probe runs the executable with exactly one argument,
 /// <c>version</c>, under a timeout. When the timeout passes, the process tree is killed and the probe reports
 /// <see cref="OmpProbeFailure.TimedOut"/>.
 /// </summary>
@@ -23,12 +23,15 @@ public static class OmpVersionProbe
     /// <param name="executablePath">The absolute path of the executable to probe.</param>
     /// <param name="cancellationToken">Cancels the probe. A cancelled probe throws; it is not reported as a failure.</param>
     /// <param name="timeout">The time allowed for the probe. Null uses <see cref="DefaultTimeout"/>.</param>
+    /// <param name="argument">The single version argument. Defaults to <see cref="VersionArgument"/>.</param>
     /// <returns>The reported version, or the reason the probe failed.</returns>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="timeout"/> is zero or negative.</exception>
+    /// <exception cref="ArgumentException"><paramref name="argument"/> is blank.</exception>
     public static async Task<OmpVersionProbeResult> ProbeAsync(
         string executablePath,
         CancellationToken cancellationToken,
-        TimeSpan? timeout = null)
+        TimeSpan? timeout = null,
+        string argument = VersionArgument)
     {
         var limit = timeout ?? DefaultTimeout;
         if (limit <= TimeSpan.Zero)
@@ -36,8 +39,9 @@ public static class OmpVersionProbe
             throw new ArgumentOutOfRangeException(nameof(timeout), "The probe timeout must be positive.");
         }
 
+        ArgumentException.ThrowIfNullOrWhiteSpace(argument);
         var started = OmpProcessStarter.Start(
-            new OmpLaunchRequest(executablePath, [VersionArgument], Path.GetTempPath()));
+            new OmpLaunchRequest(executablePath, [argument], Path.GetTempPath()));
         if (started is not OmpLaunchStarted launched)
         {
             var failed = (OmpLaunchFailed)started;
@@ -62,7 +66,7 @@ public static class OmpVersionProbe
                 return new OmpVersionProbeFailed(
                     OmpProbeFailure.NonZeroExit,
                     exitCode,
-                    error.Length > 0 ? error : $"omp {VersionArgument} exited with code {exitCode}.");
+                    error.Length > 0 ? error : $"omp {argument} exited with code {exitCode}.");
             }
 
             if (output.Length == 0)
@@ -70,7 +74,7 @@ public static class OmpVersionProbe
                 return new OmpVersionProbeFailed(
                     OmpProbeFailure.EmptyOutput,
                     exitCode,
-                    $"omp {VersionArgument} printed nothing.");
+                    $"omp {argument} printed nothing.");
             }
 
             return new OmpVersionReported(output);
@@ -82,7 +86,7 @@ public static class OmpVersionProbe
             return new OmpVersionProbeFailed(
                 OmpProbeFailure.TimedOut,
                 null,
-                $"omp {VersionArgument} did not exit within {limit.TotalSeconds:0.###} seconds and was killed.");
+                $"omp {argument} did not exit within {limit.TotalSeconds:0.###} seconds and was killed.");
         }
     }
 

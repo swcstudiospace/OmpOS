@@ -3,6 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="../Autonogrammer.Harness.Abstractions/Autonogrammer.Harness.Abstractions.csproj" />
     <ProjectReference Include="../Autonogrammer.Harness.Providers/Autonogrammer.Harness.Providers.csproj" />
+    <ProjectReference Include="../Autonogrammer.Harness.OmpLauncher/Autonogrammer.Harness.OmpLauncher.csproj" />
   </ItemGroup>
 
   <ItemGroup>

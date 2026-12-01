@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using Autonogrammer.Native.Agents;
+using Autonogrammer.Native.Logging;
 using Autonogrammer.Native.Settings;
 using Autonogrammer.Native.Views.Branding;
 using Avalonia;
@@ -113,6 +114,7 @@ internal partial class App : Application
     /// </summary>
     public override void OnFrameworkInitializationCompleted()
     {
+        DesktopLogging.CrashHandler?.ObserveDispatcher(Avalonia.Threading.Dispatcher.UIThread);
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             desktop.ShutdownRequested += OnShutdownRequested;
