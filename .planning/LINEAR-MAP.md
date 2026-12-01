@@ -50,3 +50,14 @@ Notion tracker: [Autonogrammer — GSD Roadmap Tracker](https://app.notion.com/p
 Phase 84 status: flip landed 2026-11-26 (one-commit Acp→Rpc default at F1-F5, ADR-0038 Accepted; `Harness:Adapter=Acp` rollback; evidence `docs/runbooks/evidence/phase-84-cutover-2026-11-26/` + `84-VERIFICATION.md`). Owner decisions 2026-11-26: OQ-528 closed (realm init at `f28a3acc`), ADR-0039 Gate A=A1 + Gate B=B4 decided (Proposed; 71-08 Tasks 2/3 code unblocks). No Linear issue status changed by this assignment (payload files authored; no tracker write attempted).
 
 Phase 79 status: executed 2026-11-23 (comment on SPE-37877; evidence `docs/runbooks/evidence/omp-19.1.1-protocol-2026-11-23/`, tests Rpc 65 / Acp 277 parent-verified). Not Done — no passed VERIFICATION yet. v0.16.0 parents received one status-refresh comment each on 2026-11-24 (STATE 2026-11-19 verdict + HEAD `b0568d9572`); SPE-34920 additionally notes SPE-34921 landed @ `983c4594` (19/19 tests). No issue was moved to Done.
+
+## v0.18.0 Spaces, Avatars and Muse-clean UI (phases 86-89, added 2026-12-01)
+
+Project: Autonogrammer GSD roadmap (v0.18.0) `P-SPE-6` (team Spectrum Web Co). Notion mirror: ultrathink graph task https://app.notion.com/p/429bc1a0c7ae8167a208f743b7eb303b (graph ut-1899c7f80d-9f765be0, nodes SPE-42540..SPE-42546); GSD phase rows below mirror there - update in place, no duplicates.
+
+| GSD phase | Name | Linear parent | Sub-issues |
+|---|---|---|---|
+| 86 | Spaces data and model | SPE-42593 | SPE-42597, SPE-42598 |
+| 87 | Unified Avatars | SPE-42594 | SPE-42599, SPE-42600 |
+| 88 | Muse-clean Cursor-logic UI | SPE-42595 | SPE-42601, SPE-42602 |
+| 89 | SOTA quality verification and merge | SPE-42596 | SPE-42603, SPE-42604 |

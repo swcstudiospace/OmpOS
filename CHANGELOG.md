@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.41] - 2026-12-01
+
+### Added
+
+- Spaces and Avatars (milestone v0.18.0, phases 86-89): Space wraps a WorkspaceSet with pinned instructions, unique trimmed names per user and a versioned file store; unified presets-only Avatars for User, Agent and Space (initials/emoji/icon, deterministic colour, presence) in Presentation, Native AvatarView and Web components; Space switchers on desktop and web with empty/loading states and active marking. Refs SPE-42593, SPE-42594, SPE-42595, SPE-42596.
+
 ## [0.20.40] - 2026-12-01
 
 ### Changed
@@ -820,6 +826,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.34]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.33...v0.20.34
 [0.20.36]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.35...v0.20.36
 [0.20.38]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.37...v0.20.38
+[0.20.41]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.40...v0.20.41
 [0.20.40]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.39...v0.20.40
 [0.20.39]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.38...v0.20.39
 [0.20.37]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.36...v0.20.37

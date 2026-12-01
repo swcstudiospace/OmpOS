@@ -1,0 +1,80 @@
+@namespace Autonogrammer.UI.Components.Spaces
+@using Autonogrammer.Presentation.Spaces
+<nav class="autonogrammer-space-switcher" aria-label="Spaces">
+    @if (IsLoading)
+    {
+        <div class="autonogrammer-space-skeleton" aria-busy="true">
+            <span class="autonogrammer-space-skeleton-bar" aria-hidden="true"></span>
+            <span class="autonogrammer-space-skeleton-bar" aria-hidden="true"></span>
+        </div>
+    }
+    else if (Spaces.Count == 0)
+    {
+        <div class="autonogrammer-space-empty">
+            <p>No spaces yet</p>
+            <button type="button" class="autonogrammer-btn autonogrammer-btn--primary" @onclick="() => OnCreate.InvokeAsync()">Create space</button>
+        </div>
+    }
+    else
+    {
+        <div role="listbox" aria-label="Spaces">
+            @foreach (var space in Spaces)
+            {
+                var isActive = IsActive(space);
+                <button type="button"
+                        role="option"
+                        class="autonogrammer-space-option@(isActive ? " is-active" : null)"
+                        aria-selected="@(isActive ? "true" : "false")"
+                        @onclick="() => OnSelect.InvokeAsync(space.Id)">
+                    <Avatar DisplayName="@space.Name" Initials="@InitialsOf(space.Name)" ColorKey="@space.ColorKey" />
+                    <span class="autonogrammer-space-name">@space.Name</span>
+                    @if (!string.IsNullOrWhiteSpace(space.WorkspaceName))
+                    {
+                        <span class="autonogrammer-space-workspace">@space.WorkspaceName</span>
+                    }
+                </button>
+            }
+        </div>
+    }
+</nav>
+
+@code {
+    /// <summary>Gets the Spaces to list, in display order.</summary>
+    [Parameter]
+    public IReadOnlyList<SpaceRow> Spaces { get; set; } = [];
+
+    /// <summary>Gets the identifier of the active Space, or null to use the flagged row. No row is made active when none matches or is flagged.</summary>
+    [Parameter]
+    public string? ActiveId { get; set; }
+
+    /// <summary>Gets whether the Spaces are still loading; while true a busy skeleton replaces every action.</summary>
+    [Parameter]
+    public bool IsLoading { get; set; }
+
+    /// <summary>Gets the callback invoked with the identifier of the chosen Space.</summary>
+    [Parameter]
+    public EventCallback<string> OnSelect { get; set; }
+
+    /// <summary>Gets the callback invoked when the empty state asks to create a Space.</summary>
+    [Parameter]
+    public EventCallback OnCreate { get; set; }
+
+    private bool IsActive(SpaceRow space) => ActiveId is not null ? space.Id == ActiveId : space.IsActive;
+
+    private static string InitialsOf(string? name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return "?";
+        }
+
+        var words = name.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        if (words.Length >= 2)
+        {
+            return string.Concat(char.ToUpperInvariant(words[0][0]), char.ToUpperInvariant(words[1][0]));
+        }
+
+        var word = words[0];
+        return (word.Length == 1 ? word : word[..2]).ToUpperInvariant();
+    }
+}

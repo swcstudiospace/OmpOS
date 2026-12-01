@@ -1,0 +1,24 @@
+@namespace Autonogrammer.UI.Components.Spaces
+<span class="autonogrammer-avatar" data-color="@ColorKey" role="img" aria-label="@DisplayName">@Text</span>
+
+@code {
+    /// <summary>Gets the accessible name of the subject this avatar stands for.</summary>
+    [Parameter]
+    public string? DisplayName { get; set; }
+
+    /// <summary>Gets the initials shown when no emoji is set.</summary>
+    [Parameter]
+    public string? Initials { get; set; }
+
+    /// <summary>Gets the emoji shown instead of the initials, when set.</summary>
+    [Parameter]
+    public string? Emoji { get; set; }
+
+    /// <summary>Gets the stable colour key, rendered as the <c>data-color</c> attribute.</summary>
+    [Parameter]
+    public string? ColorKey { get; set; }
+
+    private string Text => !string.IsNullOrWhiteSpace(Emoji)
+        ? Emoji
+        : string.IsNullOrWhiteSpace(Initials) ? "?" : Initials;
+}

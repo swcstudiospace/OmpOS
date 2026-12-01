@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Autonogrammer.Native.Views.Avatars"
+             x:Class="Autonogrammer.Native.Views.Avatars.AvatarView"
+             Focusable="False"
+             AutomationProperties.AccessibilityView="Raw">
+
+  <UserControl.Styles>
+    <StyleInclude Source="avares://Autonogrammer.Native.Views/Views/AgentPanel/PanelStyles.axaml" />
+  </UserControl.Styles>
+
+  <!-- The unified avatar (Phase 87): a pill disc at the avatar size, filled in the colour role of the subject's colour key and
+       holding its emoji or initials, with an optional presence dot in a status role at its lower right corner, ringed by the
+       surface colour so it reads as a badge on the disc. The whole element is decorative: the accessible name comes from the
+       display name and the row that owns the avatar carries the meaning in words. -->
+  <Panel Width="{DynamicResource Autonogrammer.Size.Avatar}"
+         Height="{DynamicResource Autonogrammer.Size.Avatar}">
+    <Border x:Name="Disc"
+            BorderBrush="{DynamicResource Autonogrammer.Color.Border}"
+            BorderThickness="{DynamicResource Autonogrammer.Border.Hairline}"
+            CornerRadius="{DynamicResource Autonogrammer.Radius.Pill}">
+      <TextBlock x:Name="Label"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center"
+                 TextAlignment="Center"
+                 TextWrapping="NoWrap"
+                 FontSize="{DynamicResource Autonogrammer.Font.Size.Small}"
+                 FontWeight="{DynamicResource Autonogrammer.Font.Weight.Semibold}"
+                 Foreground="{DynamicResource Autonogrammer.Color.AccentPurpleOn}" />
+    </Border>
+    <Border x:Name="Dot"
+            Width="10"
+            Height="10"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Bottom"
+            IsVisible="False"
+            BorderBrush="{DynamicResource Autonogrammer.Color.Surface}"
+            BorderThickness="2"
+            CornerRadius="{DynamicResource Autonogrammer.Radius.Pill}" />
+  </Panel>
+
+</UserControl>

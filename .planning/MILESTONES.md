@@ -32,3 +32,7 @@
 - Per-plugin command parity proven over the frozen 19.1.1 capture; launch-plan byte parity; remote transports ACP-only (`AcprpcBoundaryTests`).
 - Integration audit found + fixed two production breaks (remote composition + approval-capable default under the flip) with capability-based transport fallback and approval-site ACP pins.
 - Audit: `.planning/v0.17.0-MILESTONE-AUDIT.md` (tech_debt; 21/23 requirements satisfied, RPC-84-2/84-4 partial with host/payload caveats; OQ-529 + OQ-526-83 open).
+
+## v0.18.0 Spaces, Avatars and Muse-clean UI (Planned: 2026-12-01)
+
+**Phases:** 86-89. Owner HITL: Space wraps WorkspaceSet, names unique per user, unified presets-only avatars, Desktop+Web, Linear P-SPE-6 source / Notion mirror.
