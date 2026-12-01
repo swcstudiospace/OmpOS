@@ -360,7 +360,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/release/verify_desktop_assets.py --dir dist --version "${TAG#v}" --write-sums dist/SHA256SUMS-desktop
+          python3 scripts/release/verify_desktop_assets.py --dir dist --version "${TAG#v}" --platform desktop --write-sums dist/SHA256SUMS-desktop
       - name: Wait for the draft release that release.yml creates
         shell: bash
         run: |
