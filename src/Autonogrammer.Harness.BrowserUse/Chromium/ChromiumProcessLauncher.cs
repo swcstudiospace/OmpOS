@@ -40,12 +40,12 @@ public sealed class ChromiumProcessLauncher : IChromiumLauncher
                 var browser = await Puppeteer.ConnectAsync(CreateConnectOptions((_, _, _) => Task.FromResult<IConnectionTransport>(transport))).WaitAsync(cancellationToken).ConfigureAwait(false);
                 transport = null;
                 return new LaunchedChromiumSession(process, browser, request.ProfileDirectory);
-        }
+            }
 
-        finally
-        {
-            transport?.Dispose();
-        }
+            finally
+            {
+                transport?.Dispose();
+            }
         }
         catch
         {
