@@ -988,10 +988,16 @@ public sealed class PostgresDispatchStore : IDispatchStore
 
             var meta = CommandMeta.Read(reader.GetString(2));
             // Belt and braces: new unkeyed rows store a sentinel key no caller key can equal, so they can never match above.
-            // If one ever did, its origin says unkeyed: no replay, no guessed classification. Legacy rows (unknown origin) keep prior behavior.
+            // If one ever did, its origin says unkeyed: no replay, no guessed classification.
             if (string.Equals(meta.KeyOrigin, UnkeyedOrigin, StringComparison.Ordinal))
             {
                 return null;
+            }
+            // Fail closed on ambiguous legacy rows (unknown origin, approved 2026-12-01): the key is occupied
+            // but its origin is unprovable, so no replay and no guessed classification — report reuse, not replay.
+            if (!string.Equals(meta.KeyOrigin, KeyedOrigin, StringComparison.Ordinal))
+            {
+                return new DispatchEnqueueResult(DispatchEnqueueStatus.IdempotencyKeyReused, null);
             }
             if (!string.Equals(meta.Fingerprint, request.Fingerprint, StringComparison.Ordinal))
             {

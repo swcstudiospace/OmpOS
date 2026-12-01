@@ -8,6 +8,10 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+### Changed
+
+- Dispatch idempotency closes the legacy ambiguity (R-19, R-20 review recorded 2026-12-01): pre-codec rows without key origin now report `IdempotencyKeyReused` instead of replaying, new unkeyed commands keep the sentinel key namespace, and composition refuses without the durable store (`DispatchReadinessNegativeTests`). No production enablement.
+
 ## [0.20.39] - 2026-12-01
 
 ### Changed
