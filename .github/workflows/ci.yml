@@ -316,6 +316,13 @@ jobs:
           global-json-file: global.json
       - name: Use the pinned SDK only (the runner runtime must not change the lock file)
         run: bash scripts/ci/install-pinned-sdk.sh
+      - name: Select the newest Xcode (the iOS SDK pack requires its matching Xcode)
+        run: |
+          ls /Applications | grep -i xcode || true
+          for v in 27.2 27.1 27.0 26.6; do
+            if [ -d "/Applications/Xcode_$v.app" ]; then sudo xcode-select -s "/Applications/Xcode_$v.app"; break; fi
+          done
+          xcodebuild -version
       - name: iOS workload (installed when this runner does not already have it)
         run: |
           dotnet workload list
