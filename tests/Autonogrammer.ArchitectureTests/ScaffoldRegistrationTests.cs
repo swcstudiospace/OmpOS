@@ -36,8 +36,8 @@ public sealed class ScaffoldRegistrationTests
     [Fact]
     public void LayerMapHas62LayersAndEightNewTuples()
     {
-        LayerMap.Layers.Count.ShouldBe(62);
-        LayerMap.SameLayerAllowed.Count.ShouldBe(30);
+        LayerMap.Layers.Count.ShouldBe(63);
+        LayerMap.SameLayerAllowed.Count.ShouldBe(31);
         foreach (var tuple in NewTuples)
         {
             LayerMap.SameLayerAllowed.ShouldContain(tuple);
@@ -72,8 +72,9 @@ public sealed class ScaffoldRegistrationTests
                     missing.Add($"slnx missing {relative}");
                 }
 
-                var isAndroid = string.Equals(relative, "apps/Autonogrammer.Android/Autonogrammer.Android.csproj", StringComparison.Ordinal);
-                if (!isAndroid && !slnf.Contains(relative, StringComparison.Ordinal))
+                var isPlatformHead = string.Equals(relative, "apps/Autonogrammer.Android/Autonogrammer.Android.csproj", StringComparison.Ordinal)
+                    || string.Equals(relative, "apps/Autonogrammer.iOS/Autonogrammer.iOS.csproj", StringComparison.Ordinal);
+                if (!isPlatformHead && !slnf.Contains(relative, StringComparison.Ordinal))
                 {
                     missing.Add($"slnf missing {relative}");
                 }
