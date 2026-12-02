@@ -456,6 +456,122 @@ public abstract class DispatchStoreContractTests<TStore> where TStore : IDispatc
         (await store.ReplayAsync(Command("acct", "dev", "c4", "unknown", "fp-a"), ct).ConfigureAwait(true)).ShouldBeNull();
     }
 
+    /// <summary>Pairing the same device identifier twice for one account is refused as taken and keeps the original row. The same identifier pairs freely for another account.</summary>
+    [Fact]
+    public async Task PairingSameDeviceIdTwiceIsTakenAndKeepsOriginalRow()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var store = await CreateStoreAsync(DispatchStoreLimits.Default, TimeProvider.System, ct).ConfigureAwait(true);
+
+        var first = await CreateDeviceAsync(store, "acct", "dev", ct).ConfigureAwait(true);
+        first.Status.ShouldBe(DispatchDeviceCreateStatus.Created);
+        first.Device!.DeviceId.ShouldBe("dev");
+        first.Device.CredentialJti.ShouldBe("jti");
+
+        var again = await store.CreateDeviceAsync(new CreateDispatchDevice("acct", "dev", "renamed", null, "jti-2", null, [], null), ct).ConfigureAwait(true);
+        again.Status.ShouldBe(DispatchDeviceCreateStatus.DeviceIdTaken);
+        again.Device.ShouldBeNull();
+
+        var rows = await store.ListDevicesAsync("acct", ct).ConfigureAwait(true);
+        rows.Count.ShouldBe(1);
+        rows[0].Name.ShouldBe("dev");
+        rows[0].CredentialJti.ShouldBe("jti");
+
+        var otherAccount = await CreateDeviceAsync(store, "other", "dev", ct).ConfigureAwait(true);
+        otherAccount.Status.ShouldBe(DispatchDeviceCreateStatus.Created);
+    }
+
+    /// <summary>An enqueued command reads back with every stored field equal, in the queued state.</summary>
+    [Fact]
+    public async Task EnqueueThenGetRoundTripsCommand()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var store = await CreateStoreAsync(DispatchStoreLimits.Default, TimeProvider.System, ct).ConfigureAwait(true);
+        await CreateDeviceAsync(store, "acct", "dev", ct).ConfigureAwait(true);
+
+        var accepted = await EnqueueAsync(store, "acct", "dev", "c1", "k1", "fp-a", ct).ConfigureAwait(true);
+        accepted.Status.ShouldBe(DispatchEnqueueStatus.Accepted);
+        accepted.Accepted!.CommandId.ShouldBe("c1");
+
+        var loaded = await store.GetCommandAsync("acct", "c1", ct).ConfigureAwait(true);
+        loaded.ShouldNotBeNull();
+        loaded.AccountId.ShouldBe("acct");
+        loaded.DeviceId.ShouldBe("dev");
+        loaded.CommandId.ShouldBe("c1");
+        loaded.Seq.ShouldBe(accepted.Accepted.Seq);
+        loaded.State.ShouldBe(DispatchCommandState.Queued);
+        loaded.Capability.ShouldBe(DispatchCapability.Sessions);
+        loaded.Op.ShouldBe(DispatchOp.SessionList);
+        loaded.Fingerprint.ShouldBe("fp-a");
+        loaded.IdempotencyKey.ShouldBe("k1");
+        loaded.BodyJson.ShouldBe("{}");
+        loaded.Reason.ShouldBeNull();
+    }
+
+    /// <summary>A queued or delivered command cancels directly, and a cancelled command is terminal.</summary>
+    [Fact]
+    public async Task CancelTransitionsApplyAndThenTerminate()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var store = await CreateStoreAsync(DispatchStoreLimits.Default, TimeProvider.System, ct).ConfigureAwait(true);
+        await CreateDeviceAsync(store, "acct", "dev", ct).ConfigureAwait(true);
+        await EnqueueAsync(store, "acct", "dev", "queued", "k1", "fp", ct).ConfigureAwait(true);
+        await EnqueueAsync(store, "acct", "dev", "delivered", "k2", "fp", ct).ConfigureAwait(true);
+        (await store.TryTransitionAsync("acct", "delivered", DispatchCommandState.Queued, DispatchCommandState.Delivered, null, null, ct).ConfigureAwait(true)).Status.ShouldBe(DispatchTransitionStatus.Applied);
+
+        (await store.TryTransitionAsync("acct", "queued", DispatchCommandState.Queued, DispatchCommandState.Cancelled, null, null, ct).ConfigureAwait(true)).Status.ShouldBe(DispatchTransitionStatus.Applied);
+        (await store.GetCommandAsync("acct", "queued", ct).ConfigureAwait(true))!.State.ShouldBe(DispatchCommandState.Cancelled);
+        (await store.TryTransitionAsync("acct", "queued", DispatchCommandState.Cancelled, DispatchCommandState.Delivered, null, null, ct).ConfigureAwait(true)).Status.ShouldBe(DispatchTransitionStatus.Rejected);
+        (await store.GetCommandAsync("acct", "queued", ct).ConfigureAwait(true))!.State.ShouldBe(DispatchCommandState.Cancelled);
+
+        (await store.TryTransitionAsync("acct", "delivered", DispatchCommandState.Delivered, DispatchCommandState.Cancelled, null, null, ct).ConfigureAwait(true)).Status.ShouldBe(DispatchTransitionStatus.Applied);
+        (await store.GetCommandAsync("acct", "delivered", ct).ConfigureAwait(true))!.State.ShouldBe(DispatchCommandState.Cancelled);
+        (await store.ListQueuedAfterAsync("acct", "dev", 0, ct).ConfigureAwait(true)).ShouldBeEmpty();
+    }
+
+    /// <summary>Listing commands with a device filter returns only that device's commands; without one it returns every device's.</summary>
+    [Fact]
+    public async Task ListCommandsFiltersByDevice()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var store = await CreateStoreAsync(DispatchStoreLimits.Default, TimeProvider.System, ct).ConfigureAwait(true);
+        await CreateDeviceAsync(store, "acct", "dev", ct).ConfigureAwait(true);
+        await CreateDeviceAsync(store, "acct", "other-dev", ct).ConfigureAwait(true);
+        await EnqueueAsync(store, "acct", "dev", "c1", "k1", "fp", ct).ConfigureAwait(true);
+        await EnqueueAsync(store, "acct", "other-dev", "c2", "k2", "fp", ct).ConfigureAwait(true);
+
+        var all = await store.ListCommandsAsync("acct", null, 10, ct).ConfigureAwait(true);
+        all.Select(static row => row.CommandId).ShouldBe(["c2", "c1"], ignoreOrder: true);
+        (await store.ListCommandsAsync("acct", "dev", 10, ct).ConfigureAwait(true)).Select(static row => row.CommandId).ShouldBe(["c1"]);
+        (await store.ListCommandsAsync("acct", "other-dev", 10, ct).ConfigureAwait(true)).Select(static row => row.CommandId).ShouldBe(["c2"]);
+        (await store.ListQueuedAfterAsync("acct", "dev", 0, ct).ConfigureAwait(true)).Select(static row => row.CommandId).ShouldBe(["c1"]);
+        (await store.ListDevicesAsync("acct", ct).ConfigureAwait(true)).Select(static row => row.DeviceId).ShouldBe(["dev", "other-dev"], ignoreOrder: true);
+    }
+
+    /// <summary>Identifiers the account never created read as null, write as false or not found, and enqueue as not found.</summary>
+    [Fact]
+    public async Task UnknownIdsReturnNullFalseAndNotFound()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var store = await CreateStoreAsync(DispatchStoreLimits.Default, TimeProvider.System, ct).ConfigureAwait(true);
+        await CreateDeviceAsync(store, "acct", "dev", ct).ConfigureAwait(true);
+
+        (await store.GetDeviceAsync("acct", "missing", ct).ConfigureAwait(true)).ShouldBeNull();
+        (await store.GetCommandAsync("acct", "missing", ct).ConfigureAwait(true)).ShouldBeNull();
+        (await store.RenameDeviceAsync("acct", "missing", "nope", ct).ConfigureAwait(true)).ShouldBeFalse();
+        (await store.RevokeDeviceAsync("acct", "missing", "nope", DateTimeOffset.UnixEpoch, ct).ConfigureAwait(true)).ShouldBeFalse();
+        (await store.UpdateCredentialJtiAsync("acct", "missing", "jti-2", DateTimeOffset.UnixEpoch, ct).ConfigureAwait(true)).ShouldBeFalse();
+        (await store.UpdateCapabilitySnapshotAsync("acct", "missing", [], ct).ConfigureAwait(true)).ShouldBeFalse();
+        (await store.TouchLastSeenAsync("acct", "missing", DateTimeOffset.UnixEpoch, ct).ConfigureAwait(true)).ShouldBeFalse();
+        (await store.UpdatePairedSessionAsync("acct", "missing", "session", ct).ConfigureAwait(true)).ShouldBeFalse();
+        (await store.ListCommandsAsync("acct", "missing", 10, ct).ConfigureAwait(true)).ShouldBeEmpty();
+        (await store.ListQueuedAfterAsync("acct", "missing", 0, ct).ConfigureAwait(true)).ShouldBeEmpty();
+        (await store.TryTransitionAsync("acct", "missing", DispatchCommandState.Queued, DispatchCommandState.Cancelled, null, null, ct).ConfigureAwait(true)).Status.ShouldBe(DispatchTransitionStatus.NotFound);
+        (await store.TryAppendProgressAsync("acct", "dev", "missing", "{}", ct).ConfigureAwait(true)).ShouldBeFalse();
+        (await EnqueueAsync(store, "acct", "missing", "c1", "k1", "fp", ct).ConfigureAwait(true)).Status.ShouldBe(DispatchEnqueueStatus.NotFound);
+        (await store.GetCommandAsync("acct", "c1", ct).ConfigureAwait(true)).ShouldBeNull();
+    }
+
     private static async Task MoveToRunningAsync(TStore store, string accountId, string commandId, CancellationToken cancellationToken)
     {
         (DispatchCommandState From, DispatchCommandState To)[] path =

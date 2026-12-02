@@ -64,3 +64,6 @@ Project: Autonogrammer GSD roadmap (v0.18.0) `P-SPE-6` (team Spectrum Web Co). N
 
 ## v0.19.0 Residual Closure (phases 90-93, 2026-12-02)
 Project P-SPE-7. 90=SPE-42659 (90.1 SPE-42669, 90.2 SPE-42670), 91=SPE-42660 (91.1 SPE-42672, 91.2 SPE-42673), 92=SPE-42661 (92.1 SPE-42681), 93=SPE-42662. Notion mirror: graph task page updated on PR.
+
+## v0.20.0 SOTA Completion (phases 94-98, 2026-12-02)
+Project P-SPE-8: 94=SPE-42962, 95=SPE-42963, 96=SPE-42964, 97=SPE-42965, 98=SPE-42966. Notion mirror: graph task page updated on PR.

@@ -296,6 +296,37 @@ jobs:
           "$sdkmanager" --install "platforms;android-36" "build-tools;36.0.0"
       - run: dotnet build apps/Autonogrammer.Android/Autonogrammer.Android.csproj -c Release --no-restore -warnaserror
 
+  # Builds the iOS head on macos-26 (Phase 97). Build only: no device, simulator or signing is needed.
+  # The ios workload is installed in the job. This project has no committed packages.lock.json yet, so the
+  # restore below is not --locked-mode: the first macOS restore generates
+  # apps/Autonogrammer.iOS/packages.lock.json, which is then committed so a later change can restore it in
+  # locked mode like the Android head does.
+  ios:
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: macos-26
+    needs: build-test
+    steps:
+      # Action tags as pinned by build-test above.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: global.json
+      - name: Use the pinned SDK only (the runner runtime must not change the lock file)
+        run: bash scripts/ci/install-pinned-sdk.sh
+      - name: iOS workload (installed when this runner does not already have it)
+        run: |
+          dotnet workload list
+          dotnet workload list | grep -qi ios || dotnet workload install ios
+      - run: dotnet restore apps/Autonogrammer.iOS/Autonogrammer.iOS.csproj
+      - name: Vulnerable packages of the iOS head (same gate as build-test)
+        run: |
+          dotnet list apps/Autonogrammer.iOS/Autonogrammer.iOS.csproj package --vulnerable --include-transitive --format json > vuln-ios.json
+          python3 scripts/ci/check-vulnerable-packages.py vuln-ios.json
+      - run: dotnet build apps/Autonogrammer.iOS/Autonogrammer.iOS.csproj -c Release --no-restore -warnaserror
+
   # Publishes the Avalonia desktop head on each OS. Framework-dependent: the lock file has no RID
   # graph, so this does not pass -r and does not unlock the restore. A self-contained RID publish
   # needs a lock-file update first.

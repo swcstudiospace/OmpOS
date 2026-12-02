@@ -899,6 +899,7 @@
       "autonogrammer.native.views": {
         "type": "Project",
         "dependencies": {
+          "Autonogrammer.Dispatch.Client": "[0.20.18, )",
           "Autonogrammer.Contracts": "[0.16.1, )",
           "Autonogrammer.Cowork.Artifacts": "[0.16.1, )",
           "Autonogrammer.GenUi": "[0.16.1, )",

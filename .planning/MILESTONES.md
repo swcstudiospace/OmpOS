@@ -39,3 +39,6 @@
 
 ## v0.19.0 Residual Closure (2026-12-02)
 **Phases:** 90-93 (residuals R-14/R-15/R-17/R-18 code remainders + R-01..R-05 evidence). Human/host residuals remain owner actions.
+
+## v0.20.0 SOTA Completion (2026-12-02)
+**Phases:** 94-98. Provider descriptor contract, Dispatch.Client+Android, cloud guard, iOS scaffold (CI-proven), file-size cap ledger.
