@@ -9,6 +9,8 @@
     <ApplicationDisplayVersion>$(VersionPrefix)</ApplicationDisplayVersion>
     <RootNamespace>Autonogrammer.iOS</RootNamespace>
     <IsPackable>false</IsPackable>
+    <!-- Thin head follows the Android head (no trimming); trimming the shared MainView reflection bindings (IL2026) and bundle folder rules are a later AOT phase. -->
+    <PublishTrimmed>false</PublishTrimmed>
   </PropertyGroup>
 
   <ItemGroup>
