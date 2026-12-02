@@ -316,17 +316,17 @@ jobs:
           global-json-file: global.json
       - name: Use the pinned SDK only (the runner runtime must not change the lock file)
         run: bash scripts/ci/install-pinned-sdk.sh
-      - name: Select the newest Xcode (the iOS SDK pack requires its matching Xcode)
+      - name: Select Xcode 26.0 (matches the pinned iOS workload set below)
         run: |
           ls /Applications | grep -i xcode || true
-          for v in 27.2 27.1 27.0 26.6; do
+          for v in 26.0.1 26.0; do
             if [ -d "/Applications/Xcode_$v.app" ]; then sudo xcode-select -s "/Applications/Xcode_$v.app"; break; fi
           done
           xcodebuild -version
-      - name: iOS workload (installed when this runner does not already have it)
+      - name: iOS workload at workload set 10.0.100 (iOS 26.0 packs for Xcode 26.0; the 10.0.400 set needs Xcode 27.2, which this runner does not have)
         run: |
           dotnet workload list
-          dotnet workload list | grep -qi ios || dotnet workload install ios
+          dotnet workload list | grep -qi ios || dotnet workload install ios --version 10.0.100
       - run: dotnet restore apps/Autonogrammer.iOS/Autonogrammer.iOS.csproj
       - name: Vulnerable packages of the iOS head (same gate as build-test)
         run: |
