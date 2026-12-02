@@ -12,6 +12,12 @@ namespace Autonogrammer.Cowork.Tools;
 /// </summary>
 public sealed partial class CoworkToolHost : ICoworkToolHost
 {
+    /// <summary>The browser provider id. Browser effects require a durable audit intent before they run.</summary>
+    public const string BrowserProviderId = "browser";
+
+    /// <summary>The model reads this when browser tools are disabled for the session until the audit store is recovered.</summary>
+    public const string BrowserAuditUnavailable = "Browser tools are disabled until the audit store is recovered.";
+
     /// <summary>
     /// Creates the host.
     /// </summary>
@@ -33,7 +39,7 @@ public sealed partial class CoworkToolHost : ICoworkToolHost
     /// <param name="gate">The policy gate.</param>
     /// <param name="broker">The approval broker.</param>
     /// <param name="grants">The grant store. An allow-always answer writes here only for ByPolicy.</param>
-    /// <param name="audit">The audit. A write failure never fails the call.</param>
+    /// <param name="audit">The audit. For non-browser providers a write failure never fails the call; for the browser provider a failed intent write fails the call closed and disables browser tools for the session, and a failed outcome write disables them for subsequent calls.</param>
     /// <param name="options">Timeouts and the admitted profile. Null uses the defaults.</param>
     /// <param name="logger">Optional logger. Provider faults are logged by type name, never with arguments.</param>
     public CoworkToolHost(
@@ -170,6 +176,12 @@ public sealed partial class CoworkToolHost : ICoworkToolHost
             }
 
             providerId = descriptor.ProviderId;
+            if (IsBrowserProvider(providerId) && lease.BrowserDisabled)
+            {
+                result = CoworkToolResult.Failure(BrowserAuditUnavailable);
+                Raise(sessionId, callId, providerId, toolName, CoworkToolEventKind.Failed, null);
+                return result;
+            }
             if (arguments.ValueKind != JsonValueKind.Object || Utf8Bytes(arguments) > MaxArgumentBytes)
             {
                 result = CoworkToolResult.Failure(CoworkToolMessages.ArgumentsInvalid);
@@ -242,6 +254,35 @@ public sealed partial class CoworkToolHost : ICoworkToolHost
                 }
             }
 
+            if (IsBrowserProvider(providerId))
+            {
+                try
+                {
+                    await _audit.RecordAsync(
+                        new CoworkToolAuditEntry(
+                            sessionId,
+                            callId,
+                            providerId,
+                            toolName,
+                            lease.Origin,
+                            policy,
+                            approval,
+                            false,
+                            CoworkResultKinds.Text,
+                            started.Elapsed,
+                            target),
+                        CancellationToken.None).ConfigureAwait(false);
+                }
+                catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+                {
+                    lease.BrowserDisabled = true;
+                    LogFault(toolName, exception);
+                    result = CoworkToolResult.Failure(BrowserAuditUnavailable);
+                    Raise(sessionId, callId, providerId, toolName, CoworkToolEventKind.Failed, target);
+                    return result;
+                }
+            }
+
             using var callTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             callTimeout.CancelAfter(_options.CallTimeout);
             try
@@ -289,6 +330,11 @@ public sealed partial class CoworkToolHost : ICoworkToolHost
             }
             catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
             {
+                if (IsBrowserProvider(providerId))
+                {
+                    lease.BrowserDisabled = true;
+                }
+
                 _ = exception;
             }
 
@@ -332,6 +378,9 @@ public sealed partial class CoworkToolHost : ICoworkToolHost
 
     private bool Admits(string providerId) =>
         _options.AdmittedProviders is null || _options.AdmittedProviders.Contains(providerId);
+
+    private static bool IsBrowserProvider(string providerId) =>
+        string.Equals(providerId, BrowserProviderId, StringComparison.Ordinal);
 
     private ICoworkToolProvider ProviderFor(string providerId)
     {
@@ -447,6 +496,8 @@ public sealed partial class CoworkToolHost : ICoworkToolHost
         public void SetTurnOrigin(CoworkTurnOrigin origin) => Origin = origin;
 
         internal void Taint() => IsTainted = true;
+
+        internal bool BrowserDisabled { get; set; }
 
         public async ValueTask DisposeAsync()
         {

@@ -45,6 +45,15 @@ public sealed class LaunchedChromiumSession : IChromiumSession
     }
 
     /// <inheritdoc />
+    public async Task<ICDPSession> OpenPageSessionAsync(CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var page = await _browser.NewPageAsync().ConfigureAwait(false);
+        _tabs++;
+        return await page.CreateCDPSessionAsync().ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
     public async Task<string> GetVersionAsync(CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();

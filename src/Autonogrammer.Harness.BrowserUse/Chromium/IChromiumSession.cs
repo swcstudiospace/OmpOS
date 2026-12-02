@@ -1,3 +1,5 @@
+using PuppeteerSharp;
+
 namespace Autonogrammer.Harness.BrowserUse.Chromium;
 
 /// <summary>One host-owned Chromium process. Disposal is the host's job after CDP close and a process-tree kill.</summary>
@@ -19,6 +21,11 @@ public interface IChromiumSession : IAsyncDisposable
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>A task that completes when the tab is open.</returns>
     Task OpenTabAsync(CancellationToken cancellationToken);
+
+    /// <summary>Opens one page and returns its CDP session. The page counts as one tab.</summary>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The page CDP session.</returns>
+    Task<ICDPSession> OpenPageSessionAsync(CancellationToken cancellationToken);
 
     /// <summary>Closes the browser through the DevTools protocol.</summary>
     /// <param name="cancellationToken">The cancellation token.</param>

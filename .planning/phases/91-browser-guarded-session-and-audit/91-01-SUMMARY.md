@@ -1,0 +1,2 @@
+# Phase 91 SUMMARY (SPE-42660, R-15/R-17 remainder)
+Shipped 2026-12-02: BrowserSessionHost starts session-owned EgressGuardProxy before Chromium (failure = EgressGuardUnavailable, never unauthenticated), profile lifecycle (temp 0700 deleted on close/failed open, persistent named only, unsafe ids rejected), BrowserSessionPageSource; CoworkToolHost required-audit admission for browser (intent before effect, fail-closed lockout, runbook recovery). Tests: BrowserUse non-live 142/142, Cowork audit 4/4, Cowork full 130/130. Live Chromium proxy-auth remains Category=Live gated.

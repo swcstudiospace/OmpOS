@@ -1,0 +1,2 @@
+# Phase 90 SUMMARY (SPE-42659, R-14 remainder)
+Shipped 2026-12-02: Api rollout-gate evidence ArtifactRequestsGateTests 4/4 (requests persist+return, invalid 400 nothing stored, cross-account 404, headerless prior unchanged); Web ArtifactWebClient GetVersionAsync + grants list/put/delete + ArtifactAccessHostTests 5/5. Ticket-as-proof per HITL (60s render ticket + account session). 71-08/71-11/71-12 blockers cleared on this basis; DNS/device PoP beyond ticket remains owner-accepted limit recorded in audit.

@@ -1,4 +1,6 @@
 using Autonogrammer.Harness.BrowserUse.Chromium;
+using Autonogrammer.Harness.BrowserUse.Egress;
+using PuppeteerSharp;
 
 namespace Autonogrammer.Harness.BrowserUse;
 
@@ -7,17 +9,29 @@ public sealed class BrowserCoworkSession : IAsyncDisposable
 {
     private readonly BrowserSessionHost _host;
     private readonly IChromiumSession _session;
+    private readonly EgressGuardProxy _egressGuard;
+    private readonly bool _deleteProfileOnClose;
     private readonly DateTimeOffset _started;
     private DateTimeOffset _lastActivity;
     private bool _closed;
 
-    internal BrowserCoworkSession(BrowserSessionHost host, IChromiumSession session, string profileDirectory, DateTimeOffset started)
+    internal BrowserCoworkSession(
+        BrowserSessionHost host,
+        IChromiumSession session,
+        string profileDirectory,
+        DateTimeOffset started,
+        EgressGuardProxy egressGuard,
+        bool deleteProfileOnClose,
+        string sessionId)
     {
         _host = host;
         _session = session;
         ProfileDirectory = profileDirectory;
         _started = started;
         _lastActivity = started;
+        _egressGuard = egressGuard;
+        _deleteProfileOnClose = deleteProfileOnClose;
+        SessionId = sessionId;
     }
 
     /// <summary>Gets the profile directory.</summary>
@@ -25,6 +39,15 @@ public sealed class BrowserCoworkSession : IAsyncDisposable
 
     /// <summary>Gets the file mode observed after creation. 0700 on Unix.</summary>
     public UnixFileMode ProfileMode { get; internal set; }
+
+    /// <summary>Gets the Cowork session id this browser was opened for.</summary>
+    public string SessionId { get; }
+
+    /// <summary>Gets whether the profile is kept after close. Only named sessions with persistent profiles are kept.</summary>
+    public bool IsPersistentProfile => !_deleteProfileOnClose;
+
+    /// <summary>Gets the loopback port of the session-owned egress guard.</summary>
+    public int EgressPort => _egressGuard.Port;
 
     /// <summary>Gets the open tab count.</summary>
     public int TabCount => _session.TabCount;
@@ -53,6 +76,25 @@ public sealed class BrowserCoworkSession : IAsyncDisposable
     {
         return _session.CaptureOneFrameAsync(cancellationToken);
     }
+
+    /// <summary>Opens one page and returns its CDP session when the tab cap allows it.</summary>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The page CDP session.</returns>
+    public async Task<ICDPSession> OpenPageSessionAsync(CancellationToken cancellationToken)
+    {
+        _host.EnsureOpen(this);
+        if (_session.TabCount >= _host.Options.MaxTabs)
+        {
+            throw new BrowserSessionLimitException(BrowserSessionLimit.Tabs);
+        }
+
+        var page = await _session.OpenPageSessionAsync(cancellationToken).ConfigureAwait(false);
+        _lastActivity = _host.UtcNow();
+        await _host.EnforceBoundsAsync(this, cancellationToken).ConfigureAwait(false);
+        return page;
+    }
+
+    internal void EnsureOpen() => _host.EnsureOpen(this);
 
     /// <summary>Opens a tab when the tab cap allows it.</summary>
     /// <param name="cancellationToken">The cancellation token.</param>
@@ -112,7 +154,8 @@ public sealed class BrowserCoworkSession : IAsyncDisposable
         _session.KillProcessTree();
         ProcessTreeKilled = true;
         await _session.DisposeAsync().ConfigureAwait(false);
-        if (Directory.Exists(ProfileDirectory))
+        await _egressGuard.DisposeAsync().ConfigureAwait(false);
+        if (_deleteProfileOnClose && Directory.Exists(ProfileDirectory))
         {
             Directory.Delete(ProfileDirectory, recursive: true);
         }

@@ -34,7 +34,7 @@ public sealed class ComputerUseBoundaryTests
 
     /// <summary>The only types that may reference a computer-use backend, by full name. Nested types of a listed type are included. The computer-use composition, options, vision pipeline, tool provider and head result types are listed because they are the computer-use composition and tooling layer that already holds the backend; the satellite list omitted them, and four of them exist on the satellite line.</summary>
     private const string BackendAllowListPattern =
-        @"^Autonogrammer\.(Harness\.ComputerUse\.(Abstractions\.IComputerUseBackend|Executor\.ComputerActionExecutor|Policy\.KillSwitchCoordinator|ComputerUseComposition|ComputerUseCompositionOptions|ComputerUseToolsOptions|Frames\.VisionPipeline|Tools\.ComputerToolProvider|NullComputerUseBackend|Fakes\.FakeComputerUseBackend|X11\.X11Backend|Windows\.WindowsBackend|MacOS\.MacOSBackend)|Native\.Composition\.ComputerUse\.(ComputerUseHeadComposition|ComputerStatusAdapter|ComputerUseHeadResult))([+.].+)?$";
+        @"^Autonogrammer\.(Harness\.ComputerUse\.(Abstractions\.IComputerUseBackend|Executor\.ComputerActionExecutor|Policy\.KillSwitchCoordinator|ComputerUseComposition|ComputerUseCompositionOptions|ComputerUseToolsOptions|Frames\.VisionPipeline|Tools\.ComputerToolProvider|NullComputerUseBackend|Fakes\.FakeComputerUseBackend|X11\.X11Backend|Windows\.WindowsBackend|MacOS\.MacOSBackend)|Native\.Composition\.ComputerUse\.(ComputerUseHeadComposition|ComputerUseHeadOptions|ComputerStatusAdapter|ComputerUseHeadResult))([+.].+)?$";
 
     /// <summary>The executor and every type nested under it, including its compiler-generated async state machines. Nested full names carry '+' or '.', as the allow-list above assumes.</summary>
     private const string ExecutorFamilyPattern = @"^Autonogrammer\.Harness\.ComputerUse\.Executor\.ComputerActionExecutor([+.].+)?$";
@@ -87,7 +87,7 @@ public sealed class ComputerUseBoundaryTests
     {
         Types().That().DoNotHaveFullNameMatching(BackendAllowListPattern)
             .Should().NotDependOnAny(Types().That().AreAssignableTo(typeof(IComputerUseBackend)))
-            .Because("only the listed backend, executor, policy, composition and status types may reference a computer-use backend")
+            .Because("only the listed backend, executor, policy, composition, composition options and status types may reference a computer-use backend")
             .Check(Arch);
     }
 

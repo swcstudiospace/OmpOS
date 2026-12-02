@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.42] - 2026-12-02
+
+### Changed
+
+- Residual closure (v0.19.0, phases 90-93): artifact requests rollout-gate evidence and Web version/grants client (ticket-as-proof); browser guarded egress session, profile lifecycle and required-audit fail-closed admission; composed Computer Use kill/indicator proof. Refs SPE-42659, SPE-42660, SPE-42661, SPE-42662.
+
 ## [0.20.41] - 2026-12-01
 
 ### Added
@@ -826,6 +832,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.34]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.33...v0.20.34
 [0.20.36]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.35...v0.20.36
 [0.20.38]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.37...v0.20.38
+[0.20.42]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.41...v0.20.42
 [0.20.41]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.40...v0.20.41
 [0.20.40]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.39...v0.20.40
 [0.20.39]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.38...v0.20.39

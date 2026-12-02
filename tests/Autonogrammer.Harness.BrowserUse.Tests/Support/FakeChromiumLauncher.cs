@@ -8,6 +8,9 @@ internal sealed class FakeChromiumLauncher : IChromiumLauncher
     private readonly List<ChromiumLaunchRequest> _requests = [];
     private readonly List<FakeChromiumSession> _sessions = [];
 
+    /// <summary>Gets how many launches were attempted.</summary>
+    internal int RequestCount => _requests.Count;
+
     /// <summary>Gets a recorded request.</summary>
     internal ChromiumLaunchRequest RequestAt(int index)
     {
