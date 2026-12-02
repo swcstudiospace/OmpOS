@@ -9,8 +9,8 @@
     <ApplicationDisplayVersion>$(VersionPrefix)</ApplicationDisplayVersion>
     <RootNamespace>Autonogrammer.iOS</RootNamespace>
     <IsPackable>false</IsPackable>
-    <!-- Thin head follows the Android head (no trimming); trimming the shared MainView reflection bindings (IL2026) and bundle folder rules are a later AOT phase. -->
-    <PublishTrimmed>false</PublishTrimmed>
+    <!-- iOS projects must build with PublishTrimmed=true; MtouchLink=None disables trimming for all assemblies per SDK guidance, so no trimming occurs and the shared MainView reflection bindings (IL2026) are preserved. -->
+    <MtouchLink>None</MtouchLink>
   </PropertyGroup>
 
   <ItemGroup>
