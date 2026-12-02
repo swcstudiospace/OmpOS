@@ -61,3 +61,6 @@ Project: Autonogrammer GSD roadmap (v0.18.0) `P-SPE-6` (team Spectrum Web Co). N
 | 87 | Unified Avatars | SPE-42594 | SPE-42599, SPE-42600 |
 | 88 | Muse-clean Cursor-logic UI | SPE-42595 | SPE-42601, SPE-42602 |
 | 89 | SOTA quality verification and merge | SPE-42596 | SPE-42603, SPE-42604 |
+
+## v0.19.0 Residual Closure (phases 90-93, 2026-12-02)
+Project P-SPE-7. 90=SPE-42659 (90.1 SPE-42669, 90.2 SPE-42670), 91=SPE-42660 (91.1 SPE-42672, 91.2 SPE-42673), 92=SPE-42661 (92.1 SPE-42681), 93=SPE-42662. Notion mirror: graph task page updated on PR.

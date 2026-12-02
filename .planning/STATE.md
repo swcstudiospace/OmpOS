@@ -1160,3 +1160,6 @@ Pending pause (GREY, this packet): (1) uplift scope: audit first, fix phases now
 
 ## v0.18.0 Spaces/Avatars (2026-12-01)
 Phases 86-89 implemented on feat/v018-spaces-avatars: Space+SpaceStore (SPE-42593), unified Avatars (SPE-42594), Space switchers Desktop+Web (SPE-42595), gates green local (build 0/0, Architecture 126, Workspace 410, Presentation 2686, Native filtered 199, UI 7). PR to main pending CI; Greptile skipped.
+
+## v0.19.0 Residual Closure (2026-12-02)
+Phases 90-93 on feat/residuals2: Api gate 4/4, Web access 5/5, BrowserUse 142/142, Cowork 130/130, Native composed 22/22, ledger 7/7, full build 0/0. PR to main pending CI (Greptile skipped).

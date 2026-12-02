@@ -1603,3 +1603,9 @@ Planned 2026-11-23. Phases 79 and 80 executed and verified 2026-11-24 (80 passed
 - [x] **Phase 87: Unified Avatars and customisation** - AvatarSpec/Palette + Native AvatarView for User/Agent/Space; presets only, no uploads. (SPE-42594)
 - [x] **Phase 88: Muse-clean Cursor-logic UI** - SpaceListModel, Native SpaceSwitcherView, Web Avatar/SpaceSwitcher; Shell A calm + palette. (SPE-42595)
 - [x] **Phase 89: SOTA quality verification and merge** - Gates green, CHANGELOG/version, PR to main Greptile skipped. (SPE-42596)
+
+## v0.19.0 Residual Closure (2026-12-02, HITL ticket-as-proof)
+- [x] **Phase 90: Artifact sync proof and web access** - SPE-42659
+- [x] **Phase 91: Browser guarded session and required audit** - SPE-42660
+- [x] **Phase 92: Computer Use composed kill/indicator proof** - SPE-42661
+- [x] **Phase 93: Residual closure, re-run evidence and merge** - SPE-42662

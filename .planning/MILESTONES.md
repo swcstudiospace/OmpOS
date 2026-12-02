@@ -36,3 +36,6 @@
 ## v0.18.0 Spaces, Avatars and Muse-clean UI (Planned: 2026-12-01)
 
 **Phases:** 86-89. Owner HITL: Space wraps WorkspaceSet, names unique per user, unified presets-only avatars, Desktop+Web, Linear P-SPE-6 source / Notion mirror.
+
+## v0.19.0 Residual Closure (2026-12-02)
+**Phases:** 90-93 (residuals R-14/R-15/R-17/R-18 code remainders + R-01..R-05 evidence). Human/host residuals remain owner actions.

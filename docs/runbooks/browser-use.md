@@ -87,6 +87,19 @@ Live (real Chromium, network host): set `AUTONOGRAMMER_LIVE_BROWSER=1` and `CHRO
 | This browser runs on your desktop | Open the desktop app. Web and Android have no relay |
 | Tools offered but opening a page fails with "The browser is not available." | Expected on the production head: no real page source is wired yet (see Setup). Do not work around it. |
 | A host is denied by policy | Check `PolicyMode`, `AllowedHosts` and `DeniedHosts` in Settings > Browser; denied hosts stay denied |
+| Browser tools fail with "Browser tools are disabled until the audit store is recovered." | The required-audit admission failed for this session (see Recovery). Do not retry browser calls in this session. |
+
+## Recovery: browser audit lockout
+
+For the browser provider (`browser`), `CoworkToolHost` writes a durable audit intent record before invoking any browser effect and an outcome record after it. If the intent write fails, the effect never runs and the call fails closed. If either the intent or the outcome write fails, the host disables browser tools for the remainder of that Cowork session; subsequent browser calls fail closed with "Browser tools are disabled until the audit store is recovered.", while non-browser providers are unaffected. There is no in-session reset.
+
+To recover:
+
+1. Stop making browser calls in the affected session; retrying them will not clear the lockout.
+2. Validate the audit store: confirm the tool-audit directory under the account state root (`cowork/<account>/tool-audit/`) exists, is owner-only, is writable by the desktop head, and is not on a full or read-only volume. If a daily JSONL file is present, verify its hash chain (for example with `FileCoworkToolAudit.VerifyChain`) and preserve a corrupt file for investigation rather than editing it in place.
+3. Fix the underlying cause (permissions, disk space, or a corrupt/unwritable audit file) before re-enabling browser use.
+4. Restart the desktop host (or at minimum end the Cowork session and start a new one after the host process has been restarted), then start a fresh Cowork session. The lockout is per-session in-memory state, so only a new session in a host that can again write the audit store restores browser tools.
+5. Confirm recovery with one low-risk browser call and check that new intent and outcome records appear in the current day's audit file. If the call fails closed again, keep browser use disabled and treat the audit store as still unavailable.
 
 ## Hosted exclusion
 

@@ -20,6 +20,12 @@ internal sealed class ComputerUseHeadOptions
     /// </summary>
     public IComputerUseSettingsStore? Settings { get; init; }
 
+    /// <summary>
+    /// Gets a borrowed backend, or null to choose the platform backend. A supplied backend remains caller-owned,
+    /// even when it implements <see cref="IDisposable"/>; tests supply the fake backend so no display is opened.
+    /// </summary>
+    public IComputerUseBackend? Backend { get; init; }
+
     /// <summary>Gets the Cowork account gate. The access-facts adapter reads only this.</summary>
     public required ICoworkAccountGate AccountGate { get; init; }
 

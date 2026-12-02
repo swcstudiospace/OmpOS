@@ -79,7 +79,7 @@ internal static class ComputerUseHeadComposition
     public static ComputerUseHeadResult Build(ComputerUseHeadOptions options)
     {
         ArgumentNullException.ThrowIfNull(options);
-        var backend = ChooseBackend(options.Platform);
+        var backend = options.Backend ?? ChooseBackend(options.Platform);
         var status = new ComputerStatusAdapter(backend);
         var access = new ComputerAccessFactsAdapter(options.AccountGate);
         FileComputerUseSettingsStore? ownedSettings = null;
@@ -122,7 +122,7 @@ internal static class ComputerUseHeadComposition
     public static async ValueTask<ComputerUseHeadResult> CreateAsync(ComputerUseHeadOptions options, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(options);
-        var backend = ChooseBackend(options.Platform);
+        var backend = options.Backend ?? ChooseBackend(options.Platform);
         var status = new ComputerStatusAdapter(backend);
         var access = new ComputerAccessFactsAdapter(options.AccountGate);
         var trip = new KillTrip();
@@ -161,8 +161,9 @@ internal static class ComputerUseHeadComposition
         {
             if (!transferred)
             {
-                wired?.Dispose();
+                // Trip before the wired core is disposed, so a failed build never leaves an armed coordinator behind.
                 trip.Dispose();
+                wired?.Dispose();
             }
 
             ownedSettings?.Dispose();
@@ -294,8 +295,27 @@ internal static class ComputerUseHeadComposition
             }
         }
 
-        /// <summary>Clears the target so a late Stop does nothing.</summary>
-        public void Dispose() => Target = null;
+        /// <summary>
+        /// Trips the current target before clearing it, so disposing the head (the session Stop path through
+        /// the head result's Dispose) latches the same coordinator the policy gate checks.
+        /// Dispose latches via TripAsync, which sets Tripped synchronously before its first await;
+        /// release continues asynchronously and Dispose never throws.
+        /// </summary>
+        public void Dispose()
+        {
+            if (Target is { } target)
+            {
+                Target = null;
+                try
+                {
+                    _ = target.TripAsync(CancellationToken.None).AsTask();
+                }
+                catch (Exception exception) when (exception is not OutOfMemoryException)
+                {
+                    // TripAsync already latched Tripped synchronously; a failure must not make Dispose throw.
+                }
+            }
+        }
     }
 
     private sealed class PressedSubscription : IDisposable

@@ -9,6 +9,10 @@ namespace Autonogrammer.Web.Services.Artifacts;
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
 [JsonSerializable(typeof(ArtifactListRecord))]
 [JsonSerializable(typeof(ArtifactSummaryRecord))]
+[JsonSerializable(typeof(ArtifactVersionRecord))]
+[JsonSerializable(typeof(ArtifactOriginRequestRecord))]
+[JsonSerializable(typeof(ArtifactGrantRecord))]
+[JsonSerializable(typeof(List<ArtifactGrantRecord>))]
 [JsonSerializable(typeof(RenderTicketRecord))]
 internal sealed partial class ArtifactWebJsonContext : JsonSerializerContext
 {
