@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Avalonia.iOS;
 
 namespace Autonogrammer.iOS;
@@ -9,6 +10,7 @@ namespace Autonogrammer.iOS;
 /// a single-view lifetime.
 /// </summary>
 [Register("AppDelegate")]
+[SuppressMessage("Performance", "CA1812", Justification = "Instantiated by the Avalonia/iOS runtime via reflection; no direct constructor call exists in code.")]
 internal sealed partial class IosApplicationEntry : AvaloniaAppDelegate<AutonogrammeriOSApp>
 {
 }

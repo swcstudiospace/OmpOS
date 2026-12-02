@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Autonogrammer.Native;
 using Autonogrammer.Native.Engine;
 using Autonogrammer.Native.Views.Sessions;
@@ -12,6 +13,7 @@ namespace Autonogrammer.iOS;
 /// control styles, and shows the shared main view in the single-view lifetime of the application delegate. No engine and no
 /// approval service are connected in this build, so every decision fails visibly and nothing is allowed. Sending is refused.
 /// </summary>
+[SuppressMessage("Performance", "CA1812", Justification = "Instantiated by the Avalonia/iOS runtime via reflection; no direct constructor call exists in code.")]
 internal sealed partial class AutonogrammeriOSApp : Avalonia.Application
 {
     // The unconnected panel is owned by the application for the delegate's lifetime. The single-view lifetime has no shutdown
