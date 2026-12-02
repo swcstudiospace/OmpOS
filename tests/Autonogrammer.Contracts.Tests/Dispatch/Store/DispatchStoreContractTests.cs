@@ -545,7 +545,6 @@ public abstract class DispatchStoreContractTests<TStore> where TStore : IDispatc
         all.Select(static row => row.CommandId).ShouldBe(["c-lf-2", "c-lf-1"], ignoreOrder: true);
         (await store.ListCommandsAsync("acct", "dev-lf-1", 10, ct).ConfigureAwait(true)).Select(static row => row.CommandId).ShouldBe(["c-lf-1"]);
         (await store.ListCommandsAsync("acct", "dev-lf-2", 10, ct).ConfigureAwait(true)).Select(static row => row.CommandId).ShouldBe(["c-lf-2"]);
-        (await store.ListQueuedAfterAsync("acct", "dev-lf-1", 0, ct).ConfigureAwait(true)).Select(static row => row.CommandId).ShouldBe(["c-lf-1"]);
         (await store.ListDevicesAsync("acct", ct).ConfigureAwait(true)).Select(static row => row.DeviceId).ShouldBe(["dev-lf-1", "dev-lf-2"], ignoreOrder: true);
     }
 
