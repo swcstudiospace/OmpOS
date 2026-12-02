@@ -456,7 +456,7 @@ public abstract class DispatchStoreContractTests<TStore> where TStore : IDispatc
         (await store.ReplayAsync(Command("acct", "dev", "c4", "unknown", "fp-a"), ct).ConfigureAwait(true)).ShouldBeNull();
     }
 
-    /// <summary>Pairing the same device identifier twice for one account is refused as taken and keeps the original row. The same identifier pairs freely for another account.</summary>
+    /// <summary>Pairing the same device identifier twice is refused as taken and keeps the original row, even for another account.</summary>
     [Fact]
     public async Task PairingSameDeviceIdTwiceIsTakenAndKeepsOriginalRow()
     {
@@ -477,8 +477,9 @@ public abstract class DispatchStoreContractTests<TStore> where TStore : IDispatc
         rows[0].Name.ShouldBe("dev");
         rows[0].CredentialJti.ShouldBe("jti");
 
+        // dispatch_devices.id is a global PRIMARY KEY (M0005), so the same device id is taken across accounts.
         var otherAccount = await CreateDeviceAsync(store, "other", "dev", ct).ConfigureAwait(true);
-        otherAccount.Status.ShouldBe(DispatchDeviceCreateStatus.Created);
+        otherAccount.Status.ShouldBe(DispatchDeviceCreateStatus.DeviceIdTaken);
     }
 
     /// <summary>An enqueued command reads back with every stored field equal, in the queued state.</summary>
@@ -535,17 +536,17 @@ public abstract class DispatchStoreContractTests<TStore> where TStore : IDispatc
     {
         var ct = TestContext.Current.CancellationToken;
         var store = await CreateStoreAsync(DispatchStoreLimits.Default, TimeProvider.System, ct).ConfigureAwait(true);
-        await CreateDeviceAsync(store, "acct", "dev", ct).ConfigureAwait(true);
-        await CreateDeviceAsync(store, "acct", "other-dev", ct).ConfigureAwait(true);
-        await EnqueueAsync(store, "acct", "dev", "c1", "k1", "fp", ct).ConfigureAwait(true);
-        await EnqueueAsync(store, "acct", "other-dev", "c2", "k2", "fp", ct).ConfigureAwait(true);
+        await CreateDeviceAsync(store, "acct", "dev-lf-1", ct).ConfigureAwait(true);
+        await CreateDeviceAsync(store, "acct", "dev-lf-2", ct).ConfigureAwait(true);
+        await EnqueueAsync(store, "acct", "dev-lf-1", "c-lf-1", "k1", "fp", ct).ConfigureAwait(true);
+        await EnqueueAsync(store, "acct", "dev-lf-2", "c-lf-2", "k2", "fp", ct).ConfigureAwait(true);
 
         var all = await store.ListCommandsAsync("acct", null, 10, ct).ConfigureAwait(true);
-        all.Select(static row => row.CommandId).ShouldBe(["c2", "c1"], ignoreOrder: true);
-        (await store.ListCommandsAsync("acct", "dev", 10, ct).ConfigureAwait(true)).Select(static row => row.CommandId).ShouldBe(["c1"]);
-        (await store.ListCommandsAsync("acct", "other-dev", 10, ct).ConfigureAwait(true)).Select(static row => row.CommandId).ShouldBe(["c2"]);
-        (await store.ListQueuedAfterAsync("acct", "dev", 0, ct).ConfigureAwait(true)).Select(static row => row.CommandId).ShouldBe(["c1"]);
-        (await store.ListDevicesAsync("acct", ct).ConfigureAwait(true)).Select(static row => row.DeviceId).ShouldBe(["dev", "other-dev"], ignoreOrder: true);
+        all.Select(static row => row.CommandId).ShouldBe(["c-lf-2", "c-lf-1"], ignoreOrder: true);
+        (await store.ListCommandsAsync("acct", "dev-lf-1", 10, ct).ConfigureAwait(true)).Select(static row => row.CommandId).ShouldBe(["c-lf-1"]);
+        (await store.ListCommandsAsync("acct", "dev-lf-2", 10, ct).ConfigureAwait(true)).Select(static row => row.CommandId).ShouldBe(["c-lf-2"]);
+        (await store.ListQueuedAfterAsync("acct", "dev-lf-1", 0, ct).ConfigureAwait(true)).Select(static row => row.CommandId).ShouldBe(["c-lf-1"]);
+        (await store.ListDevicesAsync("acct", ct).ConfigureAwait(true)).Select(static row => row.DeviceId).ShouldBe(["dev-lf-1", "dev-lf-2"], ignoreOrder: true);
     }
 
     /// <summary>Identifiers the account never created read as null, write as false or not found, and enqueue as not found.</summary>
