@@ -1,5 +1,7 @@
 # Production file-size ledger
 
+Status: Active ledger (Phase 98, 2026-12-02); enforced by ProductionFileSizeTests.
+
 Production `.cs` files under `src/`, `services/`, and `apps/` over 1000 lines
 (excluding `obj/`, `bin/`, and `TestData/`). New files over 1000 lines must be
 added here by `ProductionFileSizeTests`, or decomposed below the limit.
