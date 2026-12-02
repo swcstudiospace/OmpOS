@@ -1,5 +1,3 @@
-using UIKit;
-
 namespace Autonogrammer.iOS;
 
 /// <summary>
@@ -8,7 +6,7 @@ namespace Autonogrammer.iOS;
 /// </summary>
 internal static class Program
 {
-    /// <summary>Starts the iOS application with <see cref="AppDelegate"/> as its delegate.</summary>
+    /// <summary>Starts the iOS application with <see cref="IosApplicationEntry"/> as its delegate.</summary>
     /// <param name="args">Command-line arguments passed by the operating system.</param>
-    public static void Main(string[] args) => UIApplication.Main(args, null, typeof(AppDelegate));
+    public static void Main(string[] args) => UIApplication.Main(args, null, typeof(IosApplicationEntry));
 }

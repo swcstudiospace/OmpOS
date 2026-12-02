@@ -12,7 +12,7 @@ namespace Autonogrammer.iOS;
 /// control styles, and shows the shared main view in the single-view lifetime of the application delegate. No engine and no
 /// approval service are connected in this build, so every decision fails visibly and nothing is allowed. Sending is refused.
 /// </summary>
-public sealed partial class AutonogrammeriOSApp : Avalonia.Application
+internal sealed partial class AutonogrammeriOSApp : Avalonia.Application
 {
     // The unconnected panel is owned by the application for the delegate's lifetime. The single-view lifetime has no shutdown
     // hook, and the panel holds no engine, so the process releases it.

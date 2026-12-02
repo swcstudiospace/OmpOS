@@ -1,5 +1,4 @@
 using Autonogrammer.Presentation;
-using UIKit;
 
 namespace Autonogrammer.iOS;
 
