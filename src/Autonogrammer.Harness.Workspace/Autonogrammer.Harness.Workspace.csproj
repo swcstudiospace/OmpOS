@@ -1,8 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- The skills that ship with the application (assets/skills/<name>/SKILL.md) are copied to a "skills" folder next to the assembly of every head that references this project. -->
+  <PropertyGroup>
+    <!-- Per dotnet/macios BundleContents.md: PublishFolderType metadata on transitive items does not flow from a non-platform (library) project unless this optimization is disabled in the library project itself. -->
+    <MSBuildDisableGetCopyToPublishDirectoryItemsOptimization>true</MSBuildDisableGetCopyToPublishDirectoryItemsOptimization>
+  </PropertyGroup>
+
+  <!-- The skills that ship with the application (assets/skills/<name>/SKILL.md) are copied to a "skills" folder next to the assembly of every head that references this project. PublishFolderType="None" excludes them from Apple app-bundle publish only; CopyToOutputDirectory still copies them for desktop heads. -->
   <ItemGroup>
-    <Content Include="../../assets/skills/**/*" Link="skills/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../assets/skills/**/*" Link="skills/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" PublishFolderType="None" />
   </ItemGroup>
 
   <ItemGroup>
