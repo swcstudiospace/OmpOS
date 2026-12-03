@@ -167,7 +167,7 @@ async function runSequence(page, report, kind, attempt) {
       return null;
     }
     if (snap && snap.title.trim() === BOOT_TITLE) {
-      const detail = JSON.stringify({ previousTitle: snap.previousTitle, before: snap.stateBefore, after: snap.stateAfter, pageErrors: snap.pageErrors });
+      const detail = JSON.stringify({ previousTitle: snap.previousTitle, before: snap.stateBefore, after: snap.stateAfter, pageErrors: snap.pageErrors, errorFrames: await page.evalValue("document.querySelector('[data-error-frames]')?.dataset.errorFrames ?? null") });
       report.add({ check: "routes", id: "boot-title-after-step", severity: "warning", message: `${step.name}: the title read the boot title at ${snap.path}, so the in-app sequence restarts; detail ${detail}`, state: `in-app ${step.name}`, viewport: "inapp" });
       return null;
     }

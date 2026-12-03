@@ -1,6 +1,6 @@
 @namespace Autonogrammer.UI.Components.Shell
 @inject NavigationManager Navigation
-<main id="main" class="autonogrammer-panel-state autonogrammer-error-fallback">
+<main id="main" class="autonogrammer-panel-state autonogrammer-error-fallback" data-error-frames="@ErrorFrames">
     <span class="autonogrammer-state-mark" aria-hidden="true"></span>
     <div role="alert">
         <h1 class="autonogrammer-panel-state-heading" tabindex="-1">@Heading</h1>
@@ -20,4 +20,8 @@
     public const string ReloadText = "Reload";
 
     private void Reload() => Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
+    /// <summary>Frame lines of a caught JavaScript interop failure, for diagnostics (the browser console truncates long log lines). Null for other exceptions.</summary>
+    [Parameter]
+    public string? ErrorFrames { get; set; }
 }
+

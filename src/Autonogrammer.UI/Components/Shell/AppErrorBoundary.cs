@@ -81,6 +81,12 @@ public sealed class AppErrorBoundary : ErrorBoundary
         }
 
         builder.OpenComponent<ErrorFallback>(1);
+        if (CurrentException is JSException)
+        {
+            // The browser console truncates long log lines, so the frames travel in the DOM where the smoke can read them whole.
+            builder.AddAttribute(2, nameof(ErrorFallback.ErrorFrames), FrameLines(CurrentException.StackTrace));
+        }
+
         builder.CloseComponent();
     }
 }
