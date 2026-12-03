@@ -5,6 +5,8 @@
     <OutputType>Library</OutputType>
     <RootNamespace>Autonogrammer.Native</RootNamespace>
     <IsTrimmable>false</IsTrimmable>
+    <!-- Intermediate hop between Harness.Workspace (skills Content with PublishFolderType=None) and the iOS head; without this the optimization drops the metadata again (dotnet/macios BundleContents.md transitive note). -->
+    <MSBuildDisableGetCopyToPublishDirectoryItemsOptimization>true</MSBuildDisableGetCopyToPublishDirectoryItemsOptimization>
   </PropertyGroup>
 
   <ItemGroup>
