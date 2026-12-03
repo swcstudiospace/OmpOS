@@ -131,9 +131,9 @@ export async function waitForInitialTitle(page, report) {
 async function checkInAppNavigation(page, report, { baseUrl, kind }) {
   await page.setViewport(1440, 900);
   pageErrors.length = 0;
-  page.on("Runtime.exceptionThrown", (params) => pageErrors.push(`exception: ${params.exceptionDetails?.exception?.description ?? params.exceptionDetails?.text ?? "?"}`.slice(0, 240)));
+  page.on("Runtime.exceptionThrown", (params) => pageErrors.push(`exception: ${params.exceptionDetails?.exception?.description ?? params.exceptionDetails?.text ?? "?"}`.slice(0, 4000)));
   page.on("Runtime.consoleAPICalled", (params) => {
-    if (params.type === "error") pageErrors.push(`console.error: ${(params.args ?? []).map((a) => a.value ?? a.description ?? "").join(" ")}`.slice(0, 240));
+    if (params.type === "error") pageErrors.push(`console.error: ${(params.args ?? []).map((a) => a.value ?? a.description ?? "").join(" ")}`.slice(0, 4000));
   });
   if (!(await loadApp(page, baseUrl, report, { group: "routes", viewport: "inapp" }))) return;
   if (!(await waitForInitialTitle(page, report))) return;
