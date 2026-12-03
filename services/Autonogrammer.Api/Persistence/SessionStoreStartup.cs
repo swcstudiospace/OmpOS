@@ -14,7 +14,9 @@ namespace Autonogrammer.Api.Persistence;
 /// The host runs every service's <see cref="StartingAsync"/> before any <c>StartAsync</c>, and the web server listens only in its
 /// <c>StartAsync</c>, so no request can run before the schema exists. A failure stops startup. When the store is <c>InMemory</c> it
 /// creates nothing outside the Production environment. In the Production environment an <c>InMemory</c> store refuses startup, naming
-/// <c>Sessions:Store</c>, because session state would be neither durable nor shared between instances.
+/// <c>Sessions:Store</c>, because session state would be neither durable nor shared between instances, unless
+/// <c>Cloud:AllowInMemoryInProduction</c> parses as <see langword="true"/>, in which case it returns without throwing and
+/// <c>Program.cs</c> logs the one warning about the override.
 /// </summary>
 internal sealed class SessionStoreStartup : IHostedLifecycleService
 {
@@ -24,19 +26,23 @@ internal sealed class SessionStoreStartup : IHostedLifecycleService
     private readonly IServiceProvider _services;
     private readonly IOptions<SessionsOptions> _options;
     private readonly IHostEnvironment _environment;
+    private readonly IConfiguration _configuration;
 
     /// <summary>Initializes a new instance of the <see cref="SessionStoreStartup"/> class.</summary>
     /// <param name="services">The application service provider, used to resolve the data source only for the PostgreSQL store.</param>
     /// <param name="options">The sessions options; reading them runs their validation.</param>
     /// <param name="environment">The host environment, used to decide whether an in-memory store refuses startup.</param>
+    /// <param name="configuration">The application configuration, used to read the <c>Cloud:AllowInMemoryInProduction</c> override.</param>
     public SessionStoreStartup(
         IServiceProvider services,
         IOptions<SessionsOptions> options,
-        IHostEnvironment environment)
+        IHostEnvironment environment,
+        IConfiguration configuration)
     {
         _services = services;
         _options = options;
         _environment = environment;
+        _configuration = configuration;
     }
 
     /// <inheritdoc />
@@ -46,6 +52,12 @@ internal sealed class SessionStoreStartup : IHostedLifecycleService
         {
             if (_environment.IsProduction())
             {
+                // Cloud:AllowInMemoryInProduction=true explicitly overrides the refusal; Program.cs logs the one warning.
+                if (bool.TryParse(_configuration["Cloud:AllowInMemoryInProduction"], out var allowInMemoryInProduction) && allowInMemoryInProduction)
+                {
+                    return;
+                }
+
                 throw new InvalidOperationException(InMemoryInProductionMessage);
             }
 

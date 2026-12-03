@@ -39,11 +39,15 @@ internal sealed class InMemoryDispatchStore : IDispatchStore
         cancellationToken.ThrowIfCancellationRequested();
         lock (_gate)
         {
-            var key = (request.AccountId, request.DeviceId);
-            if (_devices.ContainsKey(key))
+            foreach (var existing in _devices.Values)
             {
-                return ValueTask.FromResult(new DispatchDeviceCreateResult(DispatchDeviceCreateStatus.DeviceIdTaken, null));
+                if (string.Equals(existing.DeviceId, request.DeviceId, StringComparison.Ordinal))
+                {
+                    return ValueTask.FromResult(new DispatchDeviceCreateResult(DispatchDeviceCreateStatus.DeviceIdTaken, null));
+                }
             }
+
+            var key = (request.AccountId, request.DeviceId);
 
             var active = 0;
             foreach (var row in _devices.Values)

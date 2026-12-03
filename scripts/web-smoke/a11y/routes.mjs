@@ -16,7 +16,8 @@ import { finding } from "./report.mjs";
 // A loaded host can leave the page on the boot shell after an in-app navigation: the address changes but the render has not caught up, so the title is still
 // the boot title and the shell controls are absent (gate run 6 at load 68, and two re-runs). When any step lands there, the whole sequence restarts once after
 // a reload. Restarting one step would lose the history the later steps depend on, so Back and Forward would pass without being checked.
-const STEP_WAIT_MS = Math.max(30000, Math.round(LOAD_TIMEOUT_MS / 3));
+// The step wait floor is 90 s: on a loaded CI host a WASM render can take that long after the address moves (six consecutive demo-smoke failures read the boot title after a step while the same head passed locally in seconds).
+const STEP_WAIT_MS = Math.max(90000, Math.round(LOAD_TIMEOUT_MS / 2));
 const BOOT_TITLE = "Autonogrammer";
 // The page head and route state read before and after each in-app step. HeadOutlet appends its title at head::after, after <base>; the static
 // title in index.html sits before <base>. Both give one title element, so the position is what tells them apart.
@@ -130,9 +131,9 @@ export async function waitForInitialTitle(page, report) {
 async function checkInAppNavigation(page, report, { baseUrl, kind }) {
   await page.setViewport(1440, 900);
   pageErrors.length = 0;
-  page.on("Runtime.exceptionThrown", (params) => pageErrors.push(`exception: ${params.exceptionDetails?.exception?.description ?? params.exceptionDetails?.text ?? "?"}`.slice(0, 240)));
+  page.on("Runtime.exceptionThrown", (params) => pageErrors.push(`exception: ${params.exceptionDetails?.exception?.description ?? params.exceptionDetails?.text ?? "?"}`.slice(0, 4000)));
   page.on("Runtime.consoleAPICalled", (params) => {
-    if (params.type === "error") pageErrors.push(`console.error: ${(params.args ?? []).map((a) => a.value ?? a.description ?? "").join(" ")}`.slice(0, 240));
+    if (params.type === "error") pageErrors.push(`console.error: ${(params.args ?? []).map((a) => a.value ?? a.description ?? "").join(" ")}`.slice(0, 4000));
   });
   if (!(await loadApp(page, baseUrl, report, { group: "routes", viewport: "inapp" }))) return;
   if (!(await waitForInitialTitle(page, report))) return;
@@ -166,7 +167,7 @@ async function runSequence(page, report, kind, attempt) {
       return null;
     }
     if (snap && snap.title.trim() === BOOT_TITLE) {
-      const detail = JSON.stringify({ previousTitle: snap.previousTitle, before: snap.stateBefore, after: snap.stateAfter, pageErrors: snap.pageErrors });
+      const detail = JSON.stringify({ previousTitle: snap.previousTitle, before: snap.stateBefore, after: snap.stateAfter, pageErrors: snap.pageErrors, errorFrames: await page.evalValue("document.querySelector('[data-error-frames]')?.dataset.errorFrames ?? null") });
       report.add({ check: "routes", id: "boot-title-after-step", severity: "warning", message: `${step.name}: the title read the boot title at ${snap.path}, so the in-app sequence restarts; detail ${detail}`, state: `in-app ${step.name}`, viewport: "inapp" });
       return null;
     }

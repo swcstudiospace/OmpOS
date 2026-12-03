@@ -210,9 +210,18 @@
     {
         if (firstRender && !_disposed)
         {
-            _module = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath).ConfigureAwait(true);
-            _guardToken = await _module.InvokeAsync<int>("guardComposer", _textarea).ConfigureAwait(true);
-            _guarded = true;
+            try
+            {
+                _module = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath).ConfigureAwait(true);
+                _guardToken = await _module.InvokeAsync<int>("guardComposer", _textarea).ConfigureAwait(true);
+                _guarded = true;
+            }
+            catch (JSException)
+            {
+                // The keyboard guard is an enhancement (it cancels browser defaults); the composer works without it. An interop failure here must not take the page down.
+                _module = null;
+                _guarded = false;
+            }
         }
     }
 

@@ -1609,3 +1609,10 @@ Planned 2026-11-23. Phases 79 and 80 executed and verified 2026-11-24 (80 passed
 - [x] **Phase 91: Browser guarded session and required audit** - SPE-42660
 - [x] **Phase 92: Computer Use composed kill/indicator proof** - SPE-42661
 - [x] **Phase 93: Residual closure, re-run evidence and merge** - SPE-42662
+
+## v0.20.0 SOTA Completion (2026-12-02, HITL bounded+iOS)
+- [x] **Phase 94: ProviderDescriptor single-source contract** - SPE-42962
+- [x] **Phase 95: Dispatch.Client and Android wiring** - SPE-42963
+- [x] **Phase 96: Cloud production guard and Dispatch store contracts** - SPE-42964
+- [x] **Phase 97: iOS thin head scaffold and CI** - SPE-42965
+- [x] **Phase 98: File-size cap ledger and closure** - SPE-42966

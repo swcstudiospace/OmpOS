@@ -1,3 +1,4 @@
+using Autonogrammer.Api;
 using Autonogrammer.Api.Accounts;
 using Autonogrammer.Api.Automations;
 using Autonogrammer.Api.Cloud;
@@ -57,11 +58,13 @@ builder.Services.AddSingleton<IValidateOptions<ApiOptions>, ApiCorsOptionsValida
 builder.Services.AddOptions<ApiRateLimitOptions>().BindConfiguration($"{ApiOptions.SectionName}:RateLimit").ValidateDataAnnotations().ValidateOnStart();
 // Harness:Adapter selects the harness. Outside Development the in-memory echo adapter is refused: the hosted path runs omp over RPC (default since Phase 84) or ACP (supported rollback / remote boundary).
 var harnessInDevelopment = builder.Environment.IsDevelopment();
+var allowInMemoryInProduction = builder.Environment.IsProduction()
+    && bool.TryParse(builder.Configuration["Cloud:AllowInMemoryInProduction"], out var allowInMemory) && allowInMemory;
 builder.Services.AddOptions<HarnessOptions>()
     .BindConfiguration(HarnessOptions.SectionName)
     .ValidateDataAnnotations()
     .Validate(static options => HarnessOptions.IsSupportedAdapter(options.Adapter), "Harness:Adapter must be InMemory, Acp or Rpc.")
-    .Validate(options => harnessInDevelopment || !HarnessOptions.IsInMemoryAdapter(options.Adapter), "Harness:Adapter must be Acp or Rpc outside the Development environment; InMemory is a development-only adapter.")
+    .Validate(options => harnessInDevelopment || allowInMemoryInProduction || !HarnessOptions.IsInMemoryAdapter(options.Adapter), "Harness:Adapter must be Acp or Rpc outside the Development environment; InMemory is a development-only adapter.")
     .Validate(static options => !HarnessOptions.IsAcpAdapter(options.Adapter) || !string.IsNullOrWhiteSpace(options.Acp.OmpPath), "Harness:Acp:OmpPath must be set when Harness:Adapter is Acp.")
     .Validate(static options => !HarnessOptions.IsRpcAdapter(options.Adapter) || !string.IsNullOrWhiteSpace(options.Rpc.OmpPath), "Harness:Rpc:OmpPath must be set when Harness:Adapter is Rpc.")
     .Validate(static options => !HarnessOptions.IsRpcAdapter(options.Adapter) || options.Acp.Approval.Kinds.Count == 0, "Harness:Acp:Approval:Kinds is configured but Harness:Adapter is Rpc: omp RPC has no observed permission-request surface (OQ-525), so RPC cannot honour configured approval kinds and stays deny-by-default. Keep approval-configured flows on Harness:Adapter=Acp, or clear Harness:Acp:Approval:Kinds to run Rpc.")
@@ -219,6 +222,42 @@ builder.Services.AddApiTelemetry(builder.Configuration, builder.Environment);
 builder.AddHostingHardening();
 
 var app = builder.Build();
+// Recompute after Build: WebApplicationFactory's ConfigureAppConfiguration/UseEnvironment apply only by then,
+// so the early value (kept for the ValidateOnStart closure above) can miss a Production override.
+allowInMemoryInProduction = app.Environment.IsProduction()
+    && bool.TryParse(app.Configuration["Cloud:AllowInMemoryInProduction"], out var allowInMemoryAfterBuild) && allowInMemoryAfterBuild;
+
+// Cloud production guard: in Production the session repository must not resolve to the in-memory store
+// (Sessions:Store drives that resolution in SessionStoreRegistration) and the harness must not be the in-memory
+// echo adapter, unless Cloud:AllowInMemoryInProduction=true explicitly allows it. The check runs after Build and
+// before Start, so a refused host never serves a request; SessionStoreStartup keeps its own refusal as a backstop
+// for hosts that bypass this composition root.
+if (app.Environment.IsProduction())
+{
+    var inMemorySettings = new List<string>();
+    if (string.Equals(app.Configuration["Sessions:Store"], SessionsOptions.InMemoryStore, StringComparison.OrdinalIgnoreCase))
+    {
+        inMemorySettings.Add("Sessions:Store is InMemory (the session repository resolves to the in-memory store)");
+    }
+
+    if (HarnessOptions.IsInMemoryAdapter(app.Configuration["Harness:Adapter"]))
+    {
+        inMemorySettings.Add("Harness:Adapter is InMemory");
+    }
+
+    if (inMemorySettings.Count > 0)
+    {
+        var offenders = string.Join("; ", inMemorySettings);
+        if (!allowInMemoryInProduction)
+        {
+            throw new InvalidOperationException(
+                $"The Production host refuses to start with in-memory settings: {offenders}. " +
+                "Set Sessions:Store to Postgres and Harness:Adapter to Acp or Rpc, or set Cloud:AllowInMemoryInProduction=true to allow in-memory operation in Production.");
+        }
+
+        CloudGuardLog.InMemoryAllowed(app.Logger, offenders);
+    }
+}
 
 // Before the first engine process exists: the engine runs model-chosen commands as this user, so the API's own /proc entries are closed first.
 ProcessHardening.ApplyIfEnabled(app.Logger, app.Configuration, app.Environment);

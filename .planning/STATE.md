@@ -1163,3 +1163,6 @@ Phases 86-89 implemented on feat/v018-spaces-avatars: Space+SpaceStore (SPE-4259
 
 ## v0.19.0 Residual Closure (2026-12-02)
 Phases 90-93 on feat/residuals2: Api gate 4/4, Web access 5/5, BrowserUse 142/142, Cowork 130/130, Native composed 22/22, ledger 7/7, full build 0/0. PR to main pending CI (Greptile skipped).
+
+## v0.20.0 SOTA Completion (2026-12-02)
+Phases 94-98 on feat/v020: Providers 5/5, Dispatch.Client 9/9, Native panel 8/8, Api guard 32/32, Arch cap 10/10, Android build 0/0, Linux build 0/0. iOS proof = mac CI job. PR pending (Greptile skipped).

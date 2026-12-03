@@ -64,6 +64,7 @@
 ## Project
 
 * [Status and roadmap](guides/status-and-roadmap.md)
+* [Production file-size ledger](quality/file-size-ledger.md)
 * [Cursor parity audit, 2026-10-28](quality/cursor-parity-audit-2026-10-28.md)
 * [Cursor parity audit, 2026-10-26 (previous)](quality/cursor-parity-audit-2026-10-26.md)
 * [v0.16.0 security review](quality/v0.16.0-security-review.md)

@@ -35,7 +35,16 @@ internal static class SessionStoreRegistration
             SessionsOptions.IsPostgresStore(provider.GetRequiredService<IOptions<SessionsOptions>>().Value.Store)
                 ? (ISessionRepository)provider.GetRequiredService<PostgresSessionRepository>()
                 : provider.GetRequiredService<InMemorySessionRepository>());
-        services.AddHostedService<SessionStoreStartup>();
+        // SessionStoreStartup refuses an in-memory store in Production. When Cloud:AllowInMemoryInProduction=true
+        // explicitly allows that store, its StartingAsync would only refuse or return, so it is not registered; the
+        // Program guard logs the override warning instead. For every other store it keeps its schema/startup role.
+        var allowInMemoryInProduction = bool.TryParse(configuration["Cloud:AllowInMemoryInProduction"], out var allowInMemory) && allowInMemory;
+        var inMemoryStore = string.Equals(configuration[$"{SessionsOptions.SectionName}:Store"], SessionsOptions.InMemoryStore, StringComparison.OrdinalIgnoreCase);
+        if (!(allowInMemoryInProduction && inMemoryStore))
+        {
+            services.AddHostedService<SessionStoreStartup>();
+        }
+
         return services;
     }
 }

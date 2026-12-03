@@ -74,6 +74,7 @@ internal static class LayerMap
         ["Autonogrammer.Native"] = 4,
         ["Autonogrammer.Native.Views"] = 3,
         ["Autonogrammer.Android"] = 4,
+        ["Autonogrammer.iOS"] = 4,
     };
 
     /// <summary>
@@ -132,5 +133,7 @@ internal static class LayerMap
         ("Autonogrammer.UI", "Autonogrammer.Cowork.Artifacts"),
         // intentional: the memory Postgres store persists the memory library's shapes (Phase 75)
         ("Autonogrammer.Cowork.Memory.Postgres", "Autonogrammer.Cowork.Memory"),
+        // intentional: the native views render dispatch client shapes
+        ("Autonogrammer.Native.Views", "Autonogrammer.Dispatch.Client"),
     };
 }
