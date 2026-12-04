@@ -32,6 +32,7 @@ public static class BrowserLauncher
     public static bool TryOpen(Uri? uri)
     {
         if (uri is null
+            || !uri.IsAbsoluteUri
             || (!uri.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase)
                 && !uri.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)))
         {
