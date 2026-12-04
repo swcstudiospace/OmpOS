@@ -41,6 +41,11 @@
               HorizontalAlignment="Left"
               AutomationProperties.Name="Propose command" />
 
+      <Button x:Name="ShellButton"
+              Content="Open shell"
+              HorizontalAlignment="Left"
+              AutomationProperties.Name="Open or close shell" />
+
       <TextBlock x:Name="PendingText"
                  Classes="muted small"
                  TextWrapping="Wrap"

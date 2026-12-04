@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.44] - 2026-12-04
+
+### Changed
+
+- Muse Code provider sign-in: the terminal now opens a real user shell (pwsh/PowerShell/cmd on Windows, $SHELL or /bin/bash on macOS/Linux) and types the login command into it on the Settings Sign-In click; login URLs printed by the command open in the default browser automatically, with the URL kept visible for manual use when no browser is available. Agent-proposed commands still require explicit approval through the gate. Refs SPE-43403.
+
 ## [0.20.43] - 2026-12-02
 
 ### Changed
@@ -839,6 +845,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.36]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.35...v0.20.36
 [0.20.38]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.37...v0.20.38
 [0.20.43]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.42...v0.20.43
+[0.20.44]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.43...v0.20.44
 [0.20.42]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.41...v0.20.42
 [0.20.41]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.40...v0.20.41
 [0.20.40]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.39...v0.20.40

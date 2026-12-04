@@ -14,9 +14,13 @@ internal partial class TerminalPanelView : UserControl
 {
     private readonly TerminalGate _gate;
     private readonly PtyProcessRunner? _pty;
+    private readonly string _workspaceRoot;
     private XTerm.Terminal? _hookedTerminal;
     private TerminalCommand? _pending;
     private CancellationTokenSource? _running;
+    private readonly HashSet<string> _openedUrls = new(StringComparer.Ordinal);
+    private bool _shellOpen;
+    private DispatcherTimer? _urlTimer;
     private string _status = string.Empty;
 
     /// <summary>
@@ -35,27 +39,155 @@ internal partial class TerminalPanelView : UserControl
         var processRunner = runner ?? new PtyProcessRunner(new OutputSink(this));
         _pty = processRunner as PtyProcessRunner;
         _gate = new TerminalGate(workspaceRoot, settings ?? new TerminalSettings(), processRunner);
+        _workspaceRoot = _gate.WorkspaceRoot;
 
         ProposeButton.Click += OnProposeClick;
+        ShellButton.Click += OnShellClick;
         ApproveButton.Click += OnApproveClick;
         DeclineButton.Click += OnDeclineClick;
         StopButton.Click += OnStopClick;
-        // The control starts its default shell when it loads unless Process is empty. This panel must never start a shell
-        // itself: every process runs through the gate, so Process stays empty (ADR-0006).
+        // Shell mode is user-opened only: the control starts the user's shell when Process is set. Agent-proposed commands still
+        // run only after Approve through the gate; the shell is the user's own terminal, not the agent's.
         Output.Process = string.Empty;
         ActualThemeVariantChanged += OnThemeVariantChanged;
         Refresh();
     }
 
-    /// <summary>Prefills the command box, for example with an engine sign-in command from Settings. Nothing runs:
-    /// the user still proposes and approves the command through the gate.</summary>
-    /// <param name="command">The command text to suggest.</param>
+    /// <summary>
+    /// Handles a provider sign-in from Settings. Opens the shell and types the login command into it, so the user can see the
+    /// command and press Enter. The Sign-In click itself is the consent; no propose/approve step runs. When the command prints a
+    /// browser URL it is opened automatically; if that fails the URL stays visible for manual use.
+    /// </summary>
+    /// <param name="command">The login command text to run in the shell.</param>
     public void SuggestCommand(string command)
     {
         ArgumentNullException.ThrowIfNull(command);
-        CommandInput.Text = command;
-        CommandInput.Focus();
+        OpenShell();
+        _status = $"Running sign-in in the shell: {command}";
+        Observe(SendToShellAsync(command + "\n"));
     }
+
+    private void OnShellClick(object? sender, RoutedEventArgs e)
+    {
+        if (_shellOpen)
+        {
+            CloseShell();
+        }
+        else
+        {
+            OpenShell();
+        }
+    }
+
+    /// <summary>Starts the user's shell in the output control. Safe to call when already open.</summary>
+    public void OpenShell()
+    {
+        if (_shellOpen)
+        {
+            return;
+        }
+
+        var shell = ShellResolver.ResolveShellPath();
+        Output.ProcessArgs = [];
+        Output.StartingDirectory = _workspaceRoot;
+        Output.Process = shell;
+        _shellOpen = true;
+        _openedUrls.Clear();
+        _urlTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+        _urlTimer.Tick += (_, _) => { if (_shellOpen) ScanVisibleLinesForBrowserUrl(); };
+        _urlTimer.Start();
+        _status = $"Shell open: {shell} (in {_workspaceRoot}). Type commands; Ctrl+C stops a command.";
+        Refresh();
+    }
+
+    /// <summary>Closes the shell started by <see cref="OpenShell"/>.</summary>
+    public void CloseShell()
+    {
+        if (!_shellOpen)
+        {
+            return;
+        }
+
+        try
+        {
+            Output.Kill();
+        }
+        catch (InvalidOperationException)
+        {
+            // The shell already exited; nothing is left to stop.
+        }
+
+        Output.Process = string.Empty;
+        _urlTimer?.Stop();
+        _shellOpen = false;
+        _status = "Shell closed.";
+        Refresh();
+    }
+
+    private async Task SendToShellAsync(string text)
+    {
+        try
+        {
+            await Output.SendInputAsync(text, CancellationToken.None).ConfigureAwait(true);
+            ScanVisibleLinesForBrowserUrl();
+        }
+        catch (InvalidOperationException exception)
+        {
+            _status = $"Could not send to the shell: {exception.Message}";
+            Refresh();
+        }
+    }
+
+    private void ScanVisibleLinesForBrowserUrl()
+    {
+        var terminal = Output.Terminal;
+        if (terminal is null)
+        {
+            return;
+        }
+
+        foreach (var line in terminal.GetVisibleLines())
+        {
+            var index = 0;
+            while ((index = line.IndexOf("http", index, StringComparison.Ordinal)) >= 0)
+            {
+                var uri = ExtractUrl(line, index);
+                var url = uri?.AbsoluteUri;
+                if (uri is not null && url is not null && _openedUrls.Add(url))
+                {
+                    _status = BrowserLauncher.TryOpen(uri)
+                        ? $"Opened in your browser: {url}"
+                        : $"Open this link in your browser: {url}";
+                }
+
+                index = uri is null ? index + 4 : index + url!.Length;
+            }
+        }
+
+        Refresh();
+    }
+
+    private static Uri? ExtractUrl(string line, int start)
+    {
+        if (!Uri.TryCreate(line[start..], UriKind.Absolute, out var uri)
+            || (!uri.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase)
+                && !uri.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)))
+        {
+            return null;
+        }
+
+        var text = line[start..];
+        var end = 0;
+        while (end < text.Length && !char.IsWhiteSpace(text[end]) && text[end] is not ('"' or '\'' or '<' or '>' or ')' or ']' or '}'))
+        {
+            end++;
+        }
+
+        var cleaned = text[..end].TrimEnd('.', ',', ';', ':');
+        return Uri.TryCreate(cleaned, UriKind.Absolute, out var cleanedUri) ? cleanedUri : null;
+    }
+
+
 
     // The terminal control is not styled by the variant: its colours are values, so they are read again whenever the variant changes.
     private void OnThemeVariantChanged(object? sender, EventArgs e)
@@ -209,14 +341,16 @@ internal partial class TerminalPanelView : UserControl
     {
         var idle = _running is null;
         var waiting = _pending is not null;
+        var shell = _shellOpen;
 
-        CommandInput.IsEnabled = idle && !waiting;
-        ArgumentsInput.IsEnabled = idle && !waiting;
-        DirectoryInput.IsEnabled = idle && !waiting;
-        ProposeButton.IsEnabled = idle && !waiting;
-        ApproveButton.IsEnabled = idle && waiting;
-        DeclineButton.IsEnabled = idle && waiting;
+        CommandInput.IsEnabled = idle && !waiting && !shell;
+        ArgumentsInput.IsEnabled = idle && !waiting && !shell;
+        DirectoryInput.IsEnabled = idle && !waiting && !shell;
+        ProposeButton.IsEnabled = idle && !waiting && !shell;
+        ApproveButton.IsEnabled = idle && waiting && !shell;
+        DeclineButton.IsEnabled = idle && waiting && !shell;
         StopButton.IsEnabled = !idle;
+        ShellButton.Content = shell ? "Close shell" : "Open shell";
 
         PendingText.Text = _pending is null
             ? "No command is waiting for approval."
