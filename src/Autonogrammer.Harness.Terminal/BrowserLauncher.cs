@@ -10,21 +10,6 @@ namespace Autonogrammer.Harness.Terminal;
 public static class BrowserLauncher
 {
     /// <summary>
-    /// Attempts to open <paramref name="url"/> in the default browser.
-    /// </summary>
-    /// <param name="url">The URL to open. Only absolute <c>http</c> and <c>https</c> URLs are accepted.</param>
-    /// <returns><see langword="true"/> when the browser process started; otherwise <see langword="false"/>.</returns>
-    public static bool TryOpen(string? url)
-    {
-        if (string.IsNullOrWhiteSpace(url) || !Uri.TryCreate(url.Trim(), UriKind.Absolute, out var uri))
-        {
-            return false;
-        }
-
-        return TryOpen(uri);
-    }
-
-    /// <summary>
     /// Attempts to open <paramref name="uri"/> in the default browser.
     /// </summary>
     /// <param name="uri">The URL to open. Only <c>http</c> and <c>https</c> URIs are accepted.</param>

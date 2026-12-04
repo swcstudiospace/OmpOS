@@ -27,7 +27,19 @@ public static class ShellResolver
 
     private static string ResolveWindows()
     {
-        string path = Environment.GetEnvironmentVariable("PATH") ?? string.Empty;
+        return ResolveWindows(
+            Environment.GetEnvironmentVariable("PATH"),
+            Environment.GetEnvironmentVariable("ComSpec"),
+            Environment.GetEnvironmentVariable("SystemRoot"));
+    }
+
+    /// <summary>
+    /// The Windows resolution over explicit inputs, so tests can exercise it on any platform. The first of
+    /// <c>pwsh.exe</c>, <c>powershell.exe</c> and <c>cmd.exe</c> found on the supplied PATH wins.
+    /// </summary>
+    internal static string ResolveWindows(string? pathEnv, string? comSpec, string? systemRoot)
+    {
+        string path = pathEnv ?? string.Empty;
         foreach (string name in WindowsShellNames)
         {
             foreach (string directory in path.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
@@ -49,18 +61,16 @@ public static class ShellResolver
             }
         }
 
-        return WindowsFallback();
+        return WindowsFallback(comSpec, systemRoot);
     }
 
-    private static string WindowsFallback()
+    private static string WindowsFallback(string? comSpec, string? systemRoot)
     {
-        string? comSpec = Environment.GetEnvironmentVariable("ComSpec");
         if (!string.IsNullOrWhiteSpace(comSpec) && Path.IsPathRooted(comSpec))
         {
             return comSpec;
         }
 
-        string systemRoot = Environment.GetEnvironmentVariable("SystemRoot") ?? string.Empty;
         if (string.IsNullOrWhiteSpace(systemRoot) || !Path.IsPathRooted(systemRoot))
         {
             systemRoot = @"C:\Windows";
