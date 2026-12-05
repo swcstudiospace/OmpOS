@@ -142,7 +142,7 @@ public sealed class OmpCommandRunner
         var output = new BoundedBuffer(_options.MaxOutputBytes, request.CaptureStandardOutput);
         var error = new BoundedBuffer(_options.MaxOutputBytes, keep: true);
         var standardOutput = ReadAndForwardAsync(process.StandardOutput.BaseStream, output, onOutput);
-        var standardError = ReadIntoAsync(process.StandardError.BaseStream, error);
+        var standardError = ReadAndForwardAsync(process.StandardError.BaseStream, error, onOutput);
         try
         {
             await WriteStandardInputAsync(process, request.StandardInput, cancellationToken).ConfigureAwait(false);
