@@ -26,6 +26,7 @@ public sealed class ProviderListingCardModel : ObservableModel
     private bool _isSetupOpen;
     private bool _planRuleAccepted;
     private bool _isBusy;
+    private bool _isSignInBusy;
     private string? _errorText;
     private string? _actionText;
     private string? _configuredText;
@@ -132,6 +133,36 @@ public sealed class ProviderListingCardModel : ObservableModel
         if (CanSignIn)
         {
             _host.RequestSignIn(this);
+        }
+    }
+
+    /// <summary>Gets a value indicating whether sign-in is running.</summary>
+    public bool IsSignInBusy { get => _isSignInBusy; private set => SetProperty(ref _isSignInBusy, value); }
+
+    /// <summary>Reports sign-in progress on the card, clearing any earlier problem.</summary>
+    /// <param name="text">The progress text.</param>
+    public void ReportSignInProgress(string text)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        IsSignInBusy = true;
+        ErrorText = null;
+        ActionText = text;
+    }
+
+    /// <summary>Reports the sign-in result on the card.</summary>
+    /// <param name="signedIn">True when the sign-in finished.</param>
+    /// <param name="failure">The problem when the sign-in did not finish, or null.</param>
+    public void ReportSignInResult(bool signedIn, string? failure)
+    {
+        IsSignInBusy = false;
+        if (signedIn)
+        {
+            ErrorText = null;
+            ActionText = $"Signed in to {DisplayName}.";
+        }
+        else
+        {
+            ErrorText = failure;
         }
     }
 

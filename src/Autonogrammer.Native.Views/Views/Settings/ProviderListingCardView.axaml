@@ -147,6 +147,7 @@
               HorizontalAlignment="Left"
               Content="{x:Static models:ProviderListingCopy.SignInActionLabel}"
               IsVisible="{CompiledBinding CanSignIn}"
+              IsEnabled="{CompiledBinding !IsSignInBusy}"
               AutomationProperties.Name="{CompiledBinding SignInActionName}"
               Click="OnSignInClick" />
 
