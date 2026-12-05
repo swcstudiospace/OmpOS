@@ -104,6 +104,61 @@ public sealed class OmpCommandRunner
         }
     }
 
+    /// <summary>
+    /// Runs one omp invocation and forwards each standard output chunk to <paramref name="onOutput"/> as it arrives.
+    /// Unlike <see cref="RunAsync(OmpCommandRequest, CancellationToken)"/> there is no time limit: the caller ends the
+    /// invocation by cancelling <paramref name="cancellationToken"/>. The captured output is still bounded as in
+    /// <see cref="RunAsync(OmpCommandRequest, CancellationToken)"/>.
+    /// </summary>
+    /// <param name="request">The arguments and optional standard input.</param>
+    /// <param name="onOutput">Receives each decoded standard output chunk, in order, as it is read.</param>
+    /// <param name="cancellationToken">Cancels the invocation. The process tree is killed and the cancellation is thrown.</param>
+    /// <returns>What the invocation produced.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="request"/> or <paramref name="onOutput"/> is null.</exception>
+    /// <exception cref="OperationCanceledException"><paramref name="cancellationToken"/> was cancelled.</exception>
+    public async Task<OmpCommandResult> RunStreamingAsync(OmpCommandRequest request, Action<string> onOutput, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ArgumentNullException.ThrowIfNull(onOutput);
+        cancellationToken.ThrowIfCancellationRequested();
+
+        var carriedInput = request.StandardInput.HasValue;
+        var location = OmpLocator.Locate(_options.Locator ?? OmpLocatorOptions.FromEnvironment(null));
+        if (location is not OmpFound found)
+        {
+            return StartFailed(OmpLocator.InstallGuidance, carriedInput);
+        }
+
+        using var process = new Process { StartInfo = BuildStartInfo(found.ExecutablePath, request) };
+        try
+        {
+            _ = process.Start();
+        }
+        catch (Exception exception) when (exception is Win32Exception or InvalidOperationException or IOException)
+        {
+            return StartFailed($"The omp executable could not be started: {exception.Message}", carriedInput);
+        }
+
+        var output = new BoundedBuffer(_options.MaxOutputBytes, request.CaptureStandardOutput);
+        var error = new BoundedBuffer(_options.MaxOutputBytes, keep: true);
+        var standardOutput = ReadAndForwardAsync(process.StandardOutput.BaseStream, output, onOutput);
+        var standardError = ReadAndForwardAsync(process.StandardError.BaseStream, error, onOutput);
+        try
+        {
+            await WriteStandardInputAsync(process, request.StandardInput, cancellationToken).ConfigureAwait(false);
+            await process.WaitForExitAsync(cancellationToken).ConfigureAwait(false);
+            await standardOutput.WaitAsync(cancellationToken).ConfigureAwait(false);
+            await standardError.WaitAsync(cancellationToken).ConfigureAwait(false);
+            return Finished(process.ExitCode, output, error, timedOut: false, carriedInput);
+        }
+        catch (OperationCanceledException)
+        {
+            KillTree(process);
+            await AwaitReadsAfterKillAsync(standardOutput, standardError).ConfigureAwait(false);
+            throw;
+        }
+    }
+
     private ProcessStartInfo BuildStartInfo(string executablePath, OmpCommandRequest request)
     {
         var startInfo = new ProcessStartInfo
@@ -213,6 +268,38 @@ public sealed class OmpCommandRunner
             while ((read = await stream.ReadAsync(chunk).ConfigureAwait(false)) > 0)
             {
                 buffer.Append(chunk, read);
+            }
+        }
+        catch (Exception exception) when (exception is IOException or ObjectDisposedException)
+        {
+            // The pipe closed under the read; what was read stands.
+        }
+    }
+
+    // Like ReadIntoAsync, but every decoded chunk is handed to onOutput as it arrives. A decoder keeps a multi-byte
+    // character split across two chunks whole instead of mangling it into two replacement characters.
+    private static async Task ReadAndForwardAsync(Stream stream, BoundedBuffer buffer, Action<string> onOutput)
+    {
+        var chunk = new byte[ReadBufferBytes];
+        var decoder = Encoding.UTF8.GetDecoder();
+        var characters = new char[Encoding.UTF8.GetMaxCharCount(ReadBufferBytes)];
+        try
+        {
+            int read;
+            while ((read = await stream.ReadAsync(chunk).ConfigureAwait(false)) > 0)
+            {
+                buffer.Append(chunk, read);
+                decoder.Convert(chunk, 0, read, characters, 0, characters.Length, flush: false, out _, out var charCount, out _);
+                if (charCount > 0)
+                {
+                    onOutput(new string(characters, 0, charCount));
+                }
+            }
+
+            decoder.Convert(chunk, 0, 0, characters, 0, characters.Length, flush: true, out _, out var flushed, out _);
+            if (flushed > 0)
+            {
+                onOutput(new string(characters, 0, flushed));
             }
         }
         catch (Exception exception) when (exception is IOException or ObjectDisposedException)

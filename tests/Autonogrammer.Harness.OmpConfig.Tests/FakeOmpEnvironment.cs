@@ -47,6 +47,11 @@ internal sealed class FakeOmpEnvironment : IDisposable
             provider=$(sed -n 's/.*"provider":"\([^"]*\)".*/\1/p' "$D/calls/$n.stdin")
             if [ ! -f "$D/auth.nostore" ]; then echo 0 > "$D/token.$provider"; fi
             exit 0 ;;
+          login)
+            if [ -f "$D/login.$2.out" ]; then cat "$D/login.$2.out"; fi
+            if [ -f "$D/login.$2.err" ]; then cat "$D/login.$2.err" >&2; fi
+            if [ -f "$D/login.$2.exit" ]; then exit "$(cat "$D/login.$2.exit")"; fi
+            exit 0 ;;
           stdin)
             cat > "$D/calls/$n.stdin"
             exit 0 ;;

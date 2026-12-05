@@ -1,4 +1,7 @@
 using System.Diagnostics;
+using Autonogrammer.Harness.OmpConfig;
+using Autonogrammer.Harness.OmpLauncher;
+using Autonogrammer.Harness.Terminal;
 using Autonogrammer.Native.Agents;
 using Autonogrammer.Native.Composition.Connectors;
 using Autonogrammer.Native.Views.Shell;
@@ -33,6 +36,7 @@ internal sealed class HeadSettings : IAsyncDisposable
     private MainView? _main;
     private Window? _owner;
     private int _disposed;
+    private CancellationTokenSource? _signInCancellation;
 
     private HeadSettings(
         FileSettingsStore store,
@@ -236,6 +240,12 @@ internal sealed class HeadSettings : IAsyncDisposable
 
         Detach();
         await _lifetime.CancelAsync().ConfigureAwait(true);
+        var signIn = Interlocked.Exchange(ref _signInCancellation, null);
+        if (signIn is not null)
+        {
+            await signIn.CancelAsync().ConfigureAwait(true);
+            signIn.Dispose();
+        }
         _host.CloseForShutdown();
         if (_sweeper is not null)
         {
@@ -251,7 +261,7 @@ internal sealed class HeadSettings : IAsyncDisposable
 
     private void OnSettingsRequested(object? sender, EventArgs e) => _ = OpenAsync((e as SettingsRequestedEventArgs)?.Section);
 
-    /// <summary>Wraps the Models page factory so sign-in requests open the main terminal with the login command.
+    /// <summary>Wraps the Models page factory so sign-in requests run the head's async login flow.
     /// The wrapper is static so page creation stays independent of head lifetime; the handler runs on the head.</summary>
     private static Func<Autonogrammer.Presentation.Settings.ISettingsPage>? WithSignInForwarding(
         Func<Autonogrammer.Presentation.Settings.ISettingsPage>? factory,
@@ -275,7 +285,118 @@ internal sealed class HeadSettings : IAsyncDisposable
         };
     }
 
-    private void OnModelsSignInRequested(object? sender, SignInRequestedEventArgs e) => _main?.OpenTerminal(e.LoginCommand);
+    private void OnModelsSignInRequested(object? sender, SignInRequestedEventArgs e)
+    {
+        ArgumentNullException.ThrowIfNull(e);
+        // A second sign-in cancels the first: its omp process tree is killed with the cancellation.
+        var next = CancellationTokenSource.CreateLinkedTokenSource(_lifetime.Token);
+        var previous = Interlocked.Exchange(ref _signInCancellation, next);
+        _ = previous?.CancelAsync();
+        previous?.Dispose();
+        _ = RunSignInAsync(e, next);
+    }
+
+    private async Task RunSignInAsync(SignInRequestedEventArgs e, CancellationTokenSource owner)
+    {
+        var card = e.Card;
+        var token = owner.Token;
+        try
+        {
+            var ompProviderId = OmpProviderIdFor(e);
+            if (ompProviderId is null)
+            {
+                Post(() => card?.ReportSignInResult(false, $"Could not tell which provider to sign in to from '{e.LoginCommand}'."));
+                return;
+            }
+
+            Post(() => card?.ReportSignInProgress($"Signing in to {e.DisplayName}…"));
+            // Same options path the credential store uses (ModelsSettingsComposition): environment location, default timeout.
+            var options = new OmpConfigOptions
+            {
+                Locator = OmpLocatorOptions.FromEnvironment(null),
+                CommandTimeout = OmpConfigOptions.DefaultCommandTimeout,
+            };
+            var login = new ProviderLoginRunner(new OmpCommandRunner(options));
+            var outcome = await login.RunAsync(
+                ompProviderId,
+                line => Post(() => card?.ReportSignInProgress(line)),
+                url => Post(() => OpenAuthorizeUrl(card, url)),
+                token).ConfigureAwait(true);
+            if (outcome.ExitCode == 0)
+            {
+                card?.ReportSignInResult(true, null);
+            }
+            else
+            {
+                card?.ReportSignInResult(false, SignInFailure(outcome));
+            }
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            card?.ReportSignInResult(false, "Sign-in cancelled.");
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException)
+        {
+            card?.ReportSignInResult(false, $"Sign-in failed ({exception.GetType().Name}).");
+        }
+        finally
+        {
+            if (ReferenceEquals(Interlocked.Exchange(ref _signInCancellation, null), owner))
+            {
+                owner.Dispose();
+            }
+        }
+    }
+    private static void Post(Action run)
+    {
+        ArgumentNullException.ThrowIfNull(run);
+        if (Avalonia.Threading.Dispatcher.UIThread.CheckAccess())
+        {
+            run();
+        }
+        else
+        {
+            Avalonia.Threading.Dispatcher.UIThread.Post(run);
+        }
+    }
+
+    private static void OpenAuthorizeUrl(ProviderListingCardModel? card, Uri url)
+    {
+        bool opened = false;
+        try
+        {
+            opened = BrowserLauncher.TryOpen(url);
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException)
+        {
+            opened = false;
+        }
+
+        card?.ReportSignInProgress(opened
+            ? "Opened the sign-in page in your browser; finish there to complete sign-in."
+            : $"Open this address in your browser to finish signing in: {url.AbsoluteUri}");
+    }
+
+    private static string? OmpProviderIdFor(SignInRequestedEventArgs e)
+    {
+        var parts = e.LoginCommand.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length >= 2
+            && (string.Equals(parts[0], "/login", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(parts[0], "login", StringComparison.OrdinalIgnoreCase)))
+        {
+            return parts[1];
+        }
+
+        return null;
+    }
+
+    private static string SignInFailure(LoginOutcome outcome)
+    {
+        var tail = outcome.OutputTail.Trim();
+        return string.IsNullOrEmpty(tail)
+            ? $"Sign-in failed (omp exited with code {outcome.ExitCode})."
+            : $"Sign-in failed (omp exited with code {outcome.ExitCode}). {tail}";
+    }
 
     private void OnCloudAgentOpenRequested(object? sender, CloudAgentOpenEventArgs e) => CloudAgentOpenRequested?.Invoke(this, e);
 
@@ -291,6 +412,7 @@ internal sealed class HeadSettings : IAsyncDisposable
 
     private void Detach()
     {
+        Interlocked.Exchange(ref _signInCancellation, null)?.Cancel();
         if (_main is { } main)
         {
             main.SettingsRequested -= OnSettingsRequested;

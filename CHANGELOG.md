@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.45] - 2026-12-05
+
+### Changed
+
+- Provider sign-in overhaul: all built-in providers (Muse + 7 others) now sign in inside the Settings window via a streaming `omp login` runner (`ProviderLoginRunner`) — no terminal is opened in the sign-in path. Progress and result are reported on the provider card (`ReportSignInProgress`/`ReportSignInResult`); the first authorize URL opens in the default browser with a manual-address fallback; a second sign-in cancels the first run (process tree killed). Refs SPE-43810, SPE-43811, SPE-43812, SPE-43813, SPE-43814, SPE-43815, SPE-43816.
+
 ## [0.20.44] - 2026-12-04
 
 ### Changed
@@ -846,6 +852,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.38]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.37...v0.20.38
 [0.20.43]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.42...v0.20.43
 [0.20.44]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.43...v0.20.44
+[0.20.45]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.44...v0.20.45
 [0.20.42]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.41...v0.20.42
 [0.20.41]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.40...v0.20.41
 [0.20.40]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.39...v0.20.40
