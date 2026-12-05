@@ -62,7 +62,7 @@ public sealed class SignInFlowTests
     {
         var (_, card) = await OpenCardAsync("anthropic-subscription").ConfigureAwait(true);
 
-        card.SignInText.ShouldNotBeNull().ShouldContain("embedded terminal", Case.Sensitive);
-        ProviderListingCopy.SignInActionName("Muse Code").ShouldBe("Sign in to Muse Code in a terminal");
+        card.SignInText.ShouldNotBeNull().ShouldContain("your browser opens", Case.Sensitive);
+        ProviderListingCopy.SignInActionName("Muse Code").ShouldBe("Sign in to Muse Code");
     }
 }
