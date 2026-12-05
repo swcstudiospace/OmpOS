@@ -127,12 +127,12 @@ public sealed class ProviderLoginRunner(OmpCommandRunner runner)
         }
 
         [SuppressMessage("Design", "CA1031:Do not catch general exception types", Justification = "SUP-919: callback boundary of ProviderLoginRunner; failure carried in the outcome tail.")]
-        private void ReportProgress(string line)
+        private void ReportSafely(Action callback)
         {
-            var shown = line.Length > ProgressLineMaxChars ? line.Substring(0, ProgressLineMaxChars) : line;
+            ArgumentNullException.ThrowIfNull(callback);
             try
             {
-                onProgressLine(shown);
+                callback();
             }
             catch (Exception exception)
             {
@@ -140,18 +140,13 @@ public sealed class ProviderLoginRunner(OmpCommandRunner runner)
             }
         }
 
-        [SuppressMessage("Design", "CA1031:Do not catch general exception types", Justification = "SUP-919: callback boundary of ProviderLoginRunner; failure carried in the outcome tail.")]
-        private void EmitAuthorizeUrl(Uri url)
+        private void ReportProgress(string line)
         {
-            try
-            {
-                onAuthorizeUrl(url);
-            }
-            catch (Exception exception)
-            {
-                AppendFailure(exception.Message);
-            }
+            var shown = line.Length > ProgressLineMaxChars ? line.Substring(0, ProgressLineMaxChars) : line;
+            ReportSafely(() => onProgressLine(shown));
         }
+
+        private void EmitAuthorizeUrl(Uri url) => ReportSafely(() => onAuthorizeUrl(url));
 
         private void EmitLine(string line)
         {
