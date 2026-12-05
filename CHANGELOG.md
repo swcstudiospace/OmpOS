@@ -852,6 +852,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.38]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.37...v0.20.38
 [0.20.43]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.42...v0.20.43
 [0.20.44]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.43...v0.20.44
+[0.20.45]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.44...v0.20.45
 [0.20.42]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.41...v0.20.42
 [0.20.41]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.40...v0.20.41
 [0.20.40]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.39...v0.20.40
