@@ -1616,3 +1616,7 @@ Planned 2026-11-23. Phases 79 and 80 executed and verified 2026-11-24 (80 passed
 - [x] **Phase 96: Cloud production guard and Dispatch store contracts** - SPE-42964
 - [x] **Phase 97: iOS thin head scaffold and CI** - SPE-42965
 - [x] **Phase 98: File-size cap ledger and closure** - SPE-42966
+
+## v0.21.0 Claude-grade chat: gear, glow and Planner (planned 2026-12-06, HITL settled)
+
+- [ ] **Phase 99: Claude-grade chat — gear, glow and Planner** - One shared stroke gear on every surface (Native, Web, Android inherited); the brand mark glows at the left end of the StatusLine while the agent works (all busy states, run-state only); structured plan entries carried end-to-end from the engine into a pinned Planner checklist; full plan-mode approve/edit gate on the verified engine return path; Web parity; verification and UAT closeout. Plans 99-01 to 99-06. (SPE-45153)

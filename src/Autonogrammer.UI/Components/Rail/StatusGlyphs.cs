@@ -28,6 +28,11 @@ public static class StatusGlyphs
 
     private const string RingData = "M8 2.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z";
 
+    // The gear: an eight-tooth outline with a hub, drawn on the same 16 x 16 grid and stroke as the rest of the set.
+    private const string GearData =
+        "M13.09 6.54 14.52 6.97 14.52 9.03 13.09 9.46 12.67 9.93 12.64 10.57 13.34 11.88 11.88 13.34 10.57 12.64 9.93 12.67 9.46 13.09 9.03 14.52 6.97 14.52 6.54 13.09 6.07 12.67 5.43 12.64 4.12 13.34 2.66 11.88 3.36 10.57 3.33 9.93 2.91 9.46 1.48 9.03 1.48 6.97 2.91 6.54 3.33 6.07 3.36 5.43 2.66 4.12 4.12 2.66 5.43 3.36 6.07 3.33 6.54 2.91 6.97 1.48 9.03 1.48 9.46 2.91 9.93 3.33 10.57 3.36 11.88 2.66 13.34 4.12 12.64 5.43 12.67 6.07Z" +
+        "M8 6.3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4Z";
+
     private static readonly FrozenDictionary<string, (string Data, string Tone)> Table = new Dictionary<string, (string, string)>(StringComparer.Ordinal)
     {
         [StatusIcon.Ring] = (RingData, ToneSecondary),
@@ -42,6 +47,7 @@ public static class StatusGlyphs
         [StatusIcon.Closed] = (RingData + "M5.5 8h5", ToneSecondary),
         [StatusIcon.Slash] = (RingData + "M4.1 11.9 11.9 4.1", ToneSecondary),
         [StatusIcon.Info] = (RingData + "M8 7.2v3.6M8 5v.1", ToneSecondary),
+        [StatusIcon.Gear] = (GearData, ToneSecondary),
     }.ToFrozenDictionary(StringComparer.Ordinal);
 
     /// <summary>Returns the path data of a glyph. An unknown key draws the info glyph, so a future key never throws.</summary>
