@@ -57,8 +57,20 @@ public partial class CoworkConversationView : UserControl
         }
 
         Composer.DataContext = model.ComposerSurface;
-        _planner = new PlannerPanelModel();
+        _planner = new PlannerPanelModel(model.PlanGate);
         Planner.DataContext = _planner;
+        Planner.GateSubmissionEnabled = model.CanSendGatePrompts;
+
+        // An approval at the gate (Phase 99-04) is submitted on the conversation's gate channel: the gate
+        // built the prompt from the steps as the user left them. Without a channel the panel's approve
+        // action is disabled (GateSubmissionEnabled), so this fires only when a submission can go out.
+        _planner.ExecutionApproved += (_, e) =>
+        {
+            if (ReferenceEquals(_model, model))
+            {
+                _ = model.SendGatePromptAsync(e.Prompt);
+            }
+        };
         _planner.Update(model.Session.Tree);
         _sessionChanged = OnSessionChanged;
         _approvalsChanged = OnApprovalsChanged;

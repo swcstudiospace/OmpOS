@@ -60,6 +60,7 @@ public sealed class AgentSessionRuntime : IAsyncDisposable
     private readonly TimeProvider _timeProvider;
     private Task? _observation;
     private bool _stopRequested;
+    private bool _runIsPlanning;
     private string? _lastPrompt;
     private long _nextSeq = 1;
     private string _statusText = string.Empty;
@@ -234,6 +235,13 @@ public sealed class AgentSessionRuntime : IAsyncDisposable
 
     /// <summary>Gets the scheduler that routes steering messages and queued follow-ups to the active run.</summary>
     internal RunInputScheduler Runs { get; }
+
+    /// <summary>
+    /// Gets the plan-mode gate of the session (Phase 99-04). While it is armed, a send from the composer becomes a
+    /// planning run whose plan the gate holds; the gate's approval is submitted through <see cref="StartGateExecutionAsync"/>.
+    /// The Planner panel of the session is built over this gate, so the panel and the send path share one state.
+    /// </summary>
+    public PlanGateModel PlanGate { get; } = new();
 
     /// <summary>Gets the motion setting the head supplied.</summary>
     public MotionPreference Motion => _options.Motion;
@@ -673,6 +681,20 @@ public sealed class AgentSessionRuntime : IAsyncDisposable
     }
 
     /// <summary>
+    /// Sends the submission of an approved plan (Phase 99-04): the prompt the session's <see cref="PlanGate"/>
+    /// built from the user's approval. It goes out as an ordinary turn whose echo the transcript shows, and it
+    /// is never gated itself — approving is the decision, this is only its delivery.
+    /// </summary>
+    /// <param name="prompt">The gate's submission: the original request and the approved steps.</param>
+    /// <returns>True when the host accepted the send; false when no engine is composed or the session cannot take it.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="prompt"/> is null.</exception>
+    public Task<bool> StartGateExecutionAsync(string prompt)
+    {
+        ArgumentNullException.ThrowIfNull(prompt);
+        return StartTurnCoreAsync(prompt, [], null, fromGate: true);
+    }
+
+    /// <summary>
     /// Sends the draft with the content of its attached @-mentions: each mention travels as an embedded resource next to the text, in attachment order.
     /// </summary>
     /// <param name="text">The draft text the user sent.</param>
@@ -723,7 +745,7 @@ public sealed class AgentSessionRuntime : IAsyncDisposable
         return string.IsNullOrWhiteSpace(text) ? attached : text + "\n\n" + attached;
     }
 
-    private async Task<bool> StartTurnCoreAsync(string text, IReadOnlyList<PromptResource> resources, IReadOnlyList<PromptImage>? images = null)
+    private async Task<bool> StartTurnCoreAsync(string text, IReadOnlyList<PromptResource> resources, IReadOnlyList<PromptImage>? images = null, bool fromGate = false)
     {
         if (_options.Prompts is UnconnectedPromptChannel || Volatile.Read(ref _disposed) != 0)
         {
@@ -743,6 +765,11 @@ public sealed class AgentSessionRuntime : IAsyncDisposable
             text = dispatch.Text;
         }
 
+        // Plan mode (Phase 99-04): while the gate is armed, this send becomes a planning run — the engine is asked
+        // for the plan alone and the gate holds what comes back. The gate's own approval submission, sent through
+        // StartGateExecutionAsync, is the one send that never gates.
+        var planning = !fromGate && PlanGate.TryBeginPlanning(text, Session.Tree);
+
         // The last prompt sent is the one a retry sends again. A new send clears the banner of an earlier failure.
         images ??= [];
         _lastPrompt = text;
@@ -758,7 +785,8 @@ public sealed class AgentSessionRuntime : IAsyncDisposable
         _lastRequestId = correlationId;
         EchoUserMessage(images.Count == 0 ? text : DescribeImageTurn(text, images), correlationId);
         TurnChanged?.Invoke(this, new SessionTurnEventArgs(SessionTurnKind.Started));
-        var turn = DriveTurnsAsync(text, resources, images, correlationId);
+        _runIsPlanning = planning;
+        var turn = DriveTurnsAsync(text, resources, images, correlationId, planning);
 
         // The turn is not awaited. DriveTurnsAsync shows a turn's fault under that turn's own id, so this observes only what escapes it.
         _ = turn.ContinueWith(
@@ -777,10 +805,15 @@ public sealed class AgentSessionRuntime : IAsyncDisposable
     /// <param name="resources">The mentions that travel with the prompt.</param>
     /// <param name="images">The images that travel with the prompt.</param>
     /// <param name="correlationId">The correlation identifier of the turn.</param>
+    /// <param name="planning">Whether this turn is a planning turn of the plan gate, which sends the planning prompt instead of the preamble.</param>
     /// <returns>A task that completes when the turn has ended.</returns>
-    private async Task StreamTurnAsync(string text, IReadOnlyList<PromptResource> resources, IReadOnlyList<PromptImage> images, string correlationId)
+    private async Task StreamTurnAsync(string text, IReadOnlyList<PromptResource> resources, IReadOnlyList<PromptImage> images, string correlationId, bool planning)
     {
-        var prompt = PromptPreamble is { IsActive: true } preamble && !text.StartsWith('/') ? preamble.Apply(text) : text;
+        // A planning turn (Phase 99-04) sends the gate's planning prompt instead of the mode preamble: plan mode
+        // is the operative mode of that turn. Either way the transcript keeps what the user typed.
+        var prompt = planning
+            ? PlanGateModel.PlanningPrompt(text)
+            : PromptPreamble is { IsActive: true } preamble && !text.StartsWith('/') ? preamble.Apply(text) : text;
         var promptOptions = new PromptOptions { Resources = resources, Images = images };
         await foreach (var evt in _options.Prompts.SubmitAsync(prompt, promptOptions, CancellationToken.None).ConfigureAwait(true))
         {
@@ -797,8 +830,9 @@ public sealed class AgentSessionRuntime : IAsyncDisposable
     /// <param name="resources">The mentions that travel with the first prompt.</param>
     /// <param name="images">The images that travel with the first prompt.</param>
     /// <param name="correlationId">The correlation identifier of the first turn.</param>
+    /// <param name="planning">Whether the run's first turn is a planning turn of the plan gate: only that turn sends the planning prompt; a message held behind it is an ordinary turn of the same run.</param>
     /// <returns>A task that completes when the run has ended.</returns>
-    private async Task DriveTurnsAsync(string text, IReadOnlyList<PromptResource> resources, IReadOnlyList<PromptImage> images, string correlationId)
+    private async Task DriveTurnsAsync(string text, IReadOnlyList<PromptResource> resources, IReadOnlyList<PromptImage> images, string correlationId, bool planning)
     {
         var turnCorrelationId = correlationId;
         string? faultReason = null;
@@ -808,7 +842,8 @@ public sealed class AgentSessionRuntime : IAsyncDisposable
             {
                 try
                 {
-                    await StreamTurnAsync(text, resources, images, turnCorrelationId).ConfigureAwait(true);
+                    await StreamTurnAsync(text, resources, images, turnCorrelationId, planning).ConfigureAwait(true);
+                    planning = false;
                 }
                 catch (Exception fault) when (fault is not OperationCanceledException)
                 {
@@ -861,6 +896,21 @@ public sealed class AgentSessionRuntime : IAsyncDisposable
     /// <returns>A task that completes when the run is settled.</returns>
     private async Task FinishRunAsync(string correlationId, string? faultReason)
     {
+        // Plan mode (Phase 99-04): a planning run settles at the gate before anything else reads the run's end.
+        // A clean end holds the turn's plan for approval; a stop or a fault holds nothing, however much streamed.
+        if (_runIsPlanning)
+        {
+            _runIsPlanning = false;
+            if (faultReason is null && !_stopRequested)
+            {
+                PlanGate.CompletePlanning(Session.Tree);
+            }
+            else
+            {
+                PlanGate.AbandonPlanning();
+            }
+        }
+
         // A run still active here was stopped or its turn faulted. Nothing held is sent after either.
         var notSent = Runs.DiscardQueuedFollowUps() + _queued.Discard();
         Runs.NotifySteersHeldChanged();

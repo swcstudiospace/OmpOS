@@ -30,6 +30,48 @@ public static class PlannerCopy
     /// <summary>The status word of a finished step.</summary>
     public const string Done = "Done";
 
+    /// <summary>The label of the plan-mode toggle while plan mode is on.</summary>
+    public const string PlanModeOn = "Plan mode on";
+
+    /// <summary>The label of the plan-mode toggle while plan mode is off.</summary>
+    public const string PlanModeOff = "Plan mode off";
+
+    /// <summary>The accessible name of the plan-mode toggle: what approving a plan gates.</summary>
+    public const string PlanModeName = "Plan mode: hold each plan for my approval before it runs";
+
+    /// <summary>The progress line while a plan is held at the gate: the count gives way to the decision that is owed.</summary>
+    public const string AwaitingApproval = "Plan ready — awaiting your approval";
+
+    /// <summary>The label of the control that approves the held plan and submits it as the run.</summary>
+    public const string Approve = "Approve and run";
+
+    /// <summary>The accessible name of the approve control.</summary>
+    public const string ApproveName = "Approve plan and run it";
+
+    /// <summary>The label of the control that rejects the held plan.</summary>
+    public const string Reject = "Reject";
+
+    /// <summary>The accessible name of the reject control.</summary>
+    public const string RejectName = "Reject plan";
+
+    /// <summary>The label of the control that adds a step to the held plan.</summary>
+    public const string AddStep = "Add step";
+
+    /// <summary>The accessible name of the control that removes one step of the held plan.</summary>
+    public const string RemoveStepName = "Remove step";
+
+    /// <summary>The accessible name of the control that moves one step of the held plan up.</summary>
+    public const string MoveStepUpName = "Move step up";
+
+    /// <summary>The accessible name of the control that moves one step of the held plan down.</summary>
+    public const string MoveStepDownName = "Move step down";
+
+    /// <summary>The accessible name of the editor of one held step's text.</summary>
+    public const string StepTextName = "Step text";
+
+    /// <summary>The notice shown when a planning turn ended without a plan to hold.</summary>
+    public const string NoPlanProduced = "The agent did not produce a plan. Plan mode is still on.";
+
     /// <summary>Gets the progress sentence: how many of the plan's steps are done.</summary>
     /// <param name="completed">The number of completed steps.</param>
     /// <param name="total">The number of steps in the plan.</param>

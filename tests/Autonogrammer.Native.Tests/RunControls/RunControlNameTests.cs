@@ -1,3 +1,4 @@
+using Autonogrammer.Presentation.AgentPanel;
 using Autonogrammer.Presentation.Approvals;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -56,7 +57,7 @@ public sealed class RunControlNameTests
         }, TestContext.Current.CancellationToken).ConfigureAwait(true);
     }
 
-    /// <summary>Tab reaches Approve, then Deny, then the prompt, in that order.</summary>
+    /// <summary>Tab reaches Approve, then Deny, then the Planner panel's plan-mode toggle, then the prompt, in that order.</summary>
     [Fact]
     public async Task TabReachesApproveThenDenyThenThePrompt()
     {
@@ -71,7 +72,11 @@ public sealed class RunControlNameTests
             RunControlsHarness.Named(window, "Deny tool request").IsFocused.ShouldBeTrue("deny follows approve");
 
             ShellHarness.Press(window, Key.Tab, PhysicalKey.Tab);
-            ShellHarness.Prompt(window).IsFocused.ShouldBeTrue("the prompt follows the approval rows");
+            RunControlsHarness.Named(window, PlannerCopy.PlanModeName).IsFocused.ShouldBeTrue(
+                "the Planner panel's plan-mode toggle follows the approval rows (Phase 99-04)");
+
+            ShellHarness.Press(window, Key.Tab, PhysicalKey.Tab);
+            ShellHarness.Prompt(window).IsFocused.ShouldBeTrue("the prompt follows the plan-mode toggle");
         }, TestContext.Current.CancellationToken).ConfigureAwait(true);
     }
 

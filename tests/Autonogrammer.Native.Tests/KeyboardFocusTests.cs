@@ -20,7 +20,7 @@ namespace Autonogrammer.Native.Tests;
 /// </remarks>
 public sealed class KeyboardFocusTests
 {
-    /// <summary>Tab moves focus from the session list through the thread header to the pipeline strip, the transcript, the prompt, send and stop, in that order.</summary>
+    /// <summary>Tab moves focus from the session list through the thread header to the pipeline strip, the transcript, the Planner panel's plan-mode toggle, the prompt, send and stop, in that order.</summary>
     [Fact]
     public async Task TabMovesFromSessionListThroughPipelineStripTranscriptPromptSendAndStop()
     {
@@ -39,7 +39,11 @@ public sealed class KeyboardFocusTests
             ShellHarness.Scroll(window).IsFocused.ShouldBeTrue("the transcript follows the pipeline strip, which sits directly under the header");
 
             ShellHarness.Press(window, Key.Tab, PhysicalKey.Tab);
-            ShellHarness.Prompt(window).IsFocused.ShouldBeTrue("the prompt follows the transcript");
+            ShellTree.NamedVisible<Button>(main, "PlanModeButton").ShouldNotBeNull().IsFocused.ShouldBeTrue(
+                "the Planner panel's plan-mode toggle follows the transcript: the gate must be armable before any plan exists (Phase 99-04)");
+
+            ShellHarness.Press(window, Key.Tab, PhysicalKey.Tab);
+            ShellHarness.Prompt(window).IsFocused.ShouldBeTrue("the prompt follows the plan-mode toggle");
 
             ShellHarness.Press(window, Key.Tab, PhysicalKey.Tab);
             ShellHarness.Send(window).IsFocused.ShouldBeTrue("send follows the prompt");

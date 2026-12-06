@@ -44,13 +44,18 @@ public partial class MainView
     private void AttachPlanner(SessionPane pane, AgentSessionRuntime runtime)
     {
         var viewModel = pane.ViewModel;
-        var model = new PlannerPanelModel();
+        var model = new PlannerPanelModel(runtime.PlanGate);
         var view = new PlannerPanelView { DataContext = model };
         pane.PlannerModel = model;
         pane.PlannerView = view;
 
         // A step click scrolls the transcript to the plan block the panel reads.
         view.StepActivated += (_, _) => pane.Transcript.ScrollToBlock(model.PlanBlockIndex);
+
+        // An approval at the gate (Phase 99-04) goes out as the run it approves: the gate built the
+        // submission from the steps as the user left them, and the runtime sends it as an ordinary turn
+        // that is never gated itself.
+        model.ExecutionApproved += (_, e) => _ = runtime.StartGateExecutionAsync(e.Prompt);
 
         void OnSessionChanged(object? sender, PropertyChangedEventArgs e)
         {
