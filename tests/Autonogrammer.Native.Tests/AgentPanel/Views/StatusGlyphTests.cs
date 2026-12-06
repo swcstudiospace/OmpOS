@@ -27,6 +27,7 @@ public sealed class StatusGlyphTests
     [InlineData(StatusIcon.Closed, "tone-secondary")]
     [InlineData(StatusIcon.Slash, "tone-secondary")]
     [InlineData(StatusIcon.Info, "tone-secondary")]
+    [InlineData(StatusIcon.Gear, "tone-secondary")]
     public async Task EachGlyphKeyDrawsItsPathInItsStrokeRole(string key, string expectedClass)
     {
         await using var session = TestAppBuilder.StartSession();
@@ -42,6 +43,22 @@ public sealed class StatusGlyphTests
             path.StrokeThickness.ShouldBe(1.5);
             window.Close();
         }, TestContext.Current.CancellationToken).ConfigureAwait(true);
+    }
+
+    /// <summary>The desktop Settings button draws the shared gear: it names the Gear key through a StageIcon, and the shell keeps no inline gear path of its own (99-01).</summary>
+    [Fact]
+    public void TheDesktopSettingsButtonDrawsTheSharedGear()
+    {
+        var mainView = System.IO.File.ReadAllText(System.IO.Path.Combine(ShellHarness.RepoRoot(), "src", "Autonogrammer.Native.Views", "MainView.axaml"));
+
+        var buttonStart = mainView.IndexOf("x:Name=\"SettingsButton\"", StringComparison.Ordinal);
+        buttonStart.ShouldBeGreaterThanOrEqualTo(0);
+        var button = mainView[buttonStart..mainView.IndexOf("</Button>", buttonStart, StringComparison.Ordinal)];
+
+        button.ShouldContain("StageIcon");
+        button.ShouldContain("StatusIcon.Gear");
+        button.ShouldNotContain("<Path");
+        mainView.ShouldNotContain("M8 4.6a3.4", Case.Sensitive, "the retired inline gear path is gone from the shell");
     }
 
     /// <summary>A glyph key this build does not know draws the info glyph and never throws.</summary>

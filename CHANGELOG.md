@@ -8,11 +8,17 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
-## [0.20.46] - 2026-12-06
+## [0.20.47] - 2026-12-06
 
 ### Added
 
 - Glowing working mark (Phase 99-02, SOTA-99-2, SOTA-99-3): the Autonogrammer brand mark sits in a reserved slot at the left end of the chat status row (and in the Cowork chat's status row), glowing while the agent works - pulsing in every busy state (streaming, tool-running, queued), steady while the agent waits on the user, hidden while idle - always paired with the status words. New accent `Autonogrammer.Shadow.Glow` token in both theme variants and a `motion-glow-halo`/`motion-glow-pulse` entry in the motion catalogue with its reduced-motion override; the busy-state predicate is `WorkingMarkClassifier` over the session state, the steering scheduler and the row status. Refs SPE-45155.
+
+## [0.20.46] - 2026-12-06
+
+### Changed
+
+- Gear unification (Phase 99-01): one shared stroke gear glyph in both glyph tables (Native `StatusGlyphs`, Web `StatusGlyphs`) under the new `StatusIcon.Gear` key. The desktop rail-footer Settings button draws it through `StageIcon` (its one-off inline gear path is deleted) and the web rail's Settings button draws it through `StatusGlyph`, replacing the sliders icon. Automation names, tooltips, shortcuts and click behaviour unchanged; Android inherits the desktop button through the shared MainView. Refs SPE-45154.
 
 ## [0.20.45] - 2026-12-05
 
@@ -858,8 +864,9 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.38]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.37...v0.20.38
 [0.20.43]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.42...v0.20.43
 [0.20.44]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.43...v0.20.44
-[0.20.46]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.45...v0.20.46
 [0.20.45]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.44...v0.20.45
+[0.20.47]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.46...v0.20.47
+[0.20.46]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.45...v0.20.46
 [0.20.42]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.41...v0.20.42
 [0.20.41]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.40...v0.20.41
 [0.20.40]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.39...v0.20.40
