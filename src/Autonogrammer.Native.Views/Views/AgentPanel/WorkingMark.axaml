@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Autonogrammer.Native.Views.AgentPanel.WorkingMark"
+             Focusable="False"
+             IsHitTestVisible="False"
+             AutomationProperties.AccessibilityView="Raw">
+
+  <!-- The working mark (Phase 99-02): the brand mark in a reserved slot at the left end of the status row, with an
+       accent halo behind it. The slot never changes size - only the opacities of the mark and the halo change - so
+       showing or hiding the mark never shifts the layout around it. The element is decorative: the status words
+       beside it and the polite live region carry the meaning, so the glow never carries meaning alone. The mark is
+       run-state only; panel loading gets no mark (PanelStateView's "static text, never a spinner" rule stands). -->
+  <Panel Width="{DynamicResource Autonogrammer.Size.IconButtonSm}"
+         Height="{DynamicResource Autonogrammer.Size.IconButtonSm}">
+    <Border x:Name="Halo"
+            Classes="motion-glow-halo"
+            Width="20"
+            Height="20"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Background="Transparent"
+            BoxShadow="{DynamicResource Autonogrammer.Shadow.Glow}"
+            CornerRadius="{DynamicResource Autonogrammer.Radius.Pill}"
+            Opacity="0" />
+    <Image x:Name="Mark"
+           Source="avares://Autonogrammer.Native.Views/Assets/Brand/autonogrammer-mark-256.png"
+           Width="{DynamicResource Autonogrammer.Size.IconSize}"
+           Height="{DynamicResource Autonogrammer.Size.IconSize}"
+           HorizontalAlignment="Center"
+           VerticalAlignment="Center"
+           Opacity="0" />
+  </Panel>
+
+</UserControl>

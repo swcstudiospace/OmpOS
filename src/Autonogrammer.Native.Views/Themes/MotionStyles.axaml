@@ -6,8 +6,8 @@
        blocks input and never carries meaning alone: every class here only interpolates a property a surface already changes.
        Easings are read with DynamicResource, not StaticResource: this file is compiled into the views assembly, where a
        StaticResource cannot see the tokens the head merges at application level. Reduced motion: the overrides at the bottom of this file empty every transition when an ancestor carries the
-       reduced-motion class (the window, or the main view on a head with no window). The one keyframe entry (motion-stream)
-       follows the skeleton-pulse precedent instead: a view adds that class only while motion is full. -->
+       reduced-motion class (the window, or the main view on a head with no window). The keyframe entries (motion-stream,
+       motion-glow-pulse) follow the skeleton-pulse precedent instead: a view adds those classes only while motion is full. -->
 
   <!-- Pane enter/exit: a pane that fades or slides as it opens, closes or is swapped. -->
   <Style Selector=":is(Control).motion-pane">
@@ -93,6 +93,37 @@
     </Setter>
   </Style>
 
+  <!-- Working glow (Phase 99-02): the halo layer behind the working mark. The base class gives the halo its opacity
+       transition, so the halo fades between the levels the view sets (hidden, steady, pulsing) instead of snapping;
+       Avalonia BoxShadows are not transition-animatable, so the glow itself never interpolates - the halo's opacity
+       does. The pulse is the keyframe entry below: the view adds motion-glow-pulse only while motion is full (the
+       skeleton-pulse precedent), so under reduced motion the class is never present and the halo stands at its level. -->
+  <Style Selector=":is(Border).motion-glow-halo">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity"
+                          Duration="{DynamicResource Autonogrammer.Motion.Duration.Normal}"
+                          Easing="{DynamicResource Autonogrammer.Motion.Easing.EaseOut}" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Border).motion-glow-halo.motion-glow-pulse">
+    <Style.Animations>
+      <Animation Duration="{DynamicResource Autonogrammer.Motion.Duration.RunningPulse}"
+                 IterationCount="INFINITE">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0.4" />
+        </KeyFrame>
+        <KeyFrame Cue="50%">
+          <Setter Property="Opacity" Value="1" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="0.4" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
   <!-- Streaming appearance: a streamed item fading in as it arrives. A keyframe animation, not a transition: the view adds
        this class only while motion is full (the skeleton-pulse precedent in KanbanStyles), so under reduced motion the class
        is never present and the item simply appears. -->
@@ -139,6 +170,11 @@
     </Setter>
   </Style>
   <Style Selector=".reduced-motion :is(Control).motion-dialog">
+    <Setter Property="Transitions">
+      <Transitions />
+    </Setter>
+  </Style>
+  <Style Selector=".reduced-motion :is(Border).motion-glow-halo">
     <Setter Property="Transitions">
       <Transitions />
     </Setter>

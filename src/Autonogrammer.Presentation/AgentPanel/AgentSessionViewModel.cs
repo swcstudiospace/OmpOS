@@ -199,6 +199,16 @@ public sealed class AgentSessionViewModel : ObservableModel, IDisposable
     /// <summary>Gets whether closing the session needs the confirmation bar: a run is active or a tool approval waits.</summary>
     public bool RequiresCloseConfirmation => Steering.IsRunActive || Session.State is SessionViewState.Streaming or SessionViewState.AwaitingApproval;
 
+    /// <summary>
+    /// Gets how the working mark of this session shows (Phase 99-02): pulsing in every busy state (streaming,
+    /// tool-running, a run held active, messages queued behind it - the row's Running and Queued statuses count as
+    /// working), steady while the agent waits on the user, and hidden while idle.
+    /// </summary>
+    public WorkingMarkMode WorkingMark => WorkingMarkClassifier.Classify(
+        Session.State,
+        waitingOnUser: Row.Status == AgentRowStatus.NeedsApproval,
+        working: Steering.IsRunActive || Steering.QueuedFollowUpCount > 0 || Row.Status is AgentRowStatus.Running or AgentRowStatus.Queued);
+
     /// <summary>Gets the text of the close confirmation bar for this session.</summary>
     public string CloseConfirmationText => AgentPanelCopy.CloseConfirmation(Title);
 
@@ -235,6 +245,7 @@ public sealed class AgentSessionViewModel : ObservableModel, IDisposable
             _closed = true;
         }
 
+        NotifyPropertyChanged(nameof(WorkingMark));
         NotifyPropertyChanged(nameof(Row));
         NotifyPropertyChanged(nameof(Title));
         NotifyPropertyChanged(nameof(GraphId));
@@ -443,6 +454,10 @@ public sealed class AgentSessionViewModel : ObservableModel, IDisposable
                 NotifyPropertyChanged(nameof(SteeringBadgeText));
                 NotifyPropertyChanged(nameof(SteeringBadgeName));
                 NotifyPropertyChanged(nameof(RequiresCloseConfirmation));
+                NotifyPropertyChanged(nameof(WorkingMark));
+                break;
+            case nameof(SteeringInputModel.QueuedFollowUpCount):
+                NotifyPropertyChanged(nameof(WorkingMark));
                 break;
             case nameof(SteeringInputModel.RecordedCount):
                 NotifyPropertyChanged(nameof(RunSummaryText));
@@ -464,6 +479,7 @@ public sealed class AgentSessionViewModel : ObservableModel, IDisposable
         NotifyPropertyChanged(nameof(SteeringBadgeText));
         NotifyPropertyChanged(nameof(SteeringBadgeName));
         NotifyPropertyChanged(nameof(RequiresCloseConfirmation));
+        NotifyPropertyChanged(nameof(WorkingMark));
         NotifyPropertyChanged(nameof(RunSummaryText));
         if (Session.State == SessionViewState.Success
             && previous is SessionViewState.Streaming or SessionViewState.AwaitingApproval or SessionViewState.Reconnecting)

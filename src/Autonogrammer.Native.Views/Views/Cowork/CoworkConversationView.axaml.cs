@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using Autonogrammer.Contracts.Ui;
+using Autonogrammer.Presentation.AgentPanel;
 using Autonogrammer.Presentation.Cowork;
 using Autonogrammer.Presentation.State;
 using Avalonia.Controls;
@@ -47,6 +48,7 @@ public partial class CoworkConversationView : UserControl
             TranscriptBlocks.Children.Clear();
             Approvals.Children.Clear();
             Composer.DataContext = null;
+            RefreshStatus();
             return;
         }
 
@@ -57,6 +59,7 @@ public partial class CoworkConversationView : UserControl
         model.Approvals.PropertyChanged += _approvalsChanged;
         RenderTranscript();
         RenderApprovals();
+        RefreshStatus();
     }
 
     private void Unsubscribe()
@@ -83,6 +86,12 @@ public partial class CoworkConversationView : UserControl
         {
             CoworkUiThread.Run(RenderTranscript);
         }
+
+        if (string.Equals(e.PropertyName, nameof(SessionViewModel.State), StringComparison.Ordinal)
+            || string.Equals(e.PropertyName, nameof(SessionViewModel.Announcement), StringComparison.Ordinal))
+        {
+            CoworkUiThread.Run(RefreshStatus);
+        }
     }
 
     private void OnApprovalsChanged(object? sender, PropertyChangedEventArgs e)
@@ -90,7 +99,29 @@ public partial class CoworkConversationView : UserControl
         if (string.Equals(e.PropertyName, nameof(CoworkApprovalQueue.Cards), StringComparison.Ordinal))
         {
             CoworkUiThread.Run(RenderApprovals);
+            CoworkUiThread.Run(RefreshStatus);
         }
+    }
+
+    // The status row (Phase 99-02): the working mark follows the session - pulsing while a turn streams, steady
+    // while an approval waits on the user, hidden while idle - and the announcement words beside it are the polite
+    // live region it is paired with. The row shows while either has something to say.
+    private void RefreshStatus()
+    {
+        if (_model is null)
+        {
+            WorkingMarkView.Mode = WorkingMarkMode.Hidden;
+            StatusLine.Text = string.Empty;
+            StatusRow.IsVisible = false;
+            return;
+        }
+
+        WorkingMarkView.Mode = WorkingMarkClassifier.Classify(
+            _model.Session.State,
+            waitingOnUser: _model.Approvals.Cards.Count > 0,
+            working: false);
+        StatusLine.Text = _model.Session.Announcement ?? string.Empty;
+        StatusRow.IsVisible = WorkingMarkView.Mode != WorkingMarkMode.Hidden || StatusLine.Text.Length > 0;
     }
 
     /// <summary>Rebuilds the transcript when the block list changed. Streamed text that does not change the blocks does not rebuild it.</summary>

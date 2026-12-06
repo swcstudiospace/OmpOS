@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.47] - 2026-12-06
+
+### Added
+
+- Glowing working mark (Phase 99-02, SOTA-99-2, SOTA-99-3): the Autonogrammer brand mark sits in a reserved slot at the left end of the chat status row (and in the Cowork chat's status row), glowing while the agent works - pulsing in every busy state (streaming, tool-running, queued), steady while the agent waits on the user, hidden while idle - always paired with the status words. New accent `Autonogrammer.Shadow.Glow` token in both theme variants and a `motion-glow-halo`/`motion-glow-pulse` entry in the motion catalogue with its reduced-motion override; the busy-state predicate is `WorkingMarkClassifier` over the session state, the steering scheduler and the row status. Refs SPE-45155.
+
 ## [0.20.46] - 2026-12-06
 
 ### Changed
@@ -859,6 +865,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.43]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.42...v0.20.43
 [0.20.44]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.43...v0.20.44
 [0.20.45]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.44...v0.20.45
+[0.20.47]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.46...v0.20.47
 [0.20.46]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.45...v0.20.46
 [0.20.42]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.41...v0.20.42
 [0.20.41]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.40...v0.20.41

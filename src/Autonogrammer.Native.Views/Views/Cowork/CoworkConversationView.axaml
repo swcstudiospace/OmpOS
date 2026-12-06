@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:cowork="clr-namespace:Autonogrammer.Native.Views.Cowork"
+             xmlns:panel="clr-namespace:Autonogrammer.Native.Views.AgentPanel"
              x:Class="Autonogrammer.Native.Views.Cowork.CoworkConversationView"
              x:Name="Root"
              Focusable="False"
@@ -14,6 +15,22 @@
             AutomationProperties.Name="Transcript">
       <StackPanel x:Name="TranscriptBlocks" Spacing="{DynamicResource Autonogrammer.Gap.Sm}" />
     </Border>
+    <!-- The status row (Phase 99-02): the Cowork chat's equivalent of the main chat's StatusLine row - the working
+         mark in its reserved slot at the left, then the session's announcement words as the polite live region the
+         mark is paired with. It shows while either has something to say. -->
+    <StackPanel x:Name="StatusRow"
+                Orientation="Horizontal"
+                Spacing="{DynamicResource Autonogrammer.Gap.Xs}"
+                IsVisible="False">
+      <panel:WorkingMark x:Name="WorkingMarkView"
+                         VerticalAlignment="Center" />
+      <TextBlock x:Name="StatusLine"
+                 Classes="muted small"
+                 VerticalAlignment="Center"
+                 TextWrapping="Wrap"
+                 AutomationProperties.Name="Session status"
+                 AutomationProperties.LiveSetting="Polite" />
+    </StackPanel>
     <cowork:CoworkComposerView x:Name="Composer"
                                KeyboardNavigation.TabIndex="1" />
     <StackPanel x:Name="Approvals"
