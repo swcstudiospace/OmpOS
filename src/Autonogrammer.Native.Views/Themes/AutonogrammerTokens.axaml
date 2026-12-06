@@ -46,6 +46,9 @@
       <!-- Elevation (2.5): surfaces are separated by tone and hairlines; two shadows are not colour roles, so the colour tests do not scan them. -->
       <BoxShadows x:Key="Autonogrammer.Shadow.Popup">0 8 24 0 #29000000</BoxShadows>
       <BoxShadows x:Key="Autonogrammer.Shadow.Card">0 1 2 0 #14000000</BoxShadows>
+      <!-- The glow of the working mark (Phase 99-02): not elevation - the AccentPurple of this variant at 55% alpha,
+           thrown as a soft halo by the mark's halo layer. Like the elevation shadows it is not a colour role. -->
+      <BoxShadows x:Key="Autonogrammer.Shadow.Glow">0 0 16 0 #8C6D28D9</BoxShadows>
 
       <!-- Fluent resource aliases (spec 3.2). Avalonia's Fluent templates read these keys; pointing them at the Autonogrammer roles restyles
            every stock control through its own template states instead of fighting the template with presenter selectors.
@@ -478,6 +481,8 @@
 
       <BoxShadows x:Key="Autonogrammer.Shadow.Popup">0 8 24 0 #99000000</BoxShadows>
       <BoxShadows x:Key="Autonogrammer.Shadow.Card">0 0 0 0 #00000000</BoxShadows>
+      <!-- The glow of the working mark (Phase 99-02): the AccentPurple of this variant at 55% alpha. -->
+      <BoxShadows x:Key="Autonogrammer.Shadow.Glow">0 0 16 0 #8CA78BFA</BoxShadows>
 
       <!-- Fluent resource aliases (spec 3.2). Avalonia's Fluent templates read these keys; pointing them at the Autonogrammer roles restyles
            every stock control through its own template states instead of fighting the template with presenter selectors.

@@ -400,6 +400,21 @@ public partial class MainView : UserControl, IDisposable
     {
         StatusLine.Text = text;
         StatusLine.IsVisible = text.Length > 0;
+        RefreshStatusRow();
+    }
+
+    // The status row shows while the status words or the working mark have something to say; the mark's own
+    // visibility is opacity inside its reserved slot, so the row is the only thing that ever appears or hides.
+    private void RefreshStatusRow()
+    {
+        StatusRow.IsVisible = !string.IsNullOrEmpty(StatusLine.Text) || WorkingMarkView.Mode != WorkingMarkMode.Hidden;
+    }
+
+    // The working mark follows the selected session: it glows while that session's agent works (Phase 99-02).
+    private void RefreshWorkingMark()
+    {
+        WorkingMarkView.Mode = _panel.Selected?.WorkingMark ?? WorkingMarkMode.Hidden;
+        RefreshStatusRow();
     }
 
     /// <summary>Shows the feedback of the selected session's runtime: its status line text and its engine error banner.</summary>
@@ -512,6 +527,7 @@ public partial class MainView : UserControl, IDisposable
 
         RefreshAvailability();
         RefreshFeedback();
+        RefreshWorkingMark();
         ForwardAnnouncement();
         RefreshLanding();
     }
@@ -519,6 +535,12 @@ public partial class MainView : UserControl, IDisposable
     // When a closed or lost agent comes back (Reopen agent, Resume agent) the composer returns and focus moves to its prompt.
     private void OnSelectedViewModelChanged(object? sender, PropertyChangedEventArgs e)
     {
+        if (string.Equals(e.PropertyName, nameof(AgentSessionViewModel.WorkingMark), StringComparison.Ordinal))
+        {
+            RefreshWorkingMark();
+            return;
+        }
+
         if (e.PropertyName is not (nameof(AgentSessionViewModel.IsClosed) or nameof(AgentSessionViewModel.IsLost)))
         {
             return;

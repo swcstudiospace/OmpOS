@@ -380,14 +380,28 @@
                             Grid.Row="6"
                             IsVisible="False" />
 
-            <TextBlock x:Name="StatusLine"
-                       Grid.Row="7"
-                       Classes="muted small"
-                       Padding="16,4"
-                       TextWrapping="Wrap"
-                       IsVisible="False"
-                       AutomationProperties.Name="Session status"
-                       AutomationProperties.LiveSetting="Polite" />
+            <!-- The status row: the working mark's reserved slot at its left end, then the status words. The row shows
+                 while either has something to say. The mark only changes opacity inside its slot, so its comings and
+                 goings never shift the words or the rows around them, and the words stay the polite live region the
+                 mark is paired with (the glow never carries meaning alone). -->
+            <Grid x:Name="StatusRow"
+                  Grid.Row="7"
+                  ColumnDefinitions="Auto,*"
+                  IsVisible="False">
+              <panel:WorkingMark x:Name="WorkingMarkView"
+                                 Grid.Column="0"
+                                 Margin="16,0,0,0"
+                                 VerticalAlignment="Center" />
+              <TextBlock x:Name="StatusLine"
+                         Grid.Column="1"
+                         Classes="muted small"
+                         Padding="4,4,16,4"
+                         TextWrapping="Wrap"
+                         VerticalAlignment="Center"
+                         IsVisible="False"
+                         AutomationProperties.Name="Session status"
+                         AutomationProperties.LiveSetting="Polite" />
+            </Grid>
 
             <ContentControl x:Name="RunControlsHost"
                             Grid.Row="8" />
