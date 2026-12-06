@@ -41,4 +41,7 @@ public static class StatusIcon
 
     /// <summary>Information, and the glyph of an unknown value: a ring with an i.</summary>
     public const string Info = "info";
+
+    /// <summary>Settings: a gear. The one glyph of the Settings affordance, held in the same table so every surface draws the same gear.</summary>
+    public const string Gear = "gear";
 }

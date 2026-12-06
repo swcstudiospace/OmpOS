@@ -242,13 +242,7 @@
                           MinWidth="{DynamicResource Autonogrammer.Size.IconButtonSm}"
                           ToolTip.Tip="{x:Static local:MainView.SettingsTooltip}"
                           AutomationProperties.Name="{x:Static set:SettingsCopy.WindowTitle}">
-                    <Path Data="M8 4.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8ZM8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"
-                          Width="{DynamicResource Autonogrammer.Size.IconSize}"
-                          Height="{DynamicResource Autonogrammer.Size.IconSize}"
-                          Stretch="Uniform"
-                          StrokeLineCap="Round"
-                          StrokeJoin="Round"
-                          AutomationProperties.AccessibilityView="Raw" />
+                    <panel:StageIcon IconKey="{x:Static copy:StatusIcon.Gear}" />
                   </Button>
                   <!-- About Autonogrammer: version, revision, licence and the source. It comes after Settings in the tab order. -->
                   <Button x:Name="AboutButton"
