@@ -95,7 +95,7 @@ internal sealed class CloudRedactingEventFilter
         CompletedEvent completed => completed with { Reason = _redactor.Redact(completed.Reason) ?? string.Empty },
         ErrorEvent error => error with { Message = _redactor.Redact(error.Message) ?? string.Empty },
         DiagnosticEvent diagnostic => diagnostic with { Message = _redactor.Redact(diagnostic.Message) ?? string.Empty },
-        PlanEvent plan => plan with { Markdown = _redactor.Redact(plan.Markdown) ?? string.Empty },
+        PlanEvent plan => plan with { Steps = plan.Steps.Select(step => step with { Text = _redactor.Redact(step.Text) ?? string.Empty }).ToArray() },
         ToolCallEvent call => call with { Name = _redactor.Redact(call.Name) ?? string.Empty, PayloadJson = _redactor.Redact(call.PayloadJson) ?? string.Empty },
         ToolCallUpdateEvent update => update with { Status = _redactor.Redact(update.Status) ?? string.Empty, PayloadJson = _redactor.Redact(update.PayloadJson) ?? string.Empty },
         PermissionRequestEvent request => request with { Name = _redactor.Redact(request.Name) ?? string.Empty, PayloadJson = _redactor.Redact(request.PayloadJson) ?? string.Empty },

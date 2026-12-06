@@ -423,6 +423,9 @@ public static class AcpFrames
 
         /// <summary>Gets the entry status: <c>pending</c>, <c>in_progress</c> or <c>completed</c>.</summary>
         public string Status { get; init; } = string.Empty;
+
+        /// <summary>Gets the entry priority: <c>high</c>, <c>medium</c> or <c>low</c>, or empty when the agent sent none.</summary>
+        public string Priority { get; init; } = string.Empty;
     }
 
     /// <summary>A <c>usage_update</c>: how much of the context window the conversation uses, and the cost when the engine sent one.</summary>

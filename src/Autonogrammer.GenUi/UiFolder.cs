@@ -109,12 +109,8 @@ public static class UiFolder
                     Options = ReadOptions(raw),
                 });
 
-            case PlanKind when TryString(raw, "markdown", out var markdown):
-                return AddBlock(state, "plan", id => new PlanBlock
-                {
-                    Id = id,
-                    Steps = markdown.Split('\n').Select(static line => line.Trim()).Where(static line => line.Length > 0).ToArray(),
-                });
+            case PlanKind when PlanBlockFold.TryReadDrafts(raw, out var planDrafts):
+                return ApplyPlan(state, planDrafts);
 
             case PromptAcceptedKind:
                 // The user's own turn: exactly one user-role message carrying the prompt text,
@@ -124,6 +120,18 @@ public static class UiFolder
             default:
                 return AddBlock(state, "unknown", id => Unrecognized(id, unknown));
         }
+    }
+
+    private static UiTree ApplyPlan(UiTree state, IReadOnlyList<PlanStep> drafts)
+    {
+        var index = PlanBlockFold.FindFoldTarget(state.Blocks);
+        if (index < 0)
+        {
+            return AddBlock(state, "plan", id => PlanBlockFold.Create(id, drafts));
+        }
+
+        var updated = new List<UiBlock>(state.Blocks) { [index] = PlanBlockFold.Merge((PlanBlock)state.Blocks[index], drafts) };
+        return state with { Blocks = updated };
     }
 
     private static UiTree ApplyToolCallUpdate(UiTree state, UnknownPayload unknown, string callId, string status)

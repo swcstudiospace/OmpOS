@@ -26,7 +26,7 @@ public sealed class BlockViewTests : UiTestContext
         new ToolResultBlock { Id = "b-5", CallId = "c-1", ToolName = "list_files", Status = "completed", Output = "3 files" },
         new FileEditBlock { Id = "b-6", CallId = "c-2", Path = "src/a.cs", OldText = "old", NewText = "new" },
         new PermissionBlock { Id = "b-7", Prompt = "Run shell command", Options = ["Allow once", "Deny"] },
-        new PlanBlock { Id = "b-8", Steps = ["Read the spec", "Write the parser"] },
+        new PlanBlock { Id = "b-8", Steps = [new PlanStep { Id = "s1", Text = "Read the spec" }, new PlanStep { Id = "s2", Text = "Write the parser" }] },
         new DiffPlaceholderBlock { Id = "b-9", Path = "src/big.cs", Reason = "large diff withheld" },
         new ErrorBlock { Id = "b-10", Message = "rate limited", Retryable = true },
         new A2uiSurfaceBlock { Id = "b-11", SurfaceId = "s-1", Payload = Json("""{"components":[]}""") },

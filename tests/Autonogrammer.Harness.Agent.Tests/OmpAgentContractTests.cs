@@ -22,7 +22,7 @@ public sealed class OmpAgentContractTests
         [
             (new TextDeltaEvent("ok"), OmpEventKind.TextDelta),
             (new ThoughtEvent("reasoning"), OmpEventKind.Thought),
-            (new PlanEvent("1. read"), OmpEventKind.Plan),
+            (PlanEvent.FromMarkdown("1. read"), OmpEventKind.Plan),
             (new ToolCallEvent("call-1", "read", "{}"), OmpEventKind.ToolCall),
             (new ToolCallUpdateEvent("call-1", "completed", "{}"), OmpEventKind.ToolCallUpdate),
             (new PermissionRequestEvent("call-1", "bash", "{}", "request-1"), OmpEventKind.PermissionRequest),

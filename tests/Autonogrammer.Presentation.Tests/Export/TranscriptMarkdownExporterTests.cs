@@ -154,7 +154,7 @@ public sealed class TranscriptMarkdownExporterTests
                 Prompt = "Allow write to src/Parser.cs?",
                 Options = ["Allow once", "Deny"],
             },
-            new PlanBlock { Id = "b6", Steps = ["Read the parser", "Write the exporter"] },
+            new PlanBlock { Id = "b6", Steps = [new PlanStep { Id = "s1", Text = "Read the parser" }, new PlanStep { Id = "s2", Text = "Write the exporter" }] },
             new DiffPlaceholderBlock { Id = "b7", Path = "src/Parser.cs", Reason = "Diff preview is not available yet." },
             new A2uiSurfaceBlock
             {

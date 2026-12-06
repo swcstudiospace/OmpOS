@@ -1,16 +1,26 @@
 @namespace Autonogrammer.UI.Components.Blocks
 @using Autonogrammer.Contracts.Ui
+@using Autonogrammer.Presentation.AgentPanel
+@using Autonogrammer.UI.Components.Rail
 <div class="autonogrammer-block autonogrammer-plan">
     <ol>
-        @foreach (var step in Block.Steps)
+        @foreach (var row in PlannerProjection.RowsOf(Block))
         {
-            <li>@step</li>
+            <li data-status="@PlanStepParsing.StatusToWire(row.Status)">
+                <StatusGlyph IconKey="@row.IconKey" />
+                <span class="autonogrammer-plan-step">@row.Text</span>
+                @if (row.PriorityText is not null)
+                {
+                    <span class="autonogrammer-plan-priority">@row.PriorityText</span>
+                }
+                <span class="autonogrammer-plan-status">@row.StatusText</span>
+            </li>
         }
     </ol>
 </div>
 
 @code {
-    /// <summary>Gets the plan block to render.</summary>
+    /// <summary>Gets the plan block to render: its steps as a checklist, the same rows the Planner panel pins.</summary>
     [Parameter, EditorRequired]
     public PlanBlock Block { get; set; } = null!;
 }

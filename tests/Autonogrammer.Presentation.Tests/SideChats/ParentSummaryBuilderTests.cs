@@ -18,7 +18,7 @@ public sealed class ParentSummaryBuilderTests
         IReadOnlyList<UiBlock> blocks =
         [
             User("u1", "Add a cache"),
-            new PlanBlock { Id = "p", Steps = ["read", "write"] },
+            new PlanBlock { Id = "p", Steps = [new PlanStep { Id = "s1", Text = "read" }, new PlanStep { Id = "s2", Text = "write" }] },
             ChangeBlocks.Edit("src/a.cs", "a", "b", "c1"),
             ChangeBlocks.Edit("src/a.cs", "b", "c", "c2"),
             ChangeBlocks.Edit("src/b.cs", null, "x", "c3"),

@@ -109,7 +109,7 @@ public sealed class CloudSecretRedactorTests
         filter.Process(new ThoughtEvent(dirty)).Concat(filter.Flush()).OfType<ThoughtEvent>().Single().Text.ShouldBe(clean);
         filter.Process(new ErrorEvent(dirty, Retryable: false)).Single().ShouldBeOfType<ErrorEvent>().Message.ShouldBe(clean);
         filter.Process(new DiagnosticEvent(dirty)).Single().ShouldBeOfType<DiagnosticEvent>().Message.ShouldBe(clean);
-        filter.Process(new PlanEvent(dirty)).Single().ShouldBeOfType<PlanEvent>().Markdown.ShouldBe(clean);
+        filter.Process(new PlanEvent([new PlanStepData(dirty, "pending", null)])).Single().ShouldBeOfType<PlanEvent>().Steps.Select(static step => step.Text).ShouldBe([clean]);
         filter.Process(new ToolCallUpdateEvent("c1", "completed", "{\"out\":\"" + Secret + "\"}")).Single().ShouldBeOfType<ToolCallUpdateEvent>().PayloadJson.ShouldBe("{\"out\":\"[REDACTED]\"}");
         filter.Process(new PermissionRequestEvent("c2", "execute", "{\"cmd\":\"" + Secret + "\"}", "r1")).Single().ShouldBeOfType<PermissionRequestEvent>().PayloadJson.ShouldBe("{\"cmd\":\"[REDACTED]\"}");
         var block = filter.Process(new UiBlockEvent(new MarkdownBlock { Id = "b1", Markdown = dirty })).Single().ShouldBeOfType<UiBlockEvent>();

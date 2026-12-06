@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.48] - 2026-12-07
+
+### Added
+
+- Structured plan data and the Planner checklist (Phase 99-03, SOTA-99-4, SOTA-99-5): the engine's ACP plan entries now flow end-to-end as structured steps - text, status (pending / in progress / completed) and priority - through the harness mapping, the engine host and both transcript projectors into `PlanBlock.Steps` as `PlanStep` records with stable ids, instead of being flattened to markdown. Plan updates fold into the current turn's latest plan block in place (step ids survive status changes and in-place edits; a new user turn starts a new block), and plan blocks persisted in the old string form still load, their checkbox markers read as statuses. A pinned, collapsible Planner panel sits above the composer in the desktop chat and in Cowork: it shows the latest plan's steps with status glyphs and words plus the progress count, stays expanded while a plan is active, collapses when the plan completes, remembers the user's toggle per plan, and a step click scrolls the transcript to the plan block. The transcript plan block and the web plan block render the same checklist rows. Refs SPE-45156.
+
 ## [0.20.47] - 2026-12-06
 
 ### Added
@@ -865,6 +871,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.43]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.42...v0.20.43
 [0.20.44]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.43...v0.20.44
 [0.20.45]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.44...v0.20.45
+[0.20.48]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.47...v0.20.48
 [0.20.47]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.46...v0.20.47
 [0.20.46]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.45...v0.20.46
 [0.20.42]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.41...v0.20.42

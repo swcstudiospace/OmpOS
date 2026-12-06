@@ -198,7 +198,7 @@ public sealed class ToolBlocksFoldTests
             new PermissionRequestEvent("perm-2", "write", """{"options":["allow","deny"]}"""),
             new ToolCallUpdateEvent("call-9", "completed", TextUpdate),
             new ToolCallUpdateEvent("call-1", "completed", "not json"),
-            new PlanEvent("1. read\n2. answer"),
+            PlanEvent.FromMarkdown("1. read\n2. answer"),
             new TextDeltaEvent("tail"),
         ];
         var log = script

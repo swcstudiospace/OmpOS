@@ -174,7 +174,14 @@ public static class TranscriptMarkdownExporter
     }
 
     private static string PlanBody(PlanBlock plan) =>
-        string.Join('\n', plan.Steps.Select(static (step, index) => $"{index + 1}. {OneLine(step)}"));
+        string.Join('\n', plan.Steps.Select(static step => $"- {Box(step.Status)} {OneLine(step.Text)}"));
+
+    private static string Box(PlanStepStatus status) => status switch
+    {
+        PlanStepStatus.Completed => "[x]",
+        PlanStepStatus.InProgress => "[~]",
+        _ => "[ ]",
+    };
 
     private static string ErrorBody(ErrorBlock error) =>
         $"{Normalize(error.Message)}\n\nRetryable: {(error.Retryable ? "yes" : "no")}";

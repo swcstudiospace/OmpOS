@@ -87,15 +87,28 @@ public sealed class UiBlockRendererTests : BunitContext
         cut.Markup.ShouldNotContain("Denied");
     }
 
-    /// <summary>A plan block renders its steps as an ordered list.</summary>
+    /// <summary>A plan block renders its steps as a checklist: text, priority and status in words, with the status on the item.</summary>
     [Fact]
     public void RendersPlanPanel()
     {
         var cut = Render<UiBlockRenderer>(parameters => parameters
-            .Add(p => p.Block, new PlanBlock { Id = "plan-1", Steps = ["read", "answer"] }));
+            .Add(p => p.Block, new PlanBlock
+            {
+                Id = "plan-1",
+                Steps =
+                [
+                    new PlanStep { Id = "s1", Text = "read", Status = PlanStepStatus.Completed },
+                    new PlanStep { Id = "s2", Text = "answer", Status = PlanStepStatus.InProgress, Priority = PlanStepPriority.High },
+                ],
+            }));
 
         var items = cut.FindAll(".autonogrammer-plan li");
-        items.Select(static item => item.TextContent).ShouldBe(["read", "answer"]);
+        items.Count.ShouldBe(2);
+        items[0].GetAttribute("data-status").ShouldBe("completed");
+        items[1].GetAttribute("data-status").ShouldBe("in_progress");
+        cut.FindAll(".autonogrammer-plan-step").Select(static item => item.TextContent).ShouldBe(["read", "answer"]);
+        cut.FindAll(".autonogrammer-plan-status").Select(static item => item.TextContent).ShouldBe(["Done", "Running"]);
+        cut.FindAll(".autonogrammer-plan-priority").Select(static item => item.TextContent).ShouldBe(["High priority"]);
     }
 
     /// <summary>A diff placeholder renders its path and reason.</summary>

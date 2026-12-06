@@ -19,7 +19,7 @@ public sealed class UiBlockJsonTests
         { "code", new CodeBlock { Id = "b2", Language = "csharp", Code = "var x = 1;" } },
         { "tool_call", new ToolCallBlock { Id = "b3", CallId = "call-1", ToolName = "bash", Status = "completed", Arguments = JsonDocument.Parse("""{"cmd":"ls"}""").RootElement.Clone() } },
         { "permission", new PermissionBlock { Id = "b4", Prompt = "Allow?", Options = ["Allow", "Deny"] } },
-        { "plan", new PlanBlock { Id = "b5", Steps = ["Step one", "Step two"] } },
+        { "plan", new PlanBlock { Id = "b5", Steps = [new PlanStep { Id = "s1", Text = "Step one" }, new PlanStep { Id = "s2", Text = "Step two", Status = PlanStepStatus.InProgress, Priority = PlanStepPriority.High }] } },
         { "diff", new DiffPlaceholderBlock { Id = "b6", Path = "src/a.cs", Reason = "Too large" } },
         { "tool_result", new ToolResultBlock { Id = "b10", CallId = "call-1", ToolName = "bash", Status = "completed", Output = "a.txt" } },
         { "file_edit", new FileEditBlock { Id = "b11", CallId = "call-2", Path = "src/a.cs", OldText = "old", NewText = "new" } },

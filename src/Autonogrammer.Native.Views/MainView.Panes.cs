@@ -1,11 +1,13 @@
 using System.ComponentModel;
 using System.Diagnostics;
+using Autonogrammer.Native.Views.AgentPanel;
 using Autonogrammer.Native.Views.Checkpoints;
 using Autonogrammer.Native.Views.Modes;
 using Autonogrammer.Native.Views.Queue;
 using Autonogrammer.Native.Views.Sessions;
 using Autonogrammer.Native.Views.Shell;
 using Autonogrammer.Native.Views.SideChats;
+using Autonogrammer.Presentation.AgentPanel;
 using Autonogrammer.Presentation.Checkpoints;
 using Autonogrammer.Presentation.Commands.Handlers;
 using Autonogrammer.Presentation.Modes;
@@ -29,12 +31,41 @@ public partial class MainView
         }
 
         AttachCheckpoints(pane, runtime);
+        AttachPlanner(pane, runtime);
         AttachMode(pane, runtime);
         AttachQueue(pane, runtime);
         AttachSideChats(pane, runtime);
         AttachHookNotices(pane, runtime);
         AttachRemoteStatus(pane, runtime);
     }
+
+    #region Planner
+
+    private void AttachPlanner(SessionPane pane, AgentSessionRuntime runtime)
+    {
+        var viewModel = pane.ViewModel;
+        var model = new PlannerPanelModel();
+        var view = new PlannerPanelView { DataContext = model };
+        pane.PlannerModel = model;
+        pane.PlannerView = view;
+
+        // A step click scrolls the transcript to the plan block the panel reads.
+        view.StepActivated += (_, _) => pane.Transcript.ScrollToBlock(model.PlanBlockIndex);
+
+        void OnSessionChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (string.Equals(e.PropertyName, nameof(Autonogrammer.Presentation.State.SessionViewModel.Tree), StringComparison.Ordinal))
+            {
+                model.Update(viewModel.Session.Tree);
+            }
+        }
+
+        viewModel.Session.PropertyChanged += OnSessionChanged;
+        pane.Detach += () => viewModel.Session.PropertyChanged -= OnSessionChanged;
+        model.Update(viewModel.Session.Tree);
+    }
+
+    #endregion
 
     #region Checkpoints
 

@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:copy="clr-namespace:Autonogrammer.Presentation.AgentPanel;assembly=Autonogrammer.Presentation"
+             x:Class="Autonogrammer.Native.Views.AgentPanel.PlannerPanelView"
+             x:DataType="copy:PlannerPanelModel"
+             IsVisible="{CompiledBinding HasPlan}"
+             Focusable="False">
+
+  <UserControl.Styles>
+    <StyleInclude Source="avares://Autonogrammer.Native.Views/Views/AgentPanel/PanelStyles.axaml" />
+  </UserControl.Styles>
+
+  <!-- The Planner panel: the session's current plan pinned above the composer. The header always shows the
+       progress count; the checklist under it is expanded while the plan is active and collapses when the plan
+       completes, unless the user chose otherwise for this plan. A step click scrolls the transcript to the
+       plan block. The panel hides itself while the session has no plan. -->
+  <Border Classes="card"
+          Padding="12,10"
+          AutomationProperties.Name="{x:Static copy:PlannerCopy.Heading}">
+    <StackPanel Spacing="{DynamicResource Autonogrammer.Gap.Xs}">
+
+      <Grid ColumnDefinitions="*,Auto,Auto"
+            ColumnSpacing="{DynamicResource Autonogrammer.Gap.Sm}">
+        <TextBlock Grid.Column="0"
+                   Text="{x:Static copy:PlannerCopy.Heading}"
+                   FontSize="{DynamicResource Autonogrammer.Font.Size.Label}"
+                   FontWeight="{DynamicResource Autonogrammer.Font.Weight.Semibold}"
+                   VerticalAlignment="Center" />
+        <TextBlock x:Name="ProgressLine"
+                   Grid.Column="1"
+                   Classes="muted"
+                   Text="{CompiledBinding ProgressText}"
+                   VerticalAlignment="Center" />
+        <Button x:Name="ToggleButton"
+                Grid.Column="2"
+                Classes="ghost"
+                Click="OnToggleClick" />
+      </Grid>
+
+      <StackPanel x:Name="StepsPanel"
+                  Spacing="{DynamicResource Autonogrammer.Gap.Xs}" />
+
+    </StackPanel>
+  </Border>
+
+</UserControl>

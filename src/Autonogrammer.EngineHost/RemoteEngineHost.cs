@@ -608,9 +608,21 @@ public sealed class RemoteEngineHost : IEngineHost
         "tool_call" => MapToolCall(unknown.Raw),
         "tool_call_update" => MapToolCallUpdate(unknown.Raw),
         "permission_request" => MapPermissionRequest(unknown.Raw),
-        "plan" => Field(unknown.Raw, "markdown") is string markdown ? new PlanEvent(markdown) : null,
+        "plan" => MapPlan(unknown),
         _ => null,
     };
+
+    private static PlanEvent? MapPlan(UnknownPayload unknown)
+    {
+        // The structured entries are the plan; the markdown field is the legacy rendering a
+        // pre-structure producer still sends, read through the checklist parser.
+        if (Field(unknown.Raw, "steps") is string stepsJson && PlanWireFormat.TryReadSteps(stepsJson, out var steps))
+        {
+            return new PlanEvent(steps);
+        }
+
+        return Field(unknown.Raw, "markdown") is string markdown ? PlanEvent.FromMarkdown(markdown) : null;
+    }
 
     private static ToolCallEvent? MapToolCall(JsonElement raw)
     {
