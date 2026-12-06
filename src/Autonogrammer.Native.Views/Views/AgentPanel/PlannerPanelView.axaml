@@ -3,23 +3,24 @@
              xmlns:copy="clr-namespace:Autonogrammer.Presentation.AgentPanel;assembly=Autonogrammer.Presentation"
              x:Class="Autonogrammer.Native.Views.AgentPanel.PlannerPanelView"
              x:DataType="copy:PlannerPanelModel"
-             IsVisible="{CompiledBinding HasPlan}"
              Focusable="False">
 
   <UserControl.Styles>
     <StyleInclude Source="avares://Autonogrammer.Native.Views/Views/AgentPanel/PanelStyles.axaml" />
   </UserControl.Styles>
 
-  <!-- The Planner panel: the session's current plan pinned above the composer. The header always shows the
-       progress count; the checklist under it is expanded while the plan is active and collapses when the plan
-       completes, unless the user chose otherwise for this plan. A step click scrolls the transcript to the
-       plan block. The panel hides itself while the session has no plan. -->
+  <!-- The Planner panel: the session's current plan pinned above the composer. The header bar always shows:
+       it carries the plan-mode toggle (Phase 99-04), which must be reachable before any plan exists. The header
+       also shows the progress count; the checklist under it is expanded while the plan is active and collapses
+       when the plan completes, unless the user chose otherwise for this plan. A step click scrolls the transcript
+       to the plan block. While the gate holds a plan, the checklist gives way to the proposal: the steps as
+       editors, with the approve and reject actions under them. -->
   <Border Classes="card"
           Padding="12,10"
           AutomationProperties.Name="{x:Static copy:PlannerCopy.Heading}">
     <StackPanel Spacing="{DynamicResource Autonogrammer.Gap.Xs}">
 
-      <Grid ColumnDefinitions="*,Auto,Auto"
+      <Grid ColumnDefinitions="*,Auto,Auto,Auto"
             ColumnSpacing="{DynamicResource Autonogrammer.Gap.Sm}">
         <TextBlock Grid.Column="0"
                    Text="{x:Static copy:PlannerCopy.Heading}"
@@ -31,14 +32,43 @@
                    Classes="muted"
                    Text="{CompiledBinding ProgressText}"
                    VerticalAlignment="Center" />
-        <Button x:Name="ToggleButton"
+        <Button x:Name="PlanModeButton"
                 Grid.Column="2"
+                Classes="ghost"
+                Click="OnPlanModeClick" />
+        <Button x:Name="ToggleButton"
+                Grid.Column="3"
                 Classes="ghost"
                 Click="OnToggleClick" />
       </Grid>
 
+      <TextBlock x:Name="NoticeLine"
+                 Classes="muted"
+                 TextWrapping="Wrap"
+                 IsVisible="False" />
+
       <StackPanel x:Name="StepsPanel"
                   Spacing="{DynamicResource Autonogrammer.Gap.Xs}" />
+
+      <StackPanel x:Name="GateActions"
+                  Orientation="Horizontal"
+                  Spacing="{DynamicResource Autonogrammer.Gap.Sm}"
+                  IsVisible="False">
+        <Button x:Name="AddStepButton"
+                Classes="ghost"
+                Content="{x:Static copy:PlannerCopy.AddStep}"
+                AutomationProperties.Name="{x:Static copy:PlannerCopy.AddStep}"
+                Click="OnAddStepClick" />
+        <Button x:Name="ApproveButton"
+                Content="{x:Static copy:PlannerCopy.Approve}"
+                AutomationProperties.Name="{x:Static copy:PlannerCopy.ApproveName}"
+                Click="OnApproveClick" />
+        <Button x:Name="RejectButton"
+                Classes="ghost"
+                Content="{x:Static copy:PlannerCopy.Reject}"
+                AutomationProperties.Name="{x:Static copy:PlannerCopy.RejectName}"
+                Click="OnRejectClick" />
+      </StackPanel>
 
     </StackPanel>
   </Border>

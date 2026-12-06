@@ -32,7 +32,7 @@
                  AutomationProperties.LiveSetting="Polite" />
     </StackPanel>
     <!-- The Planner panel (Phase 99-03): the session's current plan as a checklist above the composer, the
-         same panel the main chat pins. It hides itself while the session has no plan. -->
+         same panel the main chat pins. Its header bar stays: it carries the plan-mode toggle (Phase 99-04). -->
     <panel:PlannerPanelView x:Name="Planner" />
     <cowork:CoworkComposerView x:Name="Composer"
                                KeyboardNavigation.TabIndex="1" />

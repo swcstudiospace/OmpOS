@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.49] - 2026-12-07
+
+### Added
+
+- Plan-mode gate (Phase 99-04, SOTA-99-6): plan mode is opt-in per session from the Planner panel's header toggle. While it is on, a send becomes a planning run — the engine is asked for the plan alone and executes nothing — and the returned plan is held in the panel as a proposal: its steps can be edited, added, removed and reordered, and only an explicit "Approve and run" submits a run, carrying the original request and the steps exactly as approved; "Reject" discards the plan and the session chats on. The checklist then binds to the submitted steps until the engine's next plan update supersedes them, and a planning turn that produces no plan says so in the panel. The gate never approves silently: it has no timer, editing never submits, and a reconnected or restored session starts unarmed with nothing held. The gate is app-side on verified evidence: the engine's only ACP plan-approval hook is an elicitation whose answer is a single approve/refine choice over a twelve-line preview — it cannot carry edited entries back (recorded in the Phase 99-04 plan) — so the approved plan is submitted as the run's instruction over the ordinary prompt path. The gate is hosted in the Planner panel of the desktop chat and of Cowork (Cowork submits on its host gate channel when one is supplied). Refs SPE-45157.
+
 ## [0.20.48] - 2026-12-07
 
 ### Added
@@ -872,6 +878,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.44]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.43...v0.20.44
 [0.20.45]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.44...v0.20.45
 [0.20.48]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.47...v0.20.48
+[0.20.49]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.48...v0.20.49
 [0.20.47]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.46...v0.20.47
 [0.20.46]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.45...v0.20.46
 [0.20.42]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.41...v0.20.42

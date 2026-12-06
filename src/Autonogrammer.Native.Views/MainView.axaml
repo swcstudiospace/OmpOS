@@ -409,7 +409,7 @@
                             HorizontalContentAlignment="Stretch" />
 
             <!-- The custom mode chip sits above the composer; the queued messages hang under it. Both hide themselves while they have nothing to show. -->
-            <!-- The Planner panel: the session's current plan as a checklist, pinned above the composer. It hides itself while the session has no plan. -->
+            <!-- The Planner panel: the session's current plan as a checklist, pinned above the composer. Its header bar stays while the panel is hosted: it carries the plan-mode toggle (Phase 99-04), which must be reachable before any plan exists. -->
             <ContentControl x:Name="PlannerHost"
                             Grid.Row="11"
                             HorizontalContentAlignment="Stretch" />

@@ -1,3 +1,5 @@
+using System.ComponentModel;
+using Autonogrammer.Presentation.AgentPanel;
 using Autonogrammer.Presentation.Composer;
 using Autonogrammer.Presentation.Composer.Attachments;
 using Autonogrammer.Presentation.Observable;
@@ -39,6 +41,7 @@ public sealed class CoworkConversationModel : ObservableModel
     private readonly List<CoworkAttachmentChip> _attachments = [];
     private readonly Func<string, Task>? _onSteer;
     private readonly Func<Task>? _onRetry;
+    private readonly Func<string, Task<bool>>? _onSendPrompt;
     private bool _readsImages;
 
     /// <summary>Creates a conversation over the session and composer the host already built.</summary>
@@ -50,6 +53,12 @@ public sealed class CoworkConversationModel : ObservableModel
     /// <param name="onSteer">Delivers a steering draft into the running turn. Null when the host has no steer channel.</param>
     /// <param name="onRetry">Retries a recoverable failure. Null when the host has no retry channel.</param>
     /// <param name="motion">The motion setting the views honour.</param>
+    /// <param name="planGate">The session's plan-mode gate (Phase 99-04). Null gives the conversation a gate of its own.</param>
+    /// <param name="onSendPrompt">
+    /// Sends a prompt the gate composes — the planning request and the approved plan — as a turn, and reports whether the host
+    /// accepted it. Null when the host offers no such channel: the gate then never intercepts a send and an approval cannot be
+    /// submitted from this surface, which the panel shows honestly by disabling its approve action.
+    /// </param>
     /// <exception cref="ArgumentNullException"><paramref name="session"/> or <paramref name="composer"/> is null.</exception>
     public CoworkConversationModel(
         SessionViewModel session,
@@ -59,7 +68,9 @@ public sealed class CoworkConversationModel : ObservableModel
         bool readsImages = true,
         Func<string, Task>? onSteer = null,
         Func<Task>? onRetry = null,
-        MotionPreference motion = MotionPreference.System)
+        MotionPreference motion = MotionPreference.System,
+        PlanGateModel? planGate = null,
+        Func<string, Task<bool>>? onSendPrompt = null)
     {
         ArgumentNullException.ThrowIfNull(session);
         ArgumentNullException.ThrowIfNull(composer);
@@ -71,7 +82,10 @@ public sealed class CoworkConversationModel : ObservableModel
         _onSteer = onSteer;
         _onRetry = onRetry;
         Motion = motion;
+        PlanGate = planGate ?? new PlanGateModel();
+        _onSendPrompt = onSendPrompt;
         ComposerSurface = new CoworkComposerModel(this);
+        Session.PropertyChanged += OnSessionChanged;
     }
 
     /// <summary>Gets the image limits. They equal the ACP image limits: 8 images, 10 MB each, 25 MB total.</summary>
@@ -91,6 +105,15 @@ public sealed class CoworkConversationModel : ObservableModel
 
     /// <summary>Gets the composer surface <c>ViewMapping</c> binds to the composer view.</summary>
     public CoworkComposerModel ComposerSurface { get; }
+
+    /// <summary>Gets the session's plan-mode gate: the Planner panel of the conversation reads and drives it.</summary>
+    public PlanGateModel PlanGate { get; }
+
+    /// <summary>
+    /// Gets whether the host gave the gate a channel to send its prompts on. Without one the gate never intercepts
+    /// a send here and an approval cannot be submitted from this surface.
+    /// </summary>
+    public bool CanSendGatePrompts => _onSendPrompt is not null;
 
     /// <summary>Gets the attachment chips, in the order they were added.</summary>
     public IReadOnlyList<CoworkAttachmentChip> Attachments => _attachments;
@@ -175,7 +198,11 @@ public sealed class CoworkConversationModel : ObservableModel
         return true;
     }
 
-    /// <summary>Sends the draft unless an attachment blocks send.</summary>
+    /// <summary>
+    /// Sends the draft unless an attachment blocks send. While the plan gate is armed and the host gave it a send
+    /// channel, the draft is gated instead: the planning prompt goes out on the gate's channel, the draft clears
+    /// as an accepted send does, and the plan the turn returns is held for approval before anything runs.
+    /// </summary>
     /// <returns>True when the composer accepted the attempt.</returns>
     public async Task<bool> TrySendAsync()
     {
@@ -184,8 +211,60 @@ public sealed class CoworkConversationModel : ObservableModel
             return false;
         }
 
+        if (_onSendPrompt is not null
+            && !string.IsNullOrWhiteSpace(Composer.Draft)
+            && PlanGate.TryBeginPlanning(Composer.Draft, Session.Tree))
+        {
+            var draft = Composer.Draft;
+            var accepted = await _onSendPrompt(PlanGateModel.PlanningPrompt(draft)).ConfigureAwait(true);
+            if (!accepted)
+            {
+                PlanGate.CancelPlanning();
+                return false;
+            }
+
+            if (string.Equals(Composer.Draft, draft, StringComparison.Ordinal))
+            {
+                Composer.Draft = string.Empty;
+            }
+
+            return true;
+        }
+
         await Composer.SendAsync().ConfigureAwait(true);
         return true;
+    }
+
+    /// <summary>
+    /// Sends a prompt the gate composed — an approved plan — as a turn on the gate's channel. The Planner panel
+    /// calls it with the gate's submission when the user approves.
+    /// </summary>
+    /// <param name="prompt">The prompt to send.</param>
+    /// <returns>True when the host accepted the prompt; false when there is no gate channel.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="prompt"/> is null.</exception>
+    public async Task<bool> SendGatePromptAsync(string prompt)
+    {
+        ArgumentNullException.ThrowIfNull(prompt);
+        return _onSendPrompt is not null && await _onSendPrompt(prompt).ConfigureAwait(true);
+    }
+
+    private void OnSessionChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (!string.Equals(e.PropertyName, nameof(SessionViewModel.State), StringComparison.Ordinal)
+            || PlanGate.State != PlanGateState.Planning)
+        {
+            return;
+        }
+
+        // The planning turn settled: a success holds whatever plan it produced for approval, a failure holds none.
+        if (Session.State == SessionViewState.Success)
+        {
+            PlanGate.CompletePlanning(Session.Tree);
+        }
+        else if (Session.State is SessionViewState.RecoverableError or SessionViewState.FatalError)
+        {
+            PlanGate.AbandonPlanning();
+        }
     }
 
     /// <summary>Steers the running turn with the current draft. A blocked attachment does not steer.</summary>
