@@ -49,7 +49,11 @@ public sealed class AcpAgentSessionTests
         var update = events[3].ShouldBeOfType<ToolCallUpdateEvent>();
         update.CallId.ShouldBe("t1");
         update.Status.ShouldBe("completed");
-        events[4].ShouldBe(new PlanEvent("- [x] step one\n- [ ] step two"));
+        events[4].ShouldBeOfType<PlanEvent>().Steps.ShouldBe(
+        [
+            new PlanStepData("step one", "completed", "high"),
+            new PlanStepData("step two", "pending", "medium"),
+        ]);
         events[5].ShouldBe(new TextDeltaEvent("lo"));
         events[6].ShouldBe(new CompletedEvent("end_turn"));
         session.State.ShouldBe(HarnessState.Ready);

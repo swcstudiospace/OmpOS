@@ -103,7 +103,7 @@ public static class HarnessEventProjection
         ToolCallEvent call => Unknown(ToolCallKind, ("callId", call.CallId), ("name", call.Name), ("payloadJson", call.PayloadJson)),
         ToolCallUpdateEvent update => Unknown(ToolCallUpdateKind, ("callId", update.CallId), ("status", update.Status), ("payloadJson", update.PayloadJson)),
         PermissionRequestEvent permission => Unknown(PermissionRequestKind, ("callId", permission.CallId), ("name", permission.Name), ("payloadJson", permission.PayloadJson)),
-        PlanEvent plan => Unknown(PlanKind, ("markdown", plan.Markdown)),
+        PlanEvent plan => Unknown(PlanKind, ("steps", PlanWireFormat.WriteSteps(plan.Steps)), ("markdown", plan.ToMarkdown())),
         ContextUsageEvent usage => Unknown(ContextUsageKind, ("used", usage.Used.ToString(CultureInfo.InvariantCulture)), ("size", usage.Size.ToString(CultureInfo.InvariantCulture))),
         DiagnosticEvent diagnostic => new DiagnosticPayload { Message = diagnostic.Message },
         _ => throw new ArgumentOutOfRangeException(nameof(evt), evt.GetType(), "No stream mapping exists for this harness event."),
@@ -180,12 +180,8 @@ public static class HarnessEventProjection
                     Options = ReadOptions(raw),
                 });
 
-            case PlanKind when TryString(raw, "markdown", out var markdown):
-                return AddBlock(state, "plan", id => new PlanBlock
-                {
-                    Id = id,
-                    Steps = markdown.Split('\n').Select(static line => line.Trim()).Where(static line => line.Length > 0).ToArray(),
-                });
+            case PlanKind when PlanBlockFold.TryReadDrafts(raw, out var planDrafts):
+                return ApplyPlan(state, planDrafts);
 
             case PromptAcceptedKind:
                 // The user's own turn: exactly one user message carrying the prompt text, in event order.
@@ -195,6 +191,18 @@ public static class HarnessEventProjection
             default:
                 return AddBlock(state, "unknown", id => Unrecognized(id, unknown));
         }
+    }
+
+    private static ProjectionState ApplyPlan(ProjectionState state, IReadOnlyList<PlanStep> drafts)
+    {
+        var index = PlanBlockFold.FindFoldTarget(state.Blocks);
+        if (index < 0)
+        {
+            return AddBlock(state, "plan", id => PlanBlockFold.Create(id, drafts));
+        }
+
+        var updated = new List<UiBlock>(state.Blocks) { [index] = PlanBlockFold.Merge((PlanBlock)state.Blocks[index], drafts) };
+        return state with { Blocks = updated };
     }
 
     private static ProjectionState ApplyToolCallUpdate(ProjectionState state, UnknownPayload unknown, string callId, string status)

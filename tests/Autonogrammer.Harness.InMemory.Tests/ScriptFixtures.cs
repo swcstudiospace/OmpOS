@@ -15,7 +15,7 @@ internal static class ScriptFixtures
         new ToolCallEvent("call-1", "read", "{\"path\":\"a.txt\"}"),
         new ToolCallUpdateEvent("call-1", "completed", "{}"),
         new PermissionRequestEvent("call-2", "bash", "{\"cmd\":\"ls\"}"),
-        new PlanEvent("1. read\n2. answer"),
+        PlanEvent.FromMarkdown("1. read\n2. answer"),
         new UiBlockEvent(new MarkdownBlock { Id = "block-1", Markdown = "**hi**" }),
         new TextDeltaEvent("lo"),
         new CompletedEvent("end_turn"),

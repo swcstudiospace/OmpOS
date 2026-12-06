@@ -126,7 +126,7 @@ public sealed class NativeUiBlockRendererTests
         await using var session = TestAppBuilder.StartSession();
         await session.Dispatch(() =>
         {
-            using var host = new Host(ViewMapping.CreateBlock(new PlanBlock { Id = "plan-1", Steps = ["read", "answer"] }));
+            using var host = new Host(ViewMapping.CreateBlock(new PlanBlock { Id = "plan-1", Steps = [new PlanStep { Id = "s1", Text = "read" }, new PlanStep { Id = "s2", Text = "answer" }] }));
 
             WithClass(host.Window, "plan-step").ShouldBe(["read", "answer"]);
         }, TestContext.Current.CancellationToken).ConfigureAwait(true);
@@ -332,7 +332,7 @@ public sealed class NativeUiBlockRendererTests
         await session.Dispatch(() =>
         {
             var model = new SessionViewModel();
-            model.ApplyEvent(Stream(new UiBlockPayload { Block = new PlanBlock { Id = "plan-1", Steps = ["first step"] } }));
+            model.ApplyEvent(Stream(new UiBlockPayload { Block = new PlanBlock { Id = "plan-1", Steps = [new PlanStep { Id = "s1", Text = "first step" }] } }));
             var view = (SessionView)ViewMapping.Create(model);
             using var host = new Host(view);
             TextsOf(host.Window).ShouldContain("first step", StringComparer.Ordinal);

@@ -72,7 +72,7 @@ public static class TranscriptSearch
         UserMessageBlock user => user.Text,
         ToolCallBlock call => call.ToolName,
         PermissionBlock permission => Join([permission.Prompt, .. permission.Options]),
-        PlanBlock plan => Join(plan.Steps),
+        PlanBlock plan => Join(plan.Steps.Select(static step => step.Text)),
         DiffPlaceholderBlock diff => Join([diff.Path, diff.Reason]),
         ErrorBlock error => error.Message,
         A2uiSurfaceBlock surface => A2uiText(surface),

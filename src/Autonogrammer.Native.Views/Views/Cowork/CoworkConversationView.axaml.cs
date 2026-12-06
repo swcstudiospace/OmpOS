@@ -17,6 +17,7 @@ public partial class CoworkConversationView : UserControl
     public const string ReducedMotionClass = "reduced-motion";
 
     private CoworkConversationModel? _model;
+    private PlannerPanelModel? _planner;
     private PropertyChangedEventHandler? _sessionChanged;
     private PropertyChangedEventHandler? _approvalsChanged;
     private IReadOnlyList<UiBlock>? _renderedBlocks;
@@ -26,6 +27,7 @@ public partial class CoworkConversationView : UserControl
     {
         InitializeComponent();
         DataContextChanged += (_, _) => Bind(DataContext as CoworkConversationModel);
+        Planner.StepActivated += (_, _) => JumpToPlan();
     }
 
     /// <summary>Gets the transcript region.</summary>
@@ -48,11 +50,16 @@ public partial class CoworkConversationView : UserControl
             TranscriptBlocks.Children.Clear();
             Approvals.Children.Clear();
             Composer.DataContext = null;
+            _planner = null;
+            Planner.DataContext = null;
             RefreshStatus();
             return;
         }
 
         Composer.DataContext = model.ComposerSurface;
+        _planner = new PlannerPanelModel();
+        Planner.DataContext = _planner;
+        _planner.Update(model.Session.Tree);
         _sessionChanged = OnSessionChanged;
         _approvalsChanged = OnApprovalsChanged;
         model.Session.PropertyChanged += _sessionChanged;
@@ -143,6 +150,23 @@ public partial class CoworkConversationView : UserControl
         foreach (var block in blocks)
         {
             TranscriptBlocks.Children.Add(ViewMapping.CreateBlock(block));
+        }
+
+        _planner?.Update(_model.Session.Tree);
+    }
+
+    /// <summary>Scrolls the transcript to the plan block the Planner panel reads, when a step is activated.</summary>
+    private void JumpToPlan()
+    {
+        if (_planner is null)
+        {
+            return;
+        }
+
+        var index = _planner.PlanBlockIndex;
+        if (index >= 0 && index < TranscriptBlocks.Children.Count)
+        {
+            TranscriptBlocks.Children[index].BringIntoView();
         }
     }
 

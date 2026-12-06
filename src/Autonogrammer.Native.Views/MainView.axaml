@@ -262,7 +262,7 @@
                 Classes="shell-thread motion-pane"
                 Grid.Column="1"
                 AutomationProperties.Name="Agent thread">
-          <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+          <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
 
             <!-- The thread header. Its own close and resume controls come first, then the plugin connection row (the pipeline strip). -->
             <ContentControl x:Name="ThreadHeaderHost"
@@ -274,7 +274,7 @@
             <!-- The panel state: the empty, loading and error blocks of the whole panel. The view hides itself while the panel is ready. -->
             <ContentControl x:Name="PanelStateHost"
                             Grid.Row="2"
-                            Grid.RowSpan="13" />
+                            Grid.RowSpan="14" />
 
             <!-- The closed-agent notice. A lost agent shows its notice in the thread header. -->
             <Border x:Name="ClosedNotice"
@@ -409,18 +409,23 @@
                             HorizontalContentAlignment="Stretch" />
 
             <!-- The custom mode chip sits above the composer; the queued messages hang under it. Both hide themselves while they have nothing to show. -->
-            <ContentControl x:Name="CustomModeHost"
+            <!-- The Planner panel: the session's current plan as a checklist, pinned above the composer. It hides itself while the session has no plan. -->
+            <ContentControl x:Name="PlannerHost"
                             Grid.Row="11"
                             HorizontalContentAlignment="Stretch" />
 
-            <ContentControl x:Name="ComposerHost"
-                            Grid.Row="12" />
-
-            <ContentControl x:Name="QueueHost"
-                            Grid.Row="13"
+            <ContentControl x:Name="CustomModeHost"
+                            Grid.Row="12"
                             HorizontalContentAlignment="Stretch" />
 
-            <ScrollViewer Grid.Row="14"
+            <ContentControl x:Name="ComposerHost"
+                            Grid.Row="13" />
+
+            <ContentControl x:Name="QueueHost"
+                            Grid.Row="14"
+                            HorizontalContentAlignment="Stretch" />
+
+            <ScrollViewer Grid.Row="15"
                           MaxHeight="160"
                           Focusable="False"
                           IsTabStop="False"

@@ -178,7 +178,18 @@ internal static class AcpWireMapping
     private static PlanEvent Plan(JsonElement update)
     {
         var plan = update.Deserialize(AcpJsonContext.Default.PlanUpdate);
-        return new PlanEvent(RenderPlan(plan?.Entries ?? []));
+        var entries = plan?.Entries ?? [];
+        var steps = new PlanStepData[entries.Count];
+        for (var i = 0; i < entries.Count; i++)
+        {
+            var entry = entries[i];
+            steps[i] = new PlanStepData(
+                entry.Content,
+                entry.Status,
+                string.IsNullOrWhiteSpace(entry.Priority) ? null : entry.Priority);
+        }
+
+        return new PlanEvent(steps);
     }
 
     private static ContextUsageEvent Usage(JsonElement update)

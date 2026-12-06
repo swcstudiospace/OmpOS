@@ -38,8 +38,8 @@ Allow write to src/Parser.cs?
 
 ## Plan
 
-1. Read the parser
-2. Write the exporter
+- [ ] Read the parser
+- [ ] Write the exporter
 
 ## Diff: src/Parser.cs
 

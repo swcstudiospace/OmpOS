@@ -41,7 +41,7 @@ public static class ParentSummaryBuilder
                     break;
                 case PlanBlock plan when plan.Steps.Count > 0:
                     Flush(lines, edited);
-                    lines.Add("Plan: " + Shorten(string.Join("; ", plan.Steps)));
+                    lines.Add("Plan: " + Shorten(string.Join("; ", plan.Steps.Select(static step => step.Text))));
                     break;
                 case FileEditBlock edit when !edited.Contains(edit.Path, StringComparer.Ordinal):
                     edited.Add(edit.Path);

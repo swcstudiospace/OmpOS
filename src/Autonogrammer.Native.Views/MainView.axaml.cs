@@ -516,6 +516,7 @@ public partial class MainView : UserControl, IDisposable
         SideChatHost.Content = pane?.SideChatView;
         ChangesHost.Content = pane?.ChangesView;
         CheckpointsHost.Content = pane?.CheckpointsView;
+        PlannerHost.Content = pane?.PlannerView;
         CustomModeHost.Content = pane?.CustomModeView;
         QueueHost.Content = pane?.QueueView;
         SyncCheckpointsToggle();
@@ -1867,6 +1868,12 @@ public partial class MainView : UserControl, IDisposable
 
         /// <summary>Gets or sets the checkpoints timeline view, or null when checkpoints are off.</summary>
         public CheckpointsTimelineView? CheckpointsView { get; set; }
+
+        /// <summary>Gets or sets the Planner panel model of the session.</summary>
+        public PlannerPanelModel? PlannerModel { get; set; }
+
+        /// <summary>Gets or sets the Planner panel view of the session.</summary>
+        public PlannerPanelView? PlannerView { get; set; }
 
         /// <summary>Gets or sets how many blocks the recorder saw last, so a streaming delta does not record again.</summary>
         public int RecordedBlockCount { get; set; }

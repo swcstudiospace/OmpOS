@@ -26,7 +26,7 @@ public sealed class ProjectionReplayTests
         new ToolCallEvent("call-1", "read", "{\"path\":\"a.txt\"}"),
         new ToolCallUpdateEvent("call-1", "completed", "{}"),
         new PermissionRequestEvent("call-2", "bash", "{\"cmd\":\"ls\",\"options\":[\"allow\",\"deny\"]}"),
-        new PlanEvent("1. read\n2. answer"),
+        PlanEvent.FromMarkdown("1. read\n2. answer"),
         new UiBlockEvent(new MarkdownBlock { Id = "block-1", Markdown = "**hi**" }),
         new TextDeltaEvent("lo"),
         new TextDeltaEvent(" world"),
@@ -38,7 +38,7 @@ public sealed class ProjectionReplayTests
         new UiBlockEvent(new MarkdownBlock { Id = "block-2", Markdown = "# done" }),
         new ErrorEvent("transient", true),
         new TextDeltaEvent("end"),
-        new PlanEvent("- a\n\n- b"),
+        PlanEvent.FromMarkdown("- a\n\n- b"),
         new PermissionRequestEvent("call-4", "rm", "not json"),
         new ToolCallUpdateEvent("call-4", "cancelled", "{}"),
         new ToolCallEvent("call-5", "read", "{\"path\":\"c\"}"),
@@ -148,7 +148,7 @@ public sealed class ProjectionReplayTests
         streaming.StreamingText.ShouldBe("hello");
         streaming.Blocks.ShouldBeEmpty();
 
-        var flushed = HarnessEventProjection.Fold(streaming, new PlanEvent("1. step"));
+        var flushed = HarnessEventProjection.Fold(streaming, PlanEvent.FromMarkdown("1. step"));
 
         flushed.StreamingText.ShouldBeEmpty();
         flushed.Blocks.Select(static block => block.GetType()).ShouldBe([typeof(MarkdownBlock), typeof(PlanBlock)]);

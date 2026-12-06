@@ -88,7 +88,7 @@ public static class ParityScenarios
         [
             ParityEvents.Unknown("plan", """{"markdown":"Read the spec\nWrite the parser\n\nRun the tests"}"""),
         ],
-        Block(ParityKinds.Plan, "Read the spec Write the parser Run the tests"));
+        Block(ParityKinds.Plan, "Read the spec Waiting Write the parser Waiting Run the tests Waiting"));
 
     /// <summary>Thoughts stay in the log and never render as a block.</summary>
     public static ParityScenario ThoughtsStayOutOfTheView() => Scenario(

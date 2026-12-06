@@ -123,7 +123,7 @@ public sealed class ApiInputValidationTests
             [
                 new EmitStep(new ThoughtEvent("considering")),
                 new EmitStep(new ToolCallEvent("call-1", "search", "{}")),
-                new EmitStep(new PlanEvent("# plan")),
+                new EmitStep(PlanEvent.FromMarkdown("# plan")),
                 new EmitStep(new CompletedEvent("end_turn")),
             ],
         };
