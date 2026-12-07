@@ -597,7 +597,18 @@ internal sealed class WebSessionRuntime : IAsyncDisposable
         {
             _runIsPlanning = true;
             _runEndFaulted = false;
-            var accepted = await SubmitAsync(PlanGateModel.PlanningPrompt(text), text).ConfigureAwait(true);
+            bool accepted;
+            try
+            {
+                accepted = await SubmitAsync(PlanGateModel.PlanningPrompt(text), text).ConfigureAwait(true);
+            }
+            catch
+            {
+                _runIsPlanning = false;
+                PlanGate.CancelPlanning();
+                throw;
+            }
+
             if (!accepted)
             {
                 // The send never went out: the gate takes its begin back, so no plan is awaited and nothing is held.
