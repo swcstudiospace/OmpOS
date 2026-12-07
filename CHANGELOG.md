@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.50] - 2026-12-08
+
+### Changed
+
+- CI: github/codeql-action bumped from v4.39.3 to v4.39.5 (the init, analyze and upload-sarif steps in the CodeQL and Scorecard workflows), via Dependabot (PR #57).
+
 ## [0.20.49] - 2026-12-07
 
 ### Added
