@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.51] - 2026-12-08
+
+### Fixed
+
+- CHANGELOG link references for 0.20.50 and this version: the 0.20.50 section (the Muse Review caller install, PR #71) shipped without its `[0.20.50]` compare link reference, which `check-changelog` requires for every version section, so the repository-checks step of `build-test` failed on the merged result. The missing references are restored here; no product code changes. Refs SPE-46091.
+
 ## [0.20.50] - 2026-12-08
 
 ### Added
@@ -886,6 +892,8 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.45]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.44...v0.20.45
 [0.20.48]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.47...v0.20.48
 [0.20.49]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.48...v0.20.49
+[0.20.50]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.49...v0.20.50
+[0.20.51]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.50...v0.20.51
 [0.20.47]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.46...v0.20.47
 [0.20.46]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.45...v0.20.46
 [0.20.42]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.41...v0.20.42
