@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.55] - 2026-12-08
+
+### Fixed
+
+- Muse Review caller Bot-identity wiring: `.github/workflows/muse-review.yml` now passes the `MUSE_BOT_APP_ID` and `MUSE_BOT_PRIVATE_KEY` org secrets into the driver step, completing the adoption begun in 0.20.54. PR #75 merged on the reviewer's 5/5 before the wiring commit landed on its branch, so the wiring ships separately here; without these env entries the driver at `8ab7e8df` keeps the workflow-token identity. Refs SPE-46091.
+
 ## [0.20.54] - 2026-12-08
 
 ### Changed
@@ -914,6 +920,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.52]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.51...v0.20.52
 [0.20.53]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.52...v0.20.53
 [0.20.54]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.53...v0.20.54
+[0.20.55]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.54...v0.20.55
 [0.20.47]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.46...v0.20.47
 [0.20.46]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.45...v0.20.46
 [0.20.42]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.41...v0.20.42
