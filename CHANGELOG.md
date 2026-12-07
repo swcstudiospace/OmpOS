@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.54] - 2026-12-08
+
+### Changed
+
+- Muse Review caller REVIEWER_REF advance: `.github/workflows/muse-review.yml` now imports the reviewer at `8ab7e8df7fa8b5919ceed64c6638de7e48e0e3c1` (ultrathink PR #446), whose gate driver posts, checks, fix-pushes and merges as `muse-code-review[bot]` and posts the living verdict comment. The runner pin from 0.20.53 is unchanged; the org template has since adopted the same pin (swcstudiospace/.github PR #6), so the caller matches the template apart from the pin comment above its `runs-on` line. Refs SPE-46091.
+
 ## [0.20.53] - 2026-12-08
 
 ### Fixed
@@ -907,6 +913,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.51]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.50...v0.20.51
 [0.20.52]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.51...v0.20.52
 [0.20.53]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.52...v0.20.53
+[0.20.54]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.53...v0.20.54
 [0.20.47]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.46...v0.20.47
 [0.20.46]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.45...v0.20.46
 [0.20.42]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.41...v0.20.42
