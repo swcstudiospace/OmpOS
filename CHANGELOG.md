@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.53] - 2026-12-08
+
+### Fixed
+
+- Muse Review caller runner pin: `.github/workflows/muse-review.yml` now runs on `ubuntu-24.04` instead of the org template's `ubuntu-latest`. This repo's architecture gate (`WorkflowPinTests.WorkflowRunsOn_NeverUsesLatestRunnerImage`) forbids `-latest` runner images, and the template's floating label was the single failing test in the full suite once the caller landed (PR #71). The caller is otherwise byte-identical to the shipped org template; the pin is this repo's one documented divergence, matching every other workflow in the repo. The template itself should adopt the pin in a future org-wide sync. Refs SPE-46091.
+
 ## [0.20.52] - 2026-12-08
 
 ### Added
@@ -900,6 +906,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.50]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.49...v0.20.50
 [0.20.51]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.50...v0.20.51
 [0.20.52]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.51...v0.20.52
+[0.20.53]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.52...v0.20.53
 [0.20.47]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.46...v0.20.47
 [0.20.46]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.45...v0.20.46
 [0.20.42]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.41...v0.20.42
