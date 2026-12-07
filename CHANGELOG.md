@@ -8,6 +8,13 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.50] - 2026-12-08
+
+### Added
+
+- Muse Review caller workflow (ADR-0021, SPE-46091): `.github/workflows/muse-review.yml` installs the org's single Muse reviewer into this repository as a per-repo caller - it checks out `swcstudiospace/ultrathink` at the pinned `REVIEWER_REF` and runs its CI driver (review, convergence-bounded fix loop, `Ultrathink Muse Review` verdict check run, GitHub auto-merge at 5/5 with all checks green). The caller file is byte-identical to the shipped org template and to the callers already merged in ultrathink, substrate, swarm and realm, so one reviewer implementation grades every repo (REQ-MR-01 parity). Refs SPE-46091.
+
+
 ## [0.20.49] - 2026-12-07
 
 ### Added
