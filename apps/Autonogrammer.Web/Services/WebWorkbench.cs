@@ -175,6 +175,12 @@ internal sealed class WebWorkbench : IAsyncDisposable
     public ChangeSetModel? ChangesOf(string sessionId) =>
         _runtimes.TryGetValue(sessionId, out var runtime) ? runtime.Changes.Model : null;
 
+    /// <summary>Gets the Planner panel model of an opened session.</summary>
+    /// <param name="sessionId">The session.</param>
+    /// <returns>The model, or null when the session was not opened.</returns>
+    public PlannerPanelModel? PlannerOf(string sessionId) =>
+        _runtimes.TryGetValue(sessionId, out var runtime) ? runtime.Planner : null;
+
     /// <summary>Gets the sentence that explains the last refused or unapplied change decision of a session.</summary>
     /// <param name="sessionId">The session.</param>
     /// <returns>The sentence, or null.</returns>

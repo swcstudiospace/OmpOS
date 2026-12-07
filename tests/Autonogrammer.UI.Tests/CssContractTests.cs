@@ -56,7 +56,7 @@ public sealed partial class CssContractTests
             .Select(static pair => pair.Key)
             .Order(StringComparer.Ordinal)
             .ToList();
-        themed.Count.ShouldBe(25, "22 colour roles (19 and the 3 purple tints), 2 shadows and the scrim are expected in the Light set");
+        themed.Count.ShouldBe(27, "22 colour roles (19 and the 3 purple tints), 3 shadows, the scrim and the glow colour are expected in the Light set");
         foreach (var token in themed)
         {
             dark.ContainsKey(token).ShouldBeTrue($"{token} has a Light value and needs a Dark value");
@@ -276,6 +276,52 @@ public sealed partial class CssContractTests
         css.ShouldContain(":root[data-motion='reduce']");
         css.ShouldContain("--autonogrammer-duration: 0ms");
         css.ShouldContain("transition-duration: 0.01ms !important");
+    }
+
+    /// <summary>The glow tokens are the desktop Autonogrammer.Shadow.Glow (Phase 99-05): the accent at 55 percent, a 16 px
+    /// shadow and the colour itself, in the Light set and in both Dark sets.</summary>
+    [Fact]
+    public void GlowTokensMatchTheDesktopGlow()
+    {
+        CssSources.OwnTokens(CssSources.Theme.Light)["--autonogrammer-shadow-glow"].ShouldBe("0 0 16px 0 rgb(109 40 217 / 55%)");
+        CssSources.OwnTokens(CssSources.Theme.Light)["--autonogrammer-glow"].ShouldBe("rgb(109 40 217 / 55%)");
+        foreach (var theme in new[] { CssSources.Theme.Dark, CssSources.Theme.System })
+        {
+            CssSources.OwnTokens(theme)["--autonogrammer-shadow-glow"].ShouldBe("0 0 16px 0 rgb(167 139 250 / 55%)");
+            CssSources.OwnTokens(theme)["--autonogrammer-glow"].ShouldBe("rgb(167 139 250 / 55%)");
+        }
+    }
+
+    /// <summary>The working mark's glow (Phase 99-05) is driven only by the tokens: the halo takes the glow shadow, the mark
+    /// takes a drop-shadow in the glow colour, the pulse animates the halo's opacity on the RunningPulse token - the token
+    /// the reduced-motion zeroes still (see ReducedMotionZeroesEveryCatalogueDuration), so under reduced motion the pulse
+    /// stops and the halo stands at the level the mode set. The steady level is a static opacity, never an animation.</summary>
+    [Fact]
+    public void WorkingMarkGlowIsTokenDriven()
+    {
+        var css = CssSources.StripComments(CssSources.ReadStyle("thread.css"));
+
+        css.ShouldContain(".autonogrammer-working-mark");
+        css.ShouldContain("box-shadow: var(--autonogrammer-shadow-glow)");
+        css.ShouldContain("drop-shadow(0 0 6px var(--autonogrammer-glow))");
+        css.ShouldContain(".autonogrammer-working-mark[data-mode='steady'] .autonogrammer-working-mark-halo");
+        css.ShouldContain("opacity: 0.85");
+        css.ShouldContain(".autonogrammer-working-mark[data-mode='pulsing'] .autonogrammer-working-mark-halo");
+        css.ShouldContain("animation: autonogrammer-glow-pulse var(--autonogrammer-duration-running-pulse)");
+        css.ShouldContain("@keyframes autonogrammer-glow-pulse");
+        css.ShouldContain(".autonogrammer-planner");
+    }
+
+    /// <summary>The transcript plan block is styled as the checklist the Planner panel pins (Phase 99-05): the same rows from
+    /// the same projection, so the two surfaces read alike.</summary>
+    [Fact]
+    public void PlanBlockChecklistIsStyled()
+    {
+        var css = CssSources.StripComments(CssSources.ReadStyle("chat.css"));
+
+        css.ShouldContain(".autonogrammer-plan ol");
+        css.ShouldContain(".autonogrammer-plan-step");
+        css.ShouldContain(".autonogrammer-plan-status");
     }
 
     /// <summary>The motion family is the desktop catalogue (Phase 83-04): the Autonogrammer.Motion durations and easings as custom

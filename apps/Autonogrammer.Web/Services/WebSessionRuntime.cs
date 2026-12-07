@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Autonogrammer.Contracts.Agents;
 using Autonogrammer.Contracts.Controls;
 using Autonogrammer.Contracts.Sessions;
@@ -16,8 +17,8 @@ namespace Autonogrammer.Web.Services;
 
 /// <summary>
 /// Everything one session needs in the browser, built over the API: the transcript view model fed from <c>GET /sessions/{id}</c> and the
-/// session event stream, the composer with its chips and slash palette, steering, tool approvals, the stage timeline, the task context and the
-/// Changes bar. It is the web counterpart of the desktop's session runtime. A feature the API cannot serve between runs (live steering, option
+/// session event stream, the composer with its chips and slash palette, steering, tool approvals, the stage timeline, the task context, the
+/// Changes bar and the Planner panel with its plan-mode gate. It is the web counterpart of the desktop's session runtime. A feature the API cannot serve between runs (live steering, option
 /// changes, an omp terminal) shows its reason; nothing here throws into the UI. No prompt is logged or kept beyond the last one for a retry.
 /// </summary>
 internal sealed class WebSessionRuntime : IAsyncDisposable
@@ -44,6 +45,8 @@ internal sealed class WebSessionRuntime : IAsyncDisposable
     private bool _runActive;
     private bool _statusDriven;
     private bool _started;
+    private bool _runIsPlanning;
+    private bool _runEndFaulted;
     private string? _lastPrompt;
     private int _disposed;
 
@@ -61,6 +64,11 @@ internal sealed class WebSessionRuntime : IAsyncDisposable
         Session = new SessionViewModel();
         Runs = new RunInputScheduler(new WebRunInput(_api, _sessionId));
         Composer = new ComposerViewModel(StartTurnAsync, StopTurnAsync);
+        PlanGate = new PlanGateModel();
+        Planner = new PlannerPanelModel(PlanGate);
+        Planner.ExecutionApproved += OnPlannerExecutionApproved;
+        Session.PropertyChanged += OnSessionPropertyChanged;
+        Planner.Update(Session.Tree);
         Stages = new WebStageSource(_api, _sessionId);
         Controls = new WebSessionControls(_api, _sessionId, chip => Composer.ModeChip = chip, chip => Composer.ThinkingChip = chip);
         Changes = new WebChangeReview(_api, _sessionId);
@@ -110,6 +118,12 @@ internal sealed class WebSessionRuntime : IAsyncDisposable
     /// <summary>Gets the Changes bar model.</summary>
     internal WebChangeReview Changes { get; }
 
+    /// <summary>Gets the session's plan-mode gate (Phase 99-05, the web head's share of Phase 99-04): the one gate the Planner panel and the send path share.</summary>
+    internal PlanGateModel PlanGate { get; }
+
+    /// <summary>Gets the session's Planner panel model, fed from the transcript tree whenever it changes.</summary>
+    internal PlannerPanelModel Planner { get; }
+
     /// <summary>Loads the history, follows a run that is in flight, starts the stage and context observation and loads the composer controls. Calling it again does nothing.</summary>
     internal void Start()
     {
@@ -132,14 +146,27 @@ internal sealed class WebSessionRuntime : IAsyncDisposable
         _ = LoadAsync();
     }
 
-    /// <summary>Sends the last prompt again (the Retry of a recoverable error).</summary>
+    /// <summary>Sends the last prompt again (the Retry of a recoverable error). The retry goes through the gate like any send: while plan mode is armed it becomes a planning request again.</summary>
     /// <returns>A task that completes when the prompt was submitted or refused.</returns>
     internal async Task RetryAsync()
     {
         if (_lastPrompt is { } prompt && !Composer.IsStreaming)
         {
-            _ = await SubmitAsync(prompt).ConfigureAwait(true);
+            _ = await SendTurnAsync(prompt).ConfigureAwait(true);
         }
+    }
+
+    /// <summary>
+    /// Sends the submission of an approved plan (Phase 99-05): the prompt the session's <see cref="PlanGate"/> built from the
+    /// user's approval. It goes out as an ordinary prompt and is never gated itself - approving is the decision, this is only
+    /// its delivery.
+    /// </summary>
+    /// <param name="prompt">The gate's submission: the original request and the approved steps.</param>
+    /// <returns>A task that completes when the prompt was submitted or refused.</returns>
+    internal Task<bool> StartGateExecutionAsync(string prompt)
+    {
+        ArgumentNullException.ThrowIfNull(prompt);
+        return SubmitAsync(prompt);
     }
 
     /// <summary>Applies a stage the user event stream carried for this session.</summary>
@@ -229,6 +256,8 @@ internal sealed class WebSessionRuntime : IAsyncDisposable
             return;
         }
 
+        Session.PropertyChanged -= OnSessionPropertyChanged;
+        Planner.ExecutionApproved -= OnPlannerExecutionApproved;
         if (_streamCts is { } active)
         {
             await active.CancelAsync().ConfigureAwait(true);
@@ -267,6 +296,19 @@ internal sealed class WebSessionRuntime : IAsyncDisposable
     };
 
     private void Announce(string sentence) => ViewModel.Timeline.Announce(sentence);
+
+    // The Planner panel follows the transcript: every fold of the tree re-reads the session's latest plan.
+    private void OnSessionPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (string.Equals(e.PropertyName, nameof(SessionViewModel.Tree), StringComparison.Ordinal))
+        {
+            Planner.Update(Session.Tree);
+        }
+    }
+
+    // An approval at the gate (Phase 99-05) goes out as the run it approves: the gate built the submission from
+    // the steps as the user left them, and the runtime sends it as an ordinary prompt that is never gated itself.
+    private void OnPlannerExecutionApproved(object? sender, PlanExecutionApprovedEventArgs e) => _ = StartGateExecutionAsync(e.Prompt);
 
     private async Task LoadAsync()
     {
@@ -365,6 +407,23 @@ internal sealed class WebSessionRuntime : IAsyncDisposable
 
     private async Task EndRunAsync()
     {
+        // Plan mode (Phase 99-05): a planning run settles at the gate before anything else reads the run's end. A clean
+        // end holds the turn's plan for approval; a stop or a fault holds nothing, however much of a plan had streamed.
+        if (_runIsPlanning)
+        {
+            _runIsPlanning = false;
+            if (_runEndFaulted)
+            {
+                PlanGate.AbandonPlanning();
+            }
+            else
+            {
+                PlanGate.CompletePlanning(Session.Tree);
+            }
+
+            _runEndFaulted = false;
+        }
+
         _statusDriven = false;
         Composer.IsStreaming = false;
         if (_runActive)
@@ -412,9 +471,11 @@ internal sealed class WebSessionRuntime : IAsyncDisposable
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
             stopped = true;
+            _runEndFaulted = true;
         }
         catch (Exception fault) when (WebFailureText.IsExpected(fault))
         {
+            _runEndFaulted = true;
             Session.MarkOffline();
             Announce(WebFailureText.Describe(fault));
         }
@@ -507,12 +568,38 @@ internal sealed class WebSessionRuntime : IAsyncDisposable
             text = dispatch.Text;
         }
 
+        return await SendTurnAsync(text).ConfigureAwait(true);
+    }
+
+    // Plan mode (Phase 99-05): while the gate is armed, a send becomes a planning request - the planning prompt goes
+    // out in place of the request and the gate holds the plan the turn produces when the run ends. The gate's own
+    // approval submission, sent through StartGateExecutionAsync, is the one send that never gates. One mechanism
+    // differs from the desktop runtime: the API records the submitted prompt as the turn's user message, so a gated
+    // turn shows the planning prompt in the transcript where the desktop head echoes the user's own words; the
+    // request itself is the gate's, and the panel shows the plan it produced held for approval.
+    private async Task<bool> SendTurnAsync(string text)
+    {
+        if (PlanGate.TryBeginPlanning(text, Session.Tree))
+        {
+            _runIsPlanning = true;
+            _runEndFaulted = false;
+            var accepted = await SubmitAsync(PlanGateModel.PlanningPrompt(text), text).ConfigureAwait(true);
+            if (!accepted)
+            {
+                // The send never went out: the gate takes its begin back, so no plan is awaited and nothing is held.
+                _runIsPlanning = false;
+                PlanGate.CancelPlanning();
+            }
+
+            return accepted;
+        }
+
         return await SubmitAsync(text).ConfigureAwait(true);
     }
 
-    private async Task<bool> SubmitAsync(string text)
+    private async Task<bool> SubmitAsync(string text, string? lastPrompt = null)
     {
-        _lastPrompt = text;
+        _lastPrompt = lastPrompt ?? text;
         try
         {
             await _api.SubmitPromptAsync(_sessionId, text, _lifetime.Token).ConfigureAwait(true);

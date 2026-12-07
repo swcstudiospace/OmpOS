@@ -1,5 +1,6 @@
 /* The thread chrome above and below the transcript: the header, the notices, the pipeline strip and its details, the confirmation bars,
-   the run summary and the closed-agent note. Colours, sizes and fonts come from tokens.css only. */
+   the status row with the working mark, the Planner panel, the run summary and the closed-agent note. Colours, sizes and fonts come
+   from tokens.css only. */
 
 .autonogrammer-thread-header {
   display: flex;
@@ -429,4 +430,206 @@
 .autonogrammer-approval-actions .autonogrammer-approval-hint {
   flex: 1 1 14rem;
   min-width: 0;
+}
+
+/* The status row: the working mark's reserved slot at its left end, then the run summary words. The slot never changes size - only
+   the opacities of the mark and its halo change - so the mark's comings and goings never shift the words or the rows around them,
+   and the words stay the polite live region the mark is paired with (the glow never carries meaning alone). */
+.autonogrammer-status-row {
+  display: flex;
+  align-items: center;
+  gap: var(--autonogrammer-gap-8);
+}
+
+.autonogrammer-status-row .autonogrammer-run-summary {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The working mark (Phase 99-05, the web rendering of the desktop WorkingMark of Phase 99-02): the brand mark in a reserved 24 px
+   slot, with an accent halo behind it. The halo is a disc carrying the glow shadow token; the mark itself takes a drop-shadow in
+   the glow colour, so the mark's own silhouette glows as the plan requires. In pulsing the halo breathes on the RunningPulse cycle
+   (opacity 0.4 to 1, the desktop keyframes); in steady it stands lit at 0.85; in hidden both layers are transparent. The opacity
+   changes ride the Normal duration with EaseOut, the desktop halo transition. The reduced-motion catch-all in base.css stills the
+   pulse (the duration token zeroes and the catch-all ends the animation), so under reduced motion the halo stands at the level the
+   mode set - the static cue remains. The mark is decorative: the status words beside it carry the meaning, and it is run-state
+   only, so panel loading shows no mark. */
+.autonogrammer-working-mark {
+  position: relative;
+  flex: none;
+  width: var(--autonogrammer-icon-button-small);
+  height: var(--autonogrammer-icon-button-small);
+}
+
+.autonogrammer-working-mark-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border-radius: var(--autonogrammer-radius-pill);
+  box-shadow: var(--autonogrammer-shadow-glow);
+  opacity: 0;
+  transition: opacity var(--autonogrammer-duration) var(--autonogrammer-ease-out);
+}
+
+.autonogrammer-working-mark-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  background: url('../brand/autonogrammer-mark.svg') center / contain no-repeat;
+  opacity: 0;
+  transition: opacity var(--autonogrammer-duration) var(--autonogrammer-ease-out);
+}
+
+/* Dark surfaces take the dark brand mark, as the state mark does. The system theme repeats the rule under the media query. */
+:root[data-theme='dark'] .autonogrammer-working-mark-image {
+  background-image: url('../brand/autonogrammer-mark-dark.svg');
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] .autonogrammer-working-mark-image {
+    background-image: url('../brand/autonogrammer-mark-dark.svg');
+  }
+}
+
+.autonogrammer-working-mark[data-mode='steady'] .autonogrammer-working-mark-image,
+.autonogrammer-working-mark[data-mode='pulsing'] .autonogrammer-working-mark-image {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px var(--autonogrammer-glow));
+}
+
+.autonogrammer-working-mark[data-mode='steady'] .autonogrammer-working-mark-halo {
+  opacity: 0.85;
+}
+
+.autonogrammer-working-mark[data-mode='pulsing'] .autonogrammer-working-mark-halo {
+  opacity: 1;
+  animation: autonogrammer-glow-pulse var(--autonogrammer-duration-running-pulse) var(--autonogrammer-ease-in-out) infinite;
+}
+
+@keyframes autonogrammer-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* The Planner panel (Phase 99-05): the session's current plan as a checklist, pinned above the composer - the web rendering of the
+   desktop Planner panel of Phases 99-03 and 99-04, over the same PlannerPanelModel. The header bar always shows while the panel is
+   hosted: it carries the plan-mode toggle, which must be reachable before any plan exists. The header also shows the progress
+   count; the checklist under it is expanded while the plan is active and collapses when the plan completes, unless the user chose
+   otherwise for this plan. While the gate holds a plan, the checklist gives way to the proposal: the steps as editors, with the
+   approve and reject actions under them. */
+.autonogrammer-planner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--autonogrammer-gap-4);
+  padding: var(--autonogrammer-gap-8) var(--autonogrammer-gap-12);
+  background: var(--autonogrammer-surface);
+  border: 1px solid var(--autonogrammer-border);
+  border-radius: var(--autonogrammer-radius-8);
+}
+
+.autonogrammer-planner-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--autonogrammer-gap-8);
+}
+
+.autonogrammer-planner-heading {
+  font-size: var(--autonogrammer-font-size-label);
+  font-weight: var(--autonogrammer-font-weight-semibold);
+}
+
+.autonogrammer-planner-progress {
+  flex: 1;
+  min-width: 0;
+  color: var(--autonogrammer-text-secondary);
+  font-size: var(--autonogrammer-font-size-label);
+}
+
+.autonogrammer-planner-notice {
+  margin: 0;
+  color: var(--autonogrammer-text-secondary);
+  font-size: var(--autonogrammer-font-size-label);
+}
+
+.autonogrammer-planner-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--autonogrammer-gap-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.autonogrammer-planner-row {
+  display: flex;
+  align-items: center;
+  gap: var(--autonogrammer-gap-8);
+  width: 100%;
+  min-height: var(--autonogrammer-control-height-small);
+  padding: var(--autonogrammer-gap-2) var(--autonogrammer-gap-4);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--autonogrammer-radius-6);
+  color: var(--autonogrammer-text);
+  font-size: var(--autonogrammer-font-size-label);
+  text-align: left;
+  cursor: pointer;
+}
+
+.autonogrammer-planner-row:hover {
+  background: var(--autonogrammer-hover);
+}
+
+.autonogrammer-planner-step {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.autonogrammer-planner-priority,
+.autonogrammer-planner-status {
+  color: var(--autonogrammer-text-secondary);
+  font-size: var(--autonogrammer-font-size-small);
+  white-space: nowrap;
+}
+
+.autonogrammer-planner-editor {
+  display: flex;
+  align-items: center;
+  gap: var(--autonogrammer-gap-4);
+}
+
+.autonogrammer-planner-editor input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--autonogrammer-control-height-small);
+  padding: var(--autonogrammer-gap-2) var(--autonogrammer-gap-8);
+  background: var(--autonogrammer-surface-raised);
+  border: 1px solid var(--autonogrammer-border-strong);
+  border-radius: var(--autonogrammer-radius-6);
+  color: var(--autonogrammer-text);
+  font: inherit;
+  font-size: var(--autonogrammer-font-size-label);
+}
+
+.autonogrammer-planner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--autonogrammer-gap-8);
+  margin-top: var(--autonogrammer-gap-4);
 }

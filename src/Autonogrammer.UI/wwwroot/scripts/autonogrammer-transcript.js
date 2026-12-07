@@ -14,3 +14,22 @@ export function focusFirstBlock(container) {
   first.focus();
   return true;
 }
+
+// Scroll support for the Planner panel's step click (Phase 99-05): the transcript scrolls to the plan block the step
+// belongs to and focus moves to it, so a keyboard or screen reader user continues from that block. The position is
+// the block's place among the rendered blocks, which are the container's children in order.
+
+export function scrollToBlock(container, position) {
+  const block = container?.children?.[position];
+  if (block === null || block === undefined) {
+    return false;
+  }
+
+  if (!block.hasAttribute("tabindex")) {
+    block.setAttribute("tabindex", "-1");
+  }
+
+  block.scrollIntoView({ block: "start" });
+  block.focus({ preventScroll: true });
+  return true;
+}

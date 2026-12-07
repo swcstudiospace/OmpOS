@@ -105,6 +105,38 @@ p.autonogrammer-error {
   font-size: var(--autonogrammer-font-size-label);
 }
 
+/* The plan block (Phase 99-03, styled with the Planner panel in Phase 99-05): the plan's steps as a checklist - the same rows the
+   pinned Planner panel shows, from the same PlannerProjection rows, so the transcript card and the panel can never disagree about
+   a step. The status is a glyph plus words, never colour alone. */
+.autonogrammer-plan ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--autonogrammer-gap-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.autonogrammer-plan li {
+  display: flex;
+  align-items: center;
+  gap: var(--autonogrammer-gap-8);
+  min-height: var(--autonogrammer-control-height-small);
+}
+
+.autonogrammer-plan-step {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.autonogrammer-plan-priority,
+.autonogrammer-plan-status {
+  color: var(--autonogrammer-text-secondary);
+  font-size: var(--autonogrammer-font-size-small);
+  white-space: nowrap;
+}
+
 /* The pending approvals below the transcript carry the message themselves; the transcript's own notice would repeat it. */
 .autonogrammer-thread:has(.autonogrammer-approvals) .autonogrammer-approval-notice {
   display: none;

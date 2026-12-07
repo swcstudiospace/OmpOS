@@ -22,7 +22,8 @@
 
     <p class="autonogrammer-thread-notice autonogrammer-live" role="status" aria-live="polite" aria-atomic="true" data-empty="@(_notice is null ? "true" : null)">@_notice</p>
 
-    <SessionView Tree="Transcript.Tree"
+    <SessionView @ref="_sessionView"
+                 Tree="Transcript.Tree"
                  ShowStop="false"
                  ViewState="Transcript.State"
                  AutoScrollPaused="Transcript.AutoScrollPaused"
@@ -31,12 +32,15 @@
                  OnRetry="RetryAsync"
                  OnJumpToLatest="JumpToLatest"
                  AutoScrollPausedChanged="OnAutoScrollPausedChanged" />
-    <p class="autonogrammer-run-summary autonogrammer-live" role="status" aria-live="polite" aria-atomic="true" data-empty="@(Session.RunSummaryText is null ? "true" : null)">
-        @if (Session.RunSummaryText is { } summary)
-        {
-            <strong>@AgentPanelCopy.AgentFinished</strong> @summary
-        }
-    </p>
+    <div class="autonogrammer-status-row">
+        <WorkingMark Mode="Session.WorkingMark" />
+        <p class="autonogrammer-run-summary autonogrammer-live" role="status" aria-live="polite" aria-atomic="true" data-empty="@(Session.RunSummaryText is null ? "true" : null)">
+            @if (Session.RunSummaryText is { } summary)
+            {
+                <strong>@AgentPanelCopy.AgentFinished</strong> @summary
+            }
+        </p>
+    </div>
     <div class="autonogrammer-live-region" role="status" aria-live="polite" aria-atomic="true">@(Session.IsClosed ? AgentPanelCopy.ClosedHeading + " " + AgentPanelCopy.ClosedBody : null)</div>
 
     <ToolApprovalList Session="Session" Time="Time" />
@@ -53,6 +57,10 @@
     }
     else
     {
+        @if (Planner is not null)
+        {
+            <PlannerPanel Model="Planner" OnStepActivated="OnPlannerStepActivated" />
+        }
         <div class="autonogrammer-composer-dock">
             <Composer @key="Session.Id" Model="Session.Composer" Steering="Session.Steering" IsStreaming="Transcript.CanStop" OnStop="RequestStopAsync" />
         </div>
@@ -62,6 +70,7 @@
 @code {
     private bool _confirmStop;
     private string? _notice;
+    private SessionView? _sessionView;
 
     /// <summary>Gets the agent session the thread shows: its transcript, pipeline, approvals and composer.</summary>
     [Parameter, EditorRequired]
@@ -70,6 +79,10 @@
     /// <summary>Gets the changes of the session, or null when the head cannot read the workspace. The Changes bar shows while it lists a file.</summary>
     [Parameter]
     public ChangeSetModel? Changes { get; set; }
+
+    /// <summary>Gets the Planner panel model of the session, or null when the head hosts no panel: the thread then shows no panel. The host owns the model (one per session, over the session's plan gate) and keeps it fed from the transcript.</summary>
+    [Parameter]
+    public PlannerPanelModel? Planner { get; set; }
 
     /// <summary>Gets the workspace label the header shows, or null.</summary>
     [Parameter]
@@ -152,6 +165,15 @@
     }
 
     private void JumpToLatest() => Transcript.ResumeAutoScroll();
+
+    // A step click in the Planner panel scrolls the transcript to the plan block the panel reads.
+    private async Task OnPlannerStepActivated(PlannerStepRow row)
+    {
+        if (Planner is not null && _sessionView is not null)
+        {
+            await _sessionView.ScrollToBlockAsync(Planner.PlanBlockIndex).ConfigureAwait(true);
+        }
+    }
 
     private void OnAutoScrollPausedChanged(bool scrolledUp)
     {

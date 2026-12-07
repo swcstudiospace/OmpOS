@@ -1,0 +1,15 @@
+@namespace Autonogrammer.UI.Components.Thread
+@using Autonogrammer.Presentation.AgentPanel
+
+@* The working mark (Phase 99-05, the web rendering of the desktop WorkingMark of Phase 99-02): the brand mark in a
+   reserved slot at the left end of the status row, with an accent halo behind it. The slot never changes size - only
+   the opacities of the mark and the halo change (thread.css) - so showing or hiding the mark never shifts the layout
+   around it. The element is decorative: the status words beside it and the polite live region carry the meaning, so
+   the glow never carries meaning alone. The mark is run-state only; panel loading gets no mark. *@
+<span class="autonogrammer-working-mark" data-mode="@Mode.ToString().ToLowerInvariant()" aria-hidden="true"><span class="autonogrammer-working-mark-halo"></span><span class="autonogrammer-working-mark-image"></span></span>
+
+@code {
+    /// <summary>Gets how the mark shows: hidden while idle, steady while the agent waits on the user, and pulsing while it works.</summary>
+    [Parameter]
+    public WorkingMarkMode Mode { get; set; }
+}
