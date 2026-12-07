@@ -8,6 +8,16 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.56] - 2026-12-08
+
+### Added
+
+- Phase 99 closeout (99-06, SOTA-99-8): `99-VERIFICATION.md` traces SOTA-99-1..8 to the merged PRs #67/#68/#69/#70/#73 and their evidence — the full gate on current main (Linux solution build warnings-as-errors, full Native.Tests / UI.Tests / ArchitectureTests / Presentation.Tests, Android head build, format) and the governance scans at zero (no motion literals outside the token layer, gear glyph single-source in both tables, no renderer parsing plan markdown) — and `99-UAT.md` records the surface-by-surface checks, machine-verified versus the five items that need the owner's eyes (Android on-device pass, glow perception, web gate end-to-end in a browser, Cowork Approve once hosted, screen-reader pass). Refs SPE-45159.
+
+### Fixed
+
+- The Web head builds warnings-as-errors clean again: the Phase 99-05 gate-approval handler in `WebSessionRuntime` was an `async void` event handler with an unfiltered general catch (VSTHRD100, CA1031), which the review-gated merge of PR #73 carried onto main and which left main's build red. It now follows the file's own pattern — a synchronous handler starting a self-observing send whose expected faults are reported through the `WebFailureText` filter — with no behaviour change: an approval still sends the gate's submission as an ordinary prompt and a refused submit still keeps its notice. Found by the 99-06 verification run and recorded in `99-VERIFICATION.md`. Refs SPE-45159.
+
 ## [0.20.55] - 2026-12-08
 
 ### Fixed
@@ -920,6 +930,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.52]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.51...v0.20.52
 [0.20.53]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.52...v0.20.53
 [0.20.54]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.53...v0.20.54
+[0.20.56]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.55...v0.20.56
 [0.20.55]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.54...v0.20.55
 [0.20.47]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.46...v0.20.47
 [0.20.46]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.45...v0.20.46
