@@ -322,7 +322,7 @@ internal sealed class WebSessionRuntime : IAsyncDisposable
         catch (OperationCanceledException)
         {
         }
-        catch (Exception fault) when (WebFailureText.IsExpected(fault))
+        catch (Exception fault)
         {
             ReportError(WebFailureText.Describe(fault), retryable: true);
         }
