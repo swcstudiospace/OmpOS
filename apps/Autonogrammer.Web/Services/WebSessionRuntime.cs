@@ -308,17 +308,21 @@ internal sealed class WebSessionRuntime : IAsyncDisposable
 
     // An approval at the gate (Phase 99-05) goes out as the run it approves: the gate built the submission from
     // the steps as the user left them, and the runtime sends it as an ordinary prompt that is never gated itself.
-    // Awaited (not fire-and-forget) so a refused submit keeps its notice and an unexpected fault is reported, not unobserved.
-    private async void OnPlannerExecutionApproved(object? sender, PlanExecutionApprovedEventArgs e)
+    // The handler starts the send and the send observes itself (the FollowAsync pattern in this file): a refused
+    // submit keeps its notice and an expected fault is reported, not unobserved.
+    private void OnPlannerExecutionApproved(object? sender, PlanExecutionApprovedEventArgs e)
+        => _ = RunGateExecutionAsync(e.Prompt);
+
+    private async Task RunGateExecutionAsync(string prompt)
     {
         try
         {
-            await StartGateExecutionAsync(e.Prompt).ConfigureAwait(true);
+            _ = await StartGateExecutionAsync(prompt).ConfigureAwait(true);
         }
         catch (OperationCanceledException)
         {
         }
-        catch (Exception fault)
+        catch (Exception fault) when (WebFailureText.IsExpected(fault))
         {
             ReportError(WebFailureText.Describe(fault), retryable: true);
         }
