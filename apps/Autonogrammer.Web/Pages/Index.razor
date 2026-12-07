@@ -29,6 +29,7 @@
                CoworkLoadFailed="Workbench.CoworkSessions.HasFailed"
                CoworkRetry="ReloadCowork"
                ChangesFactory="ChangesFor"
+               PlannerFactory="PlannerFor"
                RetryAsync="Workbench.RetryAsync" />
 
 @code {
@@ -109,6 +110,9 @@
 
     // The workbench owns one change set per opened session, fed from the API; null until the session is opened.
     private ChangeSetModel? ChangesFor(AgentSessionViewModel session) => Workbench.ChangesOf(session.Id);
+
+    // The workbench owns one Planner panel model per opened session, over the session's plan gate; null until the session is opened.
+    private PlannerPanelModel? PlannerFor(AgentSessionViewModel session) => Workbench.PlannerOf(session.Id);
 
     private Task ReloadCowork() => Workbench.CoworkSessions.RetryAsync(_lifetime.Token);
 

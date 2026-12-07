@@ -124,7 +124,7 @@
                     }
                     else
                     {
-                        <ThreadView @key="selected.Id" Session="selected" Changes="ChangesFactory?.Invoke(selected)" WorkspaceLabel="@ThreadWorkspaceLabel(selected)" OnRetry="RetryOf(selected)" />
+                        <ThreadView @key="selected.Id" Session="selected" Changes="ChangesFactory?.Invoke(selected)" Planner="PlannerFactory?.Invoke(selected)" WorkspaceLabel="@ThreadWorkspaceLabel(selected)" OnRetry="RetryOf(selected)" />
                     }
 
                     @if (Panel.ActionError is { } actionError && Panel.State == PanelState.Ready)
@@ -196,6 +196,13 @@
     /// </summary>
     [Parameter]
     public Func<AgentSessionViewModel, ChangeSetModel?>? ChangesFactory { get; set; }
+
+    /// <summary>
+    /// Gets the lookup of the Planner panel model of an agent, or null when the head hosts no panel. The host owns the models (one per
+    /// session, over the session's plan gate) and keeps them fed from the transcript; the thread's Planner panel shows while one is supplied.
+    /// </summary>
+    [Parameter]
+    public Func<AgentSessionViewModel, PlannerPanelModel?>? PlannerFactory { get; set; }
 
     /// <summary>Gets the host's retry of a session's last prompt, or null when the host has none: the thread then sends the last user message again itself.</summary>
     [Parameter]

@@ -47,10 +47,14 @@
   --autonogrammer-diff-added: #e2f4e7;
   --autonogrammer-diff-removed: #fbe6e6;
 
-  /* Elevation and scrim: two shadows and one overlay, none of them a colour role. */
+  /* Elevation and scrim: two shadows and one overlay, none of them a colour role. The glow is the working mark's halo
+     (Phase 99-05): the desktop Autonogrammer.Shadow.Glow, the accent at 55 percent, as a shadow and as the colour the
+     mark's own drop-shadow takes. */
   --autonogrammer-shadow-popup: 0 8px 24px 0 rgb(0 0 0 / 16%);
   --autonogrammer-shadow-card: 0 1px 2px 0 rgb(0 0 0 / 8%);
   --autonogrammer-scrim: rgb(0 0 0 / 40%);
+  --autonogrammer-shadow-glow: 0 0 16px 0 rgb(109 40 217 / 55%);
+  --autonogrammer-glow: rgb(109 40 217 / 55%);
 
   /* Typography. DM Sans is the body face, Anybody the display face (SemiBold, 20 px and above only), Space Mono the code face. */
   --autonogrammer-font-sans: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -170,6 +174,8 @@
   --autonogrammer-shadow-popup: 0 8px 24px 0 rgb(0 0 0 / 60%);
   --autonogrammer-shadow-card: 0 0 0 0 rgb(0 0 0 / 0%);
   --autonogrammer-scrim: rgb(0 0 0 / 60%);
+  --autonogrammer-shadow-glow: 0 0 16px 0 rgb(167 139 250 / 55%);
+  --autonogrammer-glow: rgb(167 139 250 / 55%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -207,5 +213,7 @@
     --autonogrammer-shadow-popup: 0 8px 24px 0 rgb(0 0 0 / 60%);
     --autonogrammer-shadow-card: 0 0 0 0 rgb(0 0 0 / 0%);
     --autonogrammer-scrim: rgb(0 0 0 / 60%);
+    --autonogrammer-shadow-glow: 0 0 16px 0 rgb(167 139 250 / 55%);
+    --autonogrammer-glow: rgb(167 139 250 / 55%);
   }
 }

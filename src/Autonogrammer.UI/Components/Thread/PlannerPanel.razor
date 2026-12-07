@@ -1,0 +1,94 @@
+@namespace Autonogrammer.UI.Components.Thread
+@using Autonogrammer.Presentation.AgentPanel
+@using Autonogrammer.UI.Components
+@using Autonogrammer.UI.Components.Rail
+@inherits ObservableComponent
+
+@* The Planner panel (Phase 99-05): the session's current plan as a checklist pinned above the composer - the web
+   rendering of the desktop Planner panel (Phases 99-03 and 99-04), over the same PlannerPanelModel and the same
+   PlanGateModel, so the two heads share one state machine and one no-silent-approval rule. The header bar always
+   shows while the panel is hosted: it carries the plan-mode toggle, which must be reachable before any plan exists.
+   The header also shows the progress count; the checklist under it is expanded while the plan is active and collapses
+   when the plan completes, unless the user chose otherwise for this plan. A step click raises OnStepActivated so the
+   shell can scroll the transcript to the plan block. While the gate holds a plan, the checklist gives way to the
+   proposal - inline panel state, not a dialog: the steps as editors, with the approve and reject actions under them.
+   Approving calls the model's approve, which raises the model's ExecutionApproved for the host to send; the panel
+   itself sends nothing, and nothing but that click submits a held plan. *@
+<div class="autonogrammer-planner" role="group" aria-label="@PlannerCopy.Heading">
+    <div class="autonogrammer-planner-head">
+        <span class="autonogrammer-planner-heading">@PlannerCopy.Heading</span>
+        <span class="autonogrammer-planner-progress">@Model.ProgressText</span>
+        <button type="button" class="autonogrammer-btn autonogrammer-btn--ghost autonogrammer-btn--small" aria-label="@PlannerCopy.PlanModeName" aria-pressed="@Model.IsPlanModeArmed.ToString().ToLowerInvariant()" @onclick="TogglePlanMode">@(Model.IsPlanModeArmed ? PlannerCopy.PlanModeOn : PlannerCopy.PlanModeOff)</button>
+        @if (Model.HasPlan && !Model.HasProposal)
+        {
+            <button type="button" class="autonogrammer-btn autonogrammer-btn--ghost autonogrammer-btn--small" aria-label="@(Model.IsExpanded ? PlannerCopy.CollapseName : PlannerCopy.ExpandName)" aria-expanded="@Model.IsExpanded.ToString().ToLowerInvariant()" @onclick="() => Model.ToggleExpanded()">@(Model.IsExpanded ? PlannerCopy.Collapse : PlannerCopy.Expand)</button>
+        }
+    </div>
+    @if (Model.NoticeText is { } notice)
+    {
+        <p class="autonogrammer-planner-notice">@notice</p>
+    }
+    @if (Model.IsExpanded)
+    {
+        @if (Model.HasProposal)
+        {
+            <div class="autonogrammer-planner-steps">
+                @foreach (var step in Model.Gate.ProposedSteps)
+                {
+                    <div class="autonogrammer-planner-editor" @key="step.Id">
+                        <input value="@step.Text" aria-label="@PlannerCopy.StepTextName" @onchange="e => Model.UpdateProposedStepText(step.Id, e.Value?.ToString() ?? string.Empty)" />
+                        <button type="button" class="autonogrammer-icon-btn autonogrammer-icon-btn--small" aria-label="@PlannerCopy.MoveStepUpName" @onclick="() => Model.MoveProposedStep(step.Id, -1)">▲</button>
+                        <button type="button" class="autonogrammer-icon-btn autonogrammer-icon-btn--small" aria-label="@PlannerCopy.MoveStepDownName" @onclick="() => Model.MoveProposedStep(step.Id, 1)">▼</button>
+                        <button type="button" class="autonogrammer-icon-btn autonogrammer-icon-btn--small" aria-label="@PlannerCopy.RemoveStepName" @onclick="() => Model.RemoveProposedStep(step.Id)">✕</button>
+                    </div>
+                }
+            </div>
+            <div class="autonogrammer-planner-actions">
+                <button type="button" class="autonogrammer-btn autonogrammer-btn--ghost autonogrammer-btn--small" aria-label="@PlannerCopy.AddStep" @onclick="() => Model.AddProposedStep()">@PlannerCopy.AddStep</button>
+                <button type="button" class="autonogrammer-btn autonogrammer-btn--primary autonogrammer-btn--small" aria-label="@PlannerCopy.ApproveName" disabled="@(!Model.CanApprovePlan || !GateSubmissionEnabled)" @onclick="() => Model.ApprovePlan()">@PlannerCopy.Approve</button>
+                <button type="button" class="autonogrammer-btn autonogrammer-btn--ghost autonogrammer-btn--small" aria-label="@PlannerCopy.RejectName" @onclick="() => Model.RejectPlan()">@PlannerCopy.Reject</button>
+            </div>
+        }
+        else if (Model.HasPlan)
+        {
+            <ol class="autonogrammer-planner-steps">
+                @foreach (var row in Model.Rows)
+                {
+                    <li @key="row.StepId">
+                        <button type="button" class="autonogrammer-planner-row" aria-label="@row.AccessibleName" @onclick="() => OnStepActivated.InvokeAsync(row)">
+                            <StatusGlyph IconKey="@row.IconKey" />
+                            <span class="autonogrammer-planner-step">@row.Text</span>
+                            @if (row.PriorityText is not null)
+                            {
+                                <span class="autonogrammer-planner-priority">@row.PriorityText</span>
+                            }
+                            <span class="autonogrammer-planner-status">@row.StatusText</span>
+                        </button>
+                    </li>
+                }
+            </ol>
+        }
+    }
+</div>
+
+@code {
+    /// <summary>Gets the panel model of the session: its checklist, its progress and its plan-mode gate.</summary>
+    [Parameter, EditorRequired]
+    public PlannerPanelModel Model { get; set; } = null!;
+
+    /// <summary>
+    /// Gets whether an approval may be submitted from this surface. A host without a send channel for the gate sets
+    /// it false: the held plan still shows, with its approve action disabled rather than faked. It starts true.
+    /// </summary>
+    [Parameter]
+    public bool GateSubmissionEnabled { get; set; } = true;
+
+    /// <summary>Gets the callback invoked when the user activates a step row: the shell scrolls the transcript to the plan block.</summary>
+    [Parameter]
+    public EventCallback<PlannerStepRow> OnStepActivated { get; set; }
+
+    /// <inheritdoc />
+    protected override void OnParametersSet() => Observe(Model);
+
+    private void TogglePlanMode() => Model.SetPlanMode(!Model.IsPlanModeArmed);
+}

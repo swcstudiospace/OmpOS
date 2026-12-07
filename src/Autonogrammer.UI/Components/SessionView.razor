@@ -239,6 +239,31 @@
         return Task.CompletedTask;
     }
 
+    /// <summary>
+    /// Scrolls the transcript to the block at an index of the full tree (the Planner panel's step click). A block
+    /// outside the rendered window - in the turns the user has not asked to show - is left alone. The jump pauses
+    /// the follow-the-output scroll first, as scrolling up by hand does, so the render that follows the click does
+    /// not pull the view back to the end.
+    /// </summary>
+    /// <param name="blockIndex">The index of the block in the full tree.</param>
+    public async Task ScrollToBlockAsync(int blockIndex)
+    {
+        var position = blockIndex - _startIndex;
+        if (position < 0 || position >= _keys.Length)
+        {
+            return;
+        }
+
+        if (!_scrolledUp)
+        {
+            _scrolledUp = true;
+            await AutoScrollPausedChanged.InvokeAsync(true);
+        }
+
+        _transcriptModule ??= await JS.InvokeAsync<IJSObjectReference>("import", TranscriptModulePath);
+        await _transcriptModule.InvokeVoidAsync("scrollToBlock", _blocksRef, position);
+    }
+
     private void OnCodeCopied() => _status = TranscriptAnnouncements.CopiedToClipboard;
 
     /// <summary>Called by autonogrammer-scroll.js when the viewport crosses the bottom edge.</summary>

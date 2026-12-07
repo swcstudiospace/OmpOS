@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.52] - 2026-12-08
+
+### Added
+
+- Web parity for the Claude-grade chat (Phase 99-05, SOTA-99-7 with the web halves of SOTA-99-3, SOTA-99-5, SOTA-99-6): the web chat now carries the three remaining pieces of Phase 99. The working mark glows at the left end of the web status row, in a reserved slot beside the run-summary words: an accent halo (the new `--autonogrammer-shadow-glow` token, the desktop `Autonogrammer.Shadow.Glow` in both themes) breathes on the RunningPulse cycle while the agent works, stands lit while the agent waits on the user, and is transparent while idle, with the brand mark itself taking a drop-shadow in the new `--autonogrammer-glow` colour; the pulse is driven only by the motion tokens, so the reduced-motion zeroes still it and the static cue remains. A pinned Planner panel sits above the web composer over the same `PlannerPanelModel` and `PlanGateModel` as the desktop: the header (always shown, carrying the plan-mode toggle) and the progress count, the checklist expanded while a plan is active and collapsed on completion with the user's choice remembered per plan, a step click scrolling the transcript to the plan block, and the transcript plan block styled as the same checklist. The plan-mode gate works as on the desktop - while armed, a send becomes a planning request, the returned plan is held in the panel as editable steps, and only an explicit Approve submits the approved plan as the run's instruction; rejecting or disarming discards it, and nothing approves silently (the gate has no timer, and a reopened session starts unarmed with nothing held). One mechanism differs by construction: the API records the submitted prompt as the turn's user message, so a gated web turn shows the planning prompt in the transcript where the desktop head echoes the user's own words. Refs SPE-45158.
+
 ## [0.20.51] - 2026-12-08
 
 ### Fixed
@@ -19,7 +25,6 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 ### Added
 
 - Muse Review caller workflow (ADR-0021, SPE-46091): `.github/workflows/muse-review.yml` installs the org's single Muse reviewer into this repository as a per-repo caller - it checks out `swcstudiospace/ultrathink` at the pinned `REVIEWER_REF` and runs its CI driver (review, convergence-bounded fix loop, `Ultrathink Muse Review` verdict check run, GitHub auto-merge at 5/5 with all checks green). The caller file is byte-identical to the shipped org template and to the callers already merged in ultrathink, substrate, swarm and realm, so one reviewer implementation grades every repo (REQ-MR-01 parity). Refs SPE-46091.
-
 
 ## [0.20.49] - 2026-12-07
 
@@ -894,6 +899,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.49]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.48...v0.20.49
 [0.20.50]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.49...v0.20.50
 [0.20.51]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.50...v0.20.51
+[0.20.52]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.51...v0.20.52
 [0.20.47]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.46...v0.20.47
 [0.20.46]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.45...v0.20.46
 [0.20.42]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.41...v0.20.42
