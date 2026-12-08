@@ -114,7 +114,7 @@ public sealed class PlannerPanelTests : UiTestContext
         var model = new PlannerPanelModel();
         var cut = Render<PlannerPanel>(parameters => parameters.Add(p => p.Model, model));
 
-        var toggle = cut.Find("button[aria-label='" + PlannerCopy.PlanModeName + "']");
+        var toggle = cut.Find("button[aria-label='" + PlannerCopy.PlanModeName(model.IsPlanModeArmed) + "']");
         toggle.TextContent.ShouldContain(PlannerCopy.PlanModeOff);
         toggle.GetAttribute("aria-pressed").ShouldBe("false");
         cut.FindAll(".autonogrammer-planner-row").ShouldBeEmpty();
@@ -122,7 +122,7 @@ public sealed class PlannerPanelTests : UiTestContext
         toggle.Click();
 
         model.Gate.IsArmed.ShouldBeTrue();
-        var armed = cut.Find("button[aria-label='" + PlannerCopy.PlanModeName + "']");
+        var armed = cut.Find("button[aria-label='" + PlannerCopy.PlanModeName(model.IsPlanModeArmed) + "']");
         armed.TextContent.ShouldContain(PlannerCopy.PlanModeOn);
         armed.GetAttribute("aria-pressed").ShouldBe("true");
     }

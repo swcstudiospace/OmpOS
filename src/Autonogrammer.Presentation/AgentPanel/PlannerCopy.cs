@@ -36,8 +36,15 @@ public static class PlannerCopy
     /// <summary>The label of the plan-mode toggle while plan mode is off.</summary>
     public const string PlanModeOff = "Plan mode off";
 
-    /// <summary>The accessible name of the plan-mode toggle: what approving a plan gates.</summary>
-    public const string PlanModeName = "Plan mode: hold each plan for my approval before it runs";
+    /// <summary>
+    /// Gets the accessible name of the plan-mode toggle: the label the toggle shows in this state first, so the
+    /// name contains the visible words (WCAG 2.3, Label in Name: a speech-input user says what the button
+    /// shows), then what approving a plan gates.
+    /// </summary>
+    /// <param name="armed">Whether plan mode is armed.</param>
+    /// <returns>The accessible name, for example "Plan mode off: hold each plan for my approval before it runs".</returns>
+    public static string PlanModeName(bool armed) =>
+        (armed ? PlanModeOn : PlanModeOff) + ": hold each plan for my approval before it runs";
 
     /// <summary>The progress line while a plan is held at the gate: the count gives way to the decision that is owed.</summary>
     public const string AwaitingApproval = "Plan ready — awaiting your approval";
@@ -45,8 +52,8 @@ public static class PlannerCopy
     /// <summary>The label of the control that approves the held plan and submits it as the run.</summary>
     public const string Approve = "Approve and run";
 
-    /// <summary>The accessible name of the approve control.</summary>
-    public const string ApproveName = "Approve plan and run it";
+    /// <summary>The accessible name of the approve control: the visible label first, so the name contains the words the button shows (WCAG 2.3).</summary>
+    public const string ApproveName = "Approve and run the plan";
 
     /// <summary>The label of the control that rejects the held plan.</summary>
     public const string Reject = "Reject";
