@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.57] - 2026-12-08
+
+### Fixed
+
+- Main builds warnings-as-errors clean: the gate-approval send in the Web head (`WebSessionRuntime.RunGateExecutionAsync`) still carried the unfiltered general catch that Phase 99-06's verification found (CA1031). The 99-06 restructure fixed the handler's VSTHRD100 async-void shape but the catch moved with the code, so the 0.20.56 entry's claim that the build was clean again did not hold - main's own CI stayed red at this one error, which is also what held the caller-sync PR #78. The catch now names what the send can actually escape with: cancellation stays silent (the runtime's own lifetime ended the send), and a client that refuses the call itself - a disposed client or handler (`ObjectDisposedException` is an `InvalidOperationException`) or an argument the client rejects - is still reported to the user as a retryable failure, as the general catch used to report it. The API's own failure shapes are unchanged: `SubmitAsync` already reports them through the `WebFailureText` filter and returns a refusal. Anything else is a programming error and now faults the send's task, as an unexpected fault in `FollowAsync` does, instead of being dressed as an API answer. No suppression was added and no behaviour changes for a refused or an expected-failed submit. Refs SPE-46091.
+
 ## [0.20.56] - 2026-12-08
 
 ### Added
