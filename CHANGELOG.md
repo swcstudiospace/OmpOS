@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.58] - 2026-12-08
+
+### Fixed
+
+- The 0.20.57 changelog section shipped without its link reference, so the repository checks (`check-changelog`) failed on main after PR #79 merged - the same run whose .NET build step passed with the CA1031 fix. The missing `[0.20.57]` compare reference is added, with this version's own. No code changes.
+
 ## [0.20.57] - 2026-12-08
 
 ### Fixed
@@ -937,6 +943,8 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.53]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.52...v0.20.53
 [0.20.54]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.53...v0.20.54
 [0.20.56]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.55...v0.20.56
+[0.20.57]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.56...v0.20.57
+[0.20.58]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.57...v0.20.58
 [0.20.55]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.54...v0.20.55
 [0.20.47]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.46...v0.20.47
 [0.20.46]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.45...v0.20.46
