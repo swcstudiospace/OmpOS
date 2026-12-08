@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.61] - 2026-12-08
+
+### Changed
+
+- Muse Review caller sync to the org template `66f02c83` (swcstudiospace/.github, self-hosted migration 2026-12-08): the review job now runs on `[self-hosted, vps]` instead of the GitHub-hosted `ubuntu-24.04` image, because hosted runners are budget-blocked on this account; the template header records that the VPS runner is primary so the gate does not depend on the weakest machine in the estate. This supersedes the caller state this PR originally carried (template `b1ab73b4`, swcstudiospace/.github PR #9): the Resolve step `--repo "$GITHUB_REPOSITORY"` fix and REVIEWER_REF `9925625c` (the driver carrying the classifyChecks self-exclusion, ultrathink PR #459, and the fixer-head CI binding, ultrathink PR #460) are unchanged and remain in the file. The caller is byte-identical to the org template; the two local WorkflowPinTests comment lines this repo previously carried at the runner pin are dropped - they asserted an `ubuntu-24.04` pin matching the template, which is no longer true, and the pin facts they recorded are unchanged and still enforced by the tests themselves (no `-latest` runner values; SHA-pinned actions). Refs SPE-46091.
+
 ## [0.20.60] - 2026-12-08
 
 ### Fixed
@@ -951,6 +957,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.54]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.53...v0.20.54
 [0.20.56]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.55...v0.20.56
 [0.20.57]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.56...v0.20.57
+[0.20.61]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.60...v0.20.61
 [0.20.60]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.58...v0.20.60
 [0.20.58]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.57...v0.20.58
 [0.20.55]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.54...v0.20.55
