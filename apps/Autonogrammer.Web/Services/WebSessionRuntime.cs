@@ -321,9 +321,16 @@ internal sealed class WebSessionRuntime : IAsyncDisposable
         }
         catch (OperationCanceledException)
         {
+            // The runtime's own lifetime ended the send: the head is going away and there is nothing to report to.
         }
-        catch (Exception fault)
+        catch (Exception fault) when (fault is InvalidOperationException or ArgumentException)
         {
+            // The API's own failure shapes never reach this catch: SubmitAsync already reports them through the
+            // WebFailureText filter and returns a refusal. What escapes it is the client refusing the call itself -
+            // a disposed client or handler (ObjectDisposedException is an InvalidOperationException) or an argument
+            // the client rejects - and the user is told the send did not go out, as the general catch used to tell
+            // them. Anything else is a programming error: it faults this task, as an unexpected fault in FollowAsync
+            // does, instead of being dressed as an API answer.
             ReportError(WebFailureText.Describe(fault), retryable: true);
         }
     }
