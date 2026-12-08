@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.59] - 2026-12-08
+
+### Changed
+
+- Muse Review caller sync to the org template `b1ab73b4` (swcstudiospace/.github PR #9): the Resolve step's `gh pr view` fallback now passes `--repo "$GITHUB_REPOSITORY"`, so a `workflow_dispatch` review resolves the PR before any checkout exists, and REVIEWER_REF advances to `9925625c` - the driver carrying the classifyChecks self-exclusion (ultrathink PR #459) and the fixer-head CI binding (ultrathink PR #460). The caller is byte-identical to the org template in every caller repo; the two local WorkflowPinTests comment lines are dropped, the pin facts they recorded unchanged and still enforced by the tests themselves. This PR carried no version pin of its own as opened; the pin lands here so the PR satisfies the version-bump gate like the caller PRs before it (#75, #76). Refs SPE-46091.
+
 ## [0.20.58] - 2026-12-08
 
 ### Fixed
@@ -945,6 +951,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.56]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.55...v0.20.56
 [0.20.57]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.56...v0.20.57
 [0.20.58]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.57...v0.20.58
+[0.20.59]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.58...v0.20.59
 [0.20.55]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.54...v0.20.55
 [0.20.47]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.46...v0.20.47
 [0.20.46]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.45...v0.20.46
