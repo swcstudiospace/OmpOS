@@ -72,7 +72,7 @@ public sealed class RunControlNameTests
             RunControlsHarness.Named(window, "Deny tool request").IsFocused.ShouldBeTrue("deny follows approve");
 
             ShellHarness.Press(window, Key.Tab, PhysicalKey.Tab);
-            RunControlsHarness.Named(window, PlannerCopy.PlanModeName).IsFocused.ShouldBeTrue(
+            RunControlsHarness.Named(window, PlannerCopy.PlanModeName(false)).IsFocused.ShouldBeTrue(
                 "the Planner panel's plan-mode toggle follows the approval rows (Phase 99-04)");
 
             ShellHarness.Press(window, Key.Tab, PhysicalKey.Tab);

@@ -145,7 +145,7 @@ internal partial class PlannerPanelView : UserControl
         ToggleButton.IsVisible = model?.HasPlan == true && model?.HasProposal != true;
 
         PlanModeButton.Content = model?.IsPlanModeArmed == true ? PlannerCopy.PlanModeOn : PlannerCopy.PlanModeOff;
-        AutomationProperties.SetName(PlanModeButton, PlannerCopy.PlanModeName);
+        AutomationProperties.SetName(PlanModeButton, PlannerCopy.PlanModeName(model?.IsPlanModeArmed == true));
 
         NoticeLine.Text = model?.NoticeText ?? string.Empty;
         NoticeLine.IsVisible = model?.NoticeText is not null;

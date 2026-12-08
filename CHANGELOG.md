@@ -8,11 +8,17 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
-## [0.20.59] - 2026-12-08
+## [0.20.61] - 2026-12-08
 
 ### Changed
 
 - Muse Review caller sync to the org template `b1ab73b4` (swcstudiospace/.github PR #9): the Resolve step's `gh pr view` fallback now passes `--repo "$GITHUB_REPOSITORY"`, so a `workflow_dispatch` review resolves the PR before any checkout exists, and REVIEWER_REF advances to `9925625c` - the driver carrying the classifyChecks self-exclusion (ultrathink PR #459) and the fixer-head CI binding (ultrathink PR #460). The caller is byte-identical to the org template in every caller repo; the two local WorkflowPinTests comment lines are dropped, the pin facts they recorded unchanged and still enforced by the tests themselves. This PR carried no version pin of its own as opened; the pin lands here so the PR satisfies the version-bump gate like the caller PRs before it (#75, #76). Refs SPE-46091.
+## [0.20.60] - 2026-12-08
+
+### Fixed
+
+- The plan-mode toggle of the Planner panel now has an accessible name that contains its visible label (the Phase 99-04 toggle, SPE-46091): the name was "Plan mode: hold each plan for my approval before it runs" while the button shows "Plan mode on" / "Plan mode off", which fails WCAG 2.5.3 (Label in Name) — a speech-input user says what the button shows. PlannerCopy.PlanModeName is now composed from the state: the visible label first, then what approving a plan gates. The approve control is corrected the same way ("Approve and run the plan", containing "Approve and run"). Both heads (web and native) take the name from the same copy, and the panel tests look the toggle up by the name of the state they are in.
+- Why this surfaces now: the browser smoke that checks it had not run on main since before the toggle landed, because the build step failed first (the CA1031 error that 0.20.57 fixed). With the build repaired the smoke runs end to end and flagged this one violation in every state, theme and viewport where it renders the panel — the only error-severity finding in its reports.
 
 ## [0.20.58] - 2026-12-08
 
@@ -950,8 +956,9 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.54]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.53...v0.20.54
 [0.20.56]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.55...v0.20.56
 [0.20.57]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.56...v0.20.57
+[0.20.61]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.60...v0.20.61
+[0.20.60]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.58...v0.20.60
 [0.20.58]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.57...v0.20.58
-[0.20.59]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.58...v0.20.59
 [0.20.55]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.54...v0.20.55
 [0.20.47]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.46...v0.20.47
 [0.20.46]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.45...v0.20.46
