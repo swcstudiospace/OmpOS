@@ -18,7 +18,7 @@
     <div class="autonogrammer-planner-head">
         <span class="autonogrammer-planner-heading">@PlannerCopy.Heading</span>
         <span class="autonogrammer-planner-progress">@Model.ProgressText</span>
-        <button type="button" class="autonogrammer-btn autonogrammer-btn--ghost autonogrammer-btn--small" aria-label="@PlannerCopy.PlanModeName" aria-pressed="@Model.IsPlanModeArmed.ToString().ToLowerInvariant()" @onclick="TogglePlanMode">@(Model.IsPlanModeArmed ? PlannerCopy.PlanModeOn : PlannerCopy.PlanModeOff)</button>
+        <button type="button" class="autonogrammer-btn autonogrammer-btn--ghost autonogrammer-btn--small" aria-label="@PlannerCopy.PlanModeName(Model.IsPlanModeArmed)" aria-pressed="@Model.IsPlanModeArmed.ToString().ToLowerInvariant()" @onclick="TogglePlanMode">@(Model.IsPlanModeArmed ? PlannerCopy.PlanModeOn : PlannerCopy.PlanModeOff)</button>
         @if (Model.HasPlan && !Model.HasProposal)
         {
             <button type="button" class="autonogrammer-btn autonogrammer-btn--ghost autonogrammer-btn--small" aria-label="@(Model.IsExpanded ? PlannerCopy.CollapseName : PlannerCopy.ExpandName)" aria-expanded="@Model.IsExpanded.ToString().ToLowerInvariant()" @onclick="() => Model.ToggleExpanded()">@(Model.IsExpanded ? PlannerCopy.Collapse : PlannerCopy.Expand)</button>
