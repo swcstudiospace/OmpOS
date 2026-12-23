@@ -17,6 +17,7 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 ### Changed
 
 - Ubuntu CI jobs and the Muse review can run on the self-hosted pool through the CI_RUNNER and CI_REVIEW_RUNNER variables.
+- `deploy/omp-deps.lock.json` records `@babel/parser` 7.29.21 (was 7.29.17), the version the image build now resolves, so the push-only image-scan job can pass.
 
 ## [0.20.60] - 2026-12-08
 
