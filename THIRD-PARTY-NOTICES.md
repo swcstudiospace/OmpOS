@@ -10,7 +10,7 @@ Scope column: **shipped** reaches users in a desktop build, the Android build, t
 
 | Scope | Packages |
 |---|---|
-| shipped | 189 |
+| shipped | 187 |
 | build-time | 10 |
 | tools | 4 |
 | test | 37 |
@@ -20,7 +20,7 @@ Scope column: **shipped** reaches users in a desktop build, the Android build, t
 | Apache-2.0 | 22 |
 | BSD-2-Clause | 1 |
 | BSD-3-Clause | 3 |
-| MIT | 153 |
+| MIT | 151 |
 | MIT AND Apache-2.0 | 60 |
 | PostgreSQL | 1 |
 
@@ -75,26 +75,24 @@ All of these licences are permissive and compatible with AGPL-3.0-or-later (`doc
 | Microsoft.Bcl.Cryptography | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Extensions.AI.Abstractions | 10.11.0 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Extensions.Caching.Abstractions | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Configuration | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Configuration.Abstractions | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Configuration.Binder | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Configuration.FileExtensions | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Configuration.Json | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.DependencyInjection | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Configuration | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Configuration.Abstractions | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Configuration.Binder | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Configuration.FileExtensions | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Configuration.Json | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.DependencyInjection | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Extensions.DependencyInjection.Abstractions | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Extensions.DependencyInjection.Abstractions | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Diagnostics | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Diagnostics.Abstractions | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.FileProviders.Abstractions | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.FileProviders.Physical | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.FileSystemGlobbing | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Diagnostics | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Diagnostics.Abstractions | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.FileProviders.Abstractions | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.FileProviders.Physical | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.FileSystemGlobbing | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Extensions.Hosting.Abstractions | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Hosting.Abstractions | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Logging | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Logging | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Extensions.Logging.Abstractions | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Logging.Abstractions | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Extensions.Options | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Options.ConfigurationExtensions | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Options.ConfigurationExtensions | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Extensions.Primitives | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Extensions.Validation | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://asp.net/ |
 | Microsoft.IdentityModel.Abstractions | 8.19.2 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
@@ -231,7 +229,7 @@ All of these licences are permissive and compatible with AGPL-3.0-or-later (`doc
 | Microsoft.AspNetCore.Components.Analyzers | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://asp.net/ |
 | Microsoft.AspNetCore.Components.WebAssembly.DevServer | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://asp.net/ |
 | Microsoft.CodeAnalysis.BannedApiAnalyzers | 5.6.0 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/roslyn |
-| Microsoft.Extensions.ApiDescription.Server | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://asp.net/ |
+| Microsoft.Extensions.ApiDescription.Server | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://asp.net/ |
 | Microsoft.NET.ILLink.Tasks | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.NET.Sdk.WebAssembly.Pack | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.VisualStudio.Threading.Analyzers | 18.12.1 | MIT | © Microsoft Corporation. All rights reserved. | https://microsoft.github.io/vs-threading/ |
@@ -265,24 +263,24 @@ All of these licences are permissive and compatible with AGPL-3.0-or-later (`doc
 | Microsoft.AspNetCore.Mvc.Testing | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://asp.net/ |
 | Microsoft.AspNetCore.TestHost | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://asp.net/ |
 | Microsoft.Extensions.Caching.Memory | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Configuration.CommandLine | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Configuration.CommandLine | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Extensions.Configuration.EnvironmentVariables | 10.0.0 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Configuration.EnvironmentVariables | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Configuration.UserSecrets | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Configuration.EnvironmentVariables | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Configuration.UserSecrets | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Extensions.DependencyModel | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Hosting | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Hosting | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Extensions.Localization.Abstractions | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://asp.net/ |
 | Microsoft.Extensions.Logging.Configuration | 10.0.0 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Logging.Configuration | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Logging.Console | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Logging.Debug | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Logging.EventLog | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
-| Microsoft.Extensions.Logging.EventSource | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Logging.Configuration | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Logging.Console | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Logging.Debug | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Logging.EventLog | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| Microsoft.Extensions.Logging.EventSource | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | Microsoft.Testing.Extensions.TrxReport | 2.5.1 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/microsoft/testfx |
 | Mono.Cecil | 0.11.6 | MIT | Authors: Jb Evain | http://github.com/jbevain/cecil/ |
 | Newtonsoft.Json | 13.0.4 | MIT | Copyright © James Newton-King 2008 | https://www.newtonsoft.com/json |
 | NSubstitute | 6.2.0 | BSD-3-Clause | Authors: Anthony Egerton,David Tchepak,Alexandr Nikitin,Oleksandr Povar | https://nsubstitute.github.io/ |
-| System.Diagnostics.EventLog | 10.0.16 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
+| System.Diagnostics.EventLog | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | System.Diagnostics.EventLog | 6.0.0 | MIT | © Microsoft Corporation. All rights reserved. | https://dot.net/ |
 | System.ValueTuple | 4.6.2 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/maintenance-packages |
 | TngTech.ArchUnitNET | 0.13.4 | Apache-2.0 | Authors: ArchUnitNET | - |
@@ -3228,7 +3226,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ### THIRD-PARTY-NOTICES.TXT (sha256 5ed09a1ca2a4)
 
-Carried by: Microsoft.Bcl.Cryptography 10.0.16, Microsoft.Extensions.Configuration 10.0.16, Microsoft.Extensions.Configuration.Abstractions 10.0.16, Microsoft.Extensions.Configuration.Binder 10.0.16, Microsoft.Extensions.Configuration.FileExtensions 10.0.16, Microsoft.Extensions.Configuration.Json 10.0.16 and 13 more.
+Carried by: Microsoft.Bcl.Cryptography 10.0.16, Microsoft.Extensions.DependencyInjection.Abstractions 10.0.16, Microsoft.Extensions.Options 10.0.16, Microsoft.Extensions.Primitives 10.0.16.
 
 ```text
 .NET Runtime uses third-party libraries or other resources that may be
@@ -9683,7 +9681,7 @@ limitations under the License.
 
 ### THIRD-PARTY-NOTICES.TXT (sha256 c6926930d018)
 
-Carried by: Microsoft.Extensions.Caching.Abstractions 10.0.13, Microsoft.Extensions.DependencyInjection.Abstractions 10.0.13, Microsoft.Extensions.Hosting.Abstractions 10.0.13, Microsoft.Extensions.Logging.Abstractions 10.0.13, System.IO.Hashing 10.0.12, System.Security.Cryptography.ProtectedData 10.0.13.
+Carried by: Microsoft.Extensions.Caching.Abstractions 10.0.13, Microsoft.Extensions.Configuration 10.0.13, Microsoft.Extensions.Configuration.Abstractions 10.0.13, Microsoft.Extensions.Configuration.Binder 10.0.13, Microsoft.Extensions.Configuration.FileExtensions 10.0.13, Microsoft.Extensions.Configuration.Json 10.0.13 and 13 more.
 
 ```text
 .NET Runtime uses third-party libraries or other resources that may be

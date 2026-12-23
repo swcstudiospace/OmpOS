@@ -12,7 +12,7 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ### Security
 
-- Dependencies with published high severity advisories are updated, so restore passes again: Microsoft.Extensions.Validation 10.0.13 to 10.0.16 (GHSA-rqwp-67g9-2w53), YamlDotNet 16.3.0 to 18.1.2 (GHSA-r5w3-c3gf-w53h) and Microsoft.Bcl.Cryptography 10.0.2 to 10.0.16 (GHSA-jhxf-6qff-p2jg). The other Microsoft.Extensions packages move to 10.0.16 with them.
+- Dependencies with published high severity advisories are updated, so restore passes again: Microsoft.Extensions.Validation 10.0.13 to 10.0.16 (GHSA-rqwp-67g9-2w53), YamlDotNet 16.3.0 to 18.1.2 (GHSA-r5w3-c3gf-w53h) and Microsoft.Bcl.Cryptography 10.0.2 to 10.0.16 (GHSA-jhxf-6qff-p2jg). Microsoft.Extensions.DependencyInjection.Abstractions, Options and Primitives move to 10.0.16 with them.
 
 ### Changed
 

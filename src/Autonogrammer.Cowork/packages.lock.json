@@ -45,7 +45,7 @@
         "type": "Project",
         "dependencies": {
           "Autonogrammer.Harness.Abstractions": "[0.20.18, )",
-          "Microsoft.Extensions.Logging.Abstractions": "[10.0.16, )"
+          "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )"
         }
       },
       "autonogrammer.harness.agentloop": {
@@ -55,7 +55,7 @@
           "Autonogrammer.Harness.Abstractions": "[0.20.18, )",
           "Autonogrammer.Harness.Acp": "[0.20.18, )",
           "Autonogrammer.Harness.Plugins": "[0.20.18, )",
-          "Microsoft.Extensions.Logging.Abstractions": "[10.0.16, )"
+          "Microsoft.Extensions.Logging.Abstractions": "[10.0.13, )"
         }
       },
       "autonogrammer.harness.plugins": {
@@ -69,11 +69,11 @@
       },
       "Microsoft.Extensions.Logging.Abstractions": {
         "type": "CentralTransitive",
-        "requested": "[10.0.16, )",
-        "resolved": "10.0.16",
-        "contentHash": "DBqfxE5p/mFWbrJECJHtSUL5PYVjcdFabCdhiolUiMAUNGAI56m2yxKKcpXvWczgNk0YECquO9lC5kh1T9nzig==",
+        "requested": "[10.0.13, )",
+        "resolved": "10.0.13",
+        "contentHash": "aSZEhEig4fvNiw2zs8Z6NyDlniKtq6YjcF3DyHuqTEHcZ2VKA/6itMPZ+dW+yWABWExlDcQwwdbqX1Rcb7W8WQ==",
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.13"
         }
       }
     }
