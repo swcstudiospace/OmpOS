@@ -8,6 +8,12 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
+## [0.20.61] - 2026-12-23
+
+### Changed
+
+- CI stores a desktop build only for pushes to main, for 7 days; release packages are kept 14 days and test results 7. The builds had filled the organisation's artifact storage. Ubuntu jobs and the Muse review can run on the self-hosted pool through the CI_RUNNER and CI_REVIEW_RUNNER variables. No product code changes.
+
 ## [0.20.60] - 2026-12-08
 
 ### Fixed
@@ -951,6 +957,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.54]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.53...v0.20.54
 [0.20.56]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.55...v0.20.56
 [0.20.57]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.56...v0.20.57
+[0.20.61]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.60...v0.20.61
 [0.20.60]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.58...v0.20.60
 [0.20.58]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.57...v0.20.58
 [0.20.55]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.54...v0.20.55
