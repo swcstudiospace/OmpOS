@@ -3,13 +3,13 @@
 #
 # Base image tags:
 #   SDK:     mcr.microsoft.com/dotnet/sdk:10.0.402-noble     (global.json pins SDK 10.0.402 exactly)
-#   Runtime: mcr.microsoft.com/dotnet/aspnet:10.0.15-noble   (shipped runtime; the 10.0.13 bundled with SDK 10.0.402 carries GHSA-p3jp-9v83-76w9, fixed in 10.0.14; 10.0.15 fixes CVE-2026-114146, CVE-2026-114147 and CVE-2026-114149)
+#   Runtime: mcr.microsoft.com/dotnet/aspnet:10.0.16-noble   (shipped runtime; SDK 10.0.402 bundles the older 10.0.13. 10.0.16 fixes the HIGH .NET and ASP.NET Core CVEs the image scan reported for 10.0.15, and its Ubuntu packages carry the glibc, shadow and apt fixes)
 # The noble (Ubuntu 24.04) variant is used rather than chiseled because the entrypoint runs /bin/sh
 # to map the platform PORT variable onto ASPNETCORE_URLS. Chiseled images contain no shell.
 
-# Digests resolved from mcr.microsoft.com (manifest-list digest, HTTP Docker-Content-Digest header): SDK 2026-10-29, runtime 2026-11-08; runtime re-resolved 2026-11-20 (the aspnet:10.0.15-noble tag was re-published with a new list digest, 12b1135f; SDK 10.0.402-noble still matches 747cbade). Refresh with the tag bump.
+# Digests resolved from mcr.microsoft.com (manifest-list digest, HTTP Docker-Content-Digest header): SDK 2026-10-29, runtime 2026-12-23. Refresh with the tag bump.
 ARG SDK_IMAGE=mcr.microsoft.com/dotnet/sdk:10.0.402-noble@sha256:747cbade5bfd918a175ac32f8f1d931edec2c7d0d5397a3de72eaef1ac1f66d2
-ARG RUNTIME_IMAGE=mcr.microsoft.com/dotnet/aspnet:10.0.15-noble@sha256:12b1135f5f8b3c0a214f2a680ff2033dff4f684f445d6c697d9524ceeb303586
+ARG RUNTIME_IMAGE=mcr.microsoft.com/dotnet/aspnet:10.0.16-noble@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4
 
 FROM ${SDK_IMAGE} AS build
 WORKDIR /src
@@ -93,11 +93,6 @@ RUN mkdir -p /licenses \
 
 FROM ${RUNTIME_IMAGE} AS final
 WORKDIR /app
-# apt 2.8.3 is in the base image; CVE-2026-109518 is fixed in 2.8.4ubuntu0.1. Upgrade apt alone; nothing else is installed.
-RUN apt-get update \
- && apt-get install -y --only-upgrade apt \
- && rm -rf /var/lib/apt/lists/*
-
 # Non-root service account with fixed numeric IDs, so the platform can enforce the user without name lookup.
 RUN groupadd --system --gid 10001 autonogrammer \
  && useradd --system --uid 10001 --gid autonogrammer --no-create-home --shell /usr/sbin/nologin autonogrammer
