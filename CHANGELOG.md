@@ -8,11 +8,23 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
-## [0.20.61] - 2026-12-23
+## [0.20.62] - 2026-12-24
 
 ### Changed
 
-- CI stores a desktop build only for pushes to main, for 7 days; release packages are kept 14 days and test results 7. The builds had filled the organisation's artifact storage. Ubuntu jobs and the Muse review can run on the self-hosted pool through the CI_RUNNER and CI_REVIEW_RUNNER variables. No product code changes.
+- CI stores a desktop build only for pushes to main, for 7 days; release packages are kept 14 days and test results 7. The builds had filled the organisation's artifact storage. No product code changes.
+
+## [0.20.61] - 2026-12-23
+
+### Security
+
+- Dependencies with published high severity advisories are updated, so restore passes again: Microsoft.Extensions.Validation 10.0.13 to 10.0.16 (GHSA-rqwp-67g9-2w53), YamlDotNet 16.3.0 to 18.1.2 (GHSA-r5w3-c3gf-w53h) and Microsoft.Bcl.Cryptography 10.0.2 to 10.0.16 (GHSA-jhxf-6qff-p2jg). Microsoft.Extensions.DependencyInjection.Abstractions, Options and Primitives move to 10.0.16 with them.
+- The API and worker images move to runtime `10.0.16-noble`, which fixes the HIGH .NET, ASP.NET Core, glibc and shadow vulnerabilities the image scan reported for `10.0.15-noble`.
+
+### Changed
+
+- Ubuntu CI jobs and the Muse review can run on the self-hosted pool through the CI_RUNNER and CI_REVIEW_RUNNER variables.
+- `deploy/omp-deps.lock.json` records `@babel/parser` 7.29.21 (was 7.29.17), the version the image build now resolves, so the push-only image-scan job can pass.
 
 ## [0.20.60] - 2026-12-08
 
@@ -957,6 +969,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.54]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.53...v0.20.54
 [0.20.56]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.55...v0.20.56
 [0.20.57]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.56...v0.20.57
+[0.20.62]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.61...v0.20.62
 [0.20.61]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.60...v0.20.61
 [0.20.60]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.58...v0.20.60
 [0.20.58]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.57...v0.20.58
