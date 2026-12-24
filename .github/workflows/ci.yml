@@ -169,6 +169,7 @@ jobs:
         if: always()
         with:
           name: test-results
+          retention-days: 7
           path: TestResults
       - name: Validate compose (podman-compose needs the podman binary and the backend profile)
         run: |
@@ -371,6 +372,10 @@ jobs:
           dotnet build apps/Autonogrammer.Native/Autonogrammer.Native.csproj -c Release --no-restore -warnaserror
           dotnet publish apps/Autonogrammer.Native/Autonogrammer.Native.csproj -c Release --no-restore --self-contained false -o publish
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        # About 210 MB per platform, so only main keeps a copy. For a build of
+        # another ref, run the desktop-release workflow on it.
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           name: desktop-${{ matrix.name }}-${{ github.sha }}
           path: publish
+          retention-days: 7
