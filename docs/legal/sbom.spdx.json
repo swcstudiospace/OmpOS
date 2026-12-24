@@ -1,13 +1,13 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-12-01T02:04:08Z",
+    "created": "2026-12-23T09:02:33Z",
     "creators": [
       "Tool: generate-sbom.py"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://github.com/swcstudiospace/OmpOS/sbom/0b3c8a51d284eb0757e562555dca7b12980913480ec536cacd18f5bf8c61edd0",
+  "documentNamespace": "https://github.com/swcstudiospace/OmpOS/sbom/439f22d6de66a20a2bd5fd1e0f0ef901ec21330ad3be9f311b7108384b020f2b",
   "name": "Autonogrammer",
   "packages": [
     {
@@ -1048,13 +1048,13 @@
       "versionInfo": "6.0.0"
     },
     {
-      "SPDXID": "SPDXRef-Package-Microsoft.Bcl.Cryptography-10.0.2",
+      "SPDXID": "SPDXRef-Package-Microsoft.Bcl.Cryptography-10.0.16",
       "copyrightText": "NOASSERTION",
-      "downloadLocation": "https://www.nuget.org/api/v2/package/Microsoft.Bcl.Cryptography/10.0.2",
+      "downloadLocation": "https://www.nuget.org/api/v2/package/Microsoft.Bcl.Cryptography/10.0.16",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:nuget/Microsoft.Bcl.Cryptography@10.0.2",
+          "referenceLocator": "pkg:nuget/Microsoft.Bcl.Cryptography@10.0.16",
           "referenceType": "purl"
         }
       ],
@@ -1062,7 +1062,7 @@
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "MIT",
       "name": "Microsoft.Bcl.Cryptography",
-      "versionInfo": "10.0.2"
+      "versionInfo": "10.0.16"
     },
     {
       "SPDXID": "SPDXRef-Package-Microsoft.CodeAnalysis.BannedApiAnalyzers-5.6.0",
@@ -1335,6 +1335,23 @@
       "licenseDeclared": "MIT",
       "name": "Microsoft.Extensions.DependencyInjection.Abstractions",
       "versionInfo": "10.0.13"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://www.nuget.org/api/v2/package/Microsoft.Extensions.DependencyInjection.Abstractions/10.0.16",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.16",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "versionInfo": "10.0.16"
     },
     {
       "SPDXID": "SPDXRef-Package-Microsoft.Extensions.DependencyModel-10.0.13",
@@ -1626,13 +1643,13 @@
       "versionInfo": "10.0.13"
     },
     {
-      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "copyrightText": "NOASSERTION",
-      "downloadLocation": "https://www.nuget.org/api/v2/package/Microsoft.Extensions.Options/10.0.13",
+      "downloadLocation": "https://www.nuget.org/api/v2/package/Microsoft.Extensions.Options/10.0.16",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Options@10.0.13",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Options@10.0.16",
           "referenceType": "purl"
         }
       ],
@@ -1640,7 +1657,7 @@
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "MIT",
       "name": "Microsoft.Extensions.Options",
-      "versionInfo": "10.0.13"
+      "versionInfo": "10.0.16"
     },
     {
       "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Options.ConfigurationExtensions-10.0.13",
@@ -1660,13 +1677,13 @@
       "versionInfo": "10.0.13"
     },
     {
-      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "copyrightText": "NOASSERTION",
-      "downloadLocation": "https://www.nuget.org/api/v2/package/Microsoft.Extensions.Primitives/10.0.13",
+      "downloadLocation": "https://www.nuget.org/api/v2/package/Microsoft.Extensions.Primitives/10.0.16",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Primitives@10.0.13",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Primitives@10.0.16",
           "referenceType": "purl"
         }
       ],
@@ -1674,16 +1691,16 @@
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "MIT",
       "name": "Microsoft.Extensions.Primitives",
-      "versionInfo": "10.0.13"
+      "versionInfo": "10.0.16"
     },
     {
-      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Validation-10.0.13",
+      "SPDXID": "SPDXRef-Package-Microsoft.Extensions.Validation-10.0.16",
       "copyrightText": "NOASSERTION",
-      "downloadLocation": "https://www.nuget.org/api/v2/package/Microsoft.Extensions.Validation/10.0.13",
+      "downloadLocation": "https://www.nuget.org/api/v2/package/Microsoft.Extensions.Validation/10.0.16",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Validation@10.0.13",
+          "referenceLocator": "pkg:nuget/Microsoft.Extensions.Validation@10.0.16",
           "referenceType": "purl"
         }
       ],
@@ -1691,7 +1708,7 @@
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "MIT",
       "name": "Microsoft.Extensions.Validation",
-      "versionInfo": "10.0.13"
+      "versionInfo": "10.0.16"
     },
     {
       "SPDXID": "SPDXRef-Package-Microsoft.IO.RecyclableMemoryStream-3.0.1",
@@ -3853,13 +3870,13 @@
       "versionInfo": "1.10.0.1"
     },
     {
-      "SPDXID": "SPDXRef-Package-YamlDotNet-16.3.0",
+      "SPDXID": "SPDXRef-Package-YamlDotNet-18.1.2",
       "copyrightText": "NOASSERTION",
-      "downloadLocation": "https://www.nuget.org/api/v2/package/YamlDotNet/16.3.0",
+      "downloadLocation": "https://www.nuget.org/api/v2/package/YamlDotNet/18.1.2",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:nuget/YamlDotNet@16.3.0",
+          "referenceLocator": "pkg:nuget/YamlDotNet@18.1.2",
           "referenceType": "purl"
         }
       ],
@@ -3867,7 +3884,7 @@
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "MIT",
       "name": "YamlDotNet",
-      "versionInfo": "16.3.0"
+      "versionInfo": "18.1.2"
     },
     {
       "SPDXID": "SPDXRef-Package-bun-1.4.4",
@@ -6110,7 +6127,7 @@
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Android"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Android"
     },
@@ -6135,7 +6152,7 @@
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Android"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Android"
     },
@@ -6145,7 +6162,7 @@
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Android"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Android"
     },
@@ -6705,7 +6722,7 @@
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Native"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Native"
     },
@@ -6735,7 +6752,7 @@
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Native"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Native"
     },
@@ -6745,7 +6762,7 @@
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Native"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Native"
     },
@@ -6970,7 +6987,7 @@
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Web"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Web"
     },
@@ -7010,7 +7027,7 @@
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Web"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Web"
     },
@@ -7020,12 +7037,12 @@
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Web"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Web"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Validation-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Validation-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-apps-Autonogrammer.Web"
     },
@@ -7075,7 +7092,7 @@
       "spdxElementId": "SPDXRef-Project-services-Autonogrammer.AgentWorker"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Bcl.Cryptography-10.0.2",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Bcl.Cryptography-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-services-Autonogrammer.AgentWorker"
     },
@@ -7155,7 +7172,7 @@
       "spdxElementId": "SPDXRef-Project-services-Autonogrammer.Api"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Bcl.Cryptography-10.0.2",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Bcl.Cryptography-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-services-Autonogrammer.Api"
     },
@@ -7280,7 +7297,7 @@
       "spdxElementId": "SPDXRef-Project-services-Autonogrammer.Api"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-YamlDotNet-16.3.0",
+      "relatedSpdxElement": "SPDXRef-Package-YamlDotNet-18.1.2",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-services-Autonogrammer.Api"
     },
@@ -7300,7 +7317,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Accounts"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Accounts"
     },
@@ -7335,7 +7352,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Accounts.Desktop"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Accounts.Desktop"
     },
@@ -7395,7 +7412,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Coordination"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Coordination"
     },
@@ -7455,7 +7472,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Cowork"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Cowork"
     },
@@ -7525,12 +7542,12 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Cowork.Artifacts"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Cowork.Artifacts"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Cowork.Artifacts"
     },
@@ -7540,7 +7557,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Cowork.Artifacts"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Cowork.Artifacts"
     },
@@ -7585,7 +7602,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Cowork.Artifacts.Stores"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Cowork.Artifacts.Stores"
     },
@@ -7595,7 +7612,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Cowork.Artifacts.Stores"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Cowork.Artifacts.Stores"
     },
@@ -7605,7 +7622,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Cowork.Artifacts.Stores"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Cowork.Artifacts.Stores"
     },
@@ -7655,7 +7672,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Cowork.Memory.Postgres"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Cowork.Memory.Postgres"
     },
@@ -7695,7 +7712,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Dispatch.Client"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Dispatch.Client"
     },
@@ -7725,7 +7742,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Dispatch.Desktop"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Dispatch.Desktop"
     },
@@ -7765,7 +7782,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.EngineHost"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.EngineHost"
     },
@@ -7835,7 +7852,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.Acp"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.Acp"
     },
@@ -7885,7 +7902,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.AgentLoop"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.AgentLoop"
     },
@@ -7940,7 +7957,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.BrowserUse"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.BrowserUse"
     },
@@ -7955,12 +7972,12 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.BrowserUse"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.BrowserUse"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.BrowserUse"
     },
@@ -8180,7 +8197,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.Mcp"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.Mcp"
     },
@@ -8205,12 +8222,12 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.Mcp"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.Mcp"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.Mcp"
     },
@@ -8260,7 +8277,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.McpGateway"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.McpGateway"
     },
@@ -8285,12 +8302,12 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.McpGateway"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.McpGateway"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.McpGateway"
     },
@@ -8475,7 +8492,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.Remote"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.Remote"
     },
@@ -8520,7 +8537,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.RemoteProvision"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.RemoteProvision"
     },
@@ -8605,7 +8622,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.Secrets.Os"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Harness.Secrets.Os"
     },
@@ -8825,7 +8842,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Native.Views"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Native.Views"
     },
@@ -8850,7 +8867,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Native.Views"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Native.Views"
     },
@@ -8860,7 +8877,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Native.Views"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Native.Views"
     },
@@ -8960,7 +8977,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Parser"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Parser"
     },
@@ -8990,7 +9007,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Presentation"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Presentation"
     },
@@ -9015,7 +9032,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Resilience"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Resilience"
     },
@@ -9045,7 +9062,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Sandbox"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Sandbox"
     },
@@ -9055,12 +9072,12 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Sandbox"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Sandbox"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Sandbox"
     },
@@ -9075,7 +9092,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Sandbox"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-YamlDotNet-16.3.0",
+      "relatedSpdxElement": "SPDXRef-Package-YamlDotNet-18.1.2",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Sandbox"
     },
@@ -9110,7 +9127,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.SessionRuns"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.SessionRuns"
     },
@@ -9165,7 +9182,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Sessions.Postgres"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Sessions.Postgres"
     },
@@ -9175,7 +9192,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Sessions.Postgres"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.Sessions.Postgres"
     },
@@ -9265,7 +9282,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.UI"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.UI"
     },
@@ -9285,7 +9302,7 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.UI"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.UI"
     },
@@ -9295,12 +9312,12 @@
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.UI"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.UI"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Validation-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Validation-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-src-Autonogrammer.UI"
     },
@@ -9395,7 +9412,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Accounts.Desktop.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Accounts.Desktop.Tests"
     },
@@ -9420,7 +9437,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Accounts.Desktop.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Accounts.Desktop.Tests"
     },
@@ -9595,7 +9612,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Accounts.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Accounts.Tests"
     },
@@ -9620,7 +9637,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Accounts.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Accounts.Tests"
     },
@@ -9765,7 +9782,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.AgentWorker.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Bcl.Cryptography-10.0.2",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Bcl.Cryptography-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.AgentWorker.Tests"
     },
@@ -9800,7 +9817,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.AgentWorker.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.AgentWorker.Tests"
     },
@@ -9825,7 +9842,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.AgentWorker.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.AgentWorker.Tests"
     },
@@ -10025,7 +10042,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Bcl.Cryptography-10.0.2",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Bcl.Cryptography-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
     },
@@ -10085,7 +10102,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
     },
@@ -10165,7 +10182,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
     },
@@ -10175,7 +10192,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
     },
@@ -10350,7 +10367,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-YamlDotNet-16.3.0",
+      "relatedSpdxElement": "SPDXRef-Package-YamlDotNet-18.1.2",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Api.IntegrationTests"
     },
@@ -10615,7 +10632,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.ArchitectureTests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Bcl.Cryptography-10.0.2",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Bcl.Cryptography-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.ArchitectureTests"
     },
@@ -10675,7 +10692,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.ArchitectureTests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.ArchitectureTests"
     },
@@ -10725,7 +10742,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.ArchitectureTests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.ArchitectureTests"
     },
@@ -10735,12 +10752,12 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.ArchitectureTests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.ArchitectureTests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Validation-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Validation-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.ArchitectureTests"
     },
@@ -11050,7 +11067,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.ArchitectureTests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-YamlDotNet-16.3.0",
+      "relatedSpdxElement": "SPDXRef-Package-YamlDotNet-18.1.2",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.ArchitectureTests"
     },
@@ -11160,7 +11177,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Contracts.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Contracts.Tests"
     },
@@ -11180,7 +11197,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Contracts.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Contracts.Tests"
     },
@@ -11345,7 +11362,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Coordination.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Coordination.Tests"
     },
@@ -11370,7 +11387,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Coordination.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Coordination.Tests"
     },
@@ -11560,7 +11577,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Artifacts.Stores.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Artifacts.Stores.Tests"
     },
@@ -11585,7 +11602,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Artifacts.Stores.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Artifacts.Stores.Tests"
     },
@@ -11595,7 +11612,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Artifacts.Stores.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Artifacts.Stores.Tests"
     },
@@ -11775,7 +11792,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Artifacts.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Artifacts.Tests"
     },
@@ -11795,7 +11812,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Artifacts.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Artifacts.Tests"
     },
@@ -11805,7 +11822,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Artifacts.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Artifacts.Tests"
     },
@@ -11970,7 +11987,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Memory.Postgres.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Memory.Postgres.Tests"
     },
@@ -11995,7 +12012,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Memory.Postgres.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Memory.Postgres.Tests"
     },
@@ -12165,7 +12182,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Memory.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Memory.Tests"
     },
@@ -12190,7 +12207,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Memory.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Memory.Tests"
     },
@@ -12360,7 +12377,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Tests"
     },
@@ -12385,7 +12402,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Cowork.Tests"
     },
@@ -12555,7 +12572,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Dispatch.Client.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Dispatch.Client.Tests"
     },
@@ -12575,7 +12592,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Dispatch.Client.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Dispatch.Client.Tests"
     },
@@ -12745,7 +12762,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Dispatch.Desktop.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Dispatch.Desktop.Tests"
     },
@@ -12770,7 +12787,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Dispatch.Desktop.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Dispatch.Desktop.Tests"
     },
@@ -12945,7 +12962,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.EngineHost.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.EngineHost.Tests"
     },
@@ -12970,7 +12987,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.EngineHost.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.EngineHost.Tests"
     },
@@ -13135,7 +13152,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Abstractions.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Abstractions.Tests"
     },
@@ -13155,7 +13172,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Abstractions.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Abstractions.Tests"
     },
@@ -13320,7 +13337,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Acp.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Acp.Tests"
     },
@@ -13345,7 +13362,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Acp.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Acp.Tests"
     },
@@ -13510,7 +13527,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Agent.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Agent.Tests"
     },
@@ -13535,7 +13552,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Agent.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Agent.Tests"
     },
@@ -13700,7 +13717,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.AgentLoop.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.AgentLoop.Tests"
     },
@@ -13725,7 +13742,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.AgentLoop.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.AgentLoop.Tests"
     },
@@ -13890,7 +13907,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Automations.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Automations.Tests"
     },
@@ -13910,7 +13927,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Automations.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Automations.Tests"
     },
@@ -14075,7 +14092,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.BrowserUse.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.BrowserUse.Tests"
     },
@@ -14105,12 +14122,12 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.BrowserUse.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.BrowserUse.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.BrowserUse.Tests"
     },
@@ -14295,7 +14312,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Completion.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Completion.Tests"
     },
@@ -14315,7 +14332,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Completion.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Completion.Tests"
     },
@@ -14480,7 +14497,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ComputerUse.MacOS.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ComputerUse.MacOS.Tests"
     },
@@ -14500,7 +14517,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ComputerUse.MacOS.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ComputerUse.MacOS.Tests"
     },
@@ -14665,7 +14682,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ComputerUse.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ComputerUse.Tests"
     },
@@ -14685,7 +14702,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ComputerUse.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ComputerUse.Tests"
     },
@@ -14850,7 +14867,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ComputerUse.Windows.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ComputerUse.Windows.Tests"
     },
@@ -14870,7 +14887,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ComputerUse.Windows.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ComputerUse.Windows.Tests"
     },
@@ -15035,7 +15052,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ComputerUse.X11.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ComputerUse.X11.Tests"
     },
@@ -15055,7 +15072,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ComputerUse.X11.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ComputerUse.X11.Tests"
     },
@@ -15220,7 +15237,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ContractTests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ContractTests"
     },
@@ -15245,7 +15262,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ContractTests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.ContractTests"
     },
@@ -15410,7 +15427,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.InMemory.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.InMemory.Tests"
     },
@@ -15435,7 +15452,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.InMemory.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.InMemory.Tests"
     },
@@ -15600,7 +15617,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Isolation.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Isolation.Tests"
     },
@@ -15620,7 +15637,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Isolation.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Isolation.Tests"
     },
@@ -15830,7 +15847,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Mcp.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Mcp.Tests"
     },
@@ -15865,12 +15882,12 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Mcp.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Mcp.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Mcp.Tests"
     },
@@ -16055,7 +16072,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.McpGateway.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.McpGateway.Tests"
     },
@@ -16090,12 +16107,12 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.McpGateway.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.McpGateway.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.McpGateway.Tests"
     },
@@ -16270,7 +16287,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Notifications.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Notifications.Tests"
     },
@@ -16290,7 +16307,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Notifications.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Notifications.Tests"
     },
@@ -16455,7 +16472,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.OmpConfig.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.OmpConfig.Tests"
     },
@@ -16475,7 +16492,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.OmpConfig.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.OmpConfig.Tests"
     },
@@ -16645,7 +16662,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.OmpLauncher.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.OmpLauncher.Tests"
     },
@@ -16670,7 +16687,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.OmpLauncher.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.OmpLauncher.Tests"
     },
@@ -16835,7 +16852,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.PluginBundles.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.PluginBundles.Tests"
     },
@@ -16855,7 +16872,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.PluginBundles.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.PluginBundles.Tests"
     },
@@ -17020,7 +17037,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Plugins.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Plugins.Tests"
     },
@@ -17040,7 +17057,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Plugins.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Plugins.Tests"
     },
@@ -17205,7 +17222,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Providers.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Providers.Tests"
     },
@@ -17225,7 +17242,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Providers.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Providers.Tests"
     },
@@ -17390,7 +17407,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Registry.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Registry.Tests"
     },
@@ -17410,7 +17427,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Registry.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Registry.Tests"
     },
@@ -17580,7 +17597,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Remote.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Remote.Tests"
     },
@@ -17605,7 +17622,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Remote.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Remote.Tests"
     },
@@ -17785,7 +17802,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.RemoteProvision.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.RemoteProvision.Tests"
     },
@@ -17810,7 +17827,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.RemoteProvision.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.RemoteProvision.Tests"
     },
@@ -17985,7 +18002,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Rpc.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Rpc.Tests"
     },
@@ -18005,7 +18022,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Rpc.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Rpc.Tests"
     },
@@ -18170,7 +18187,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Secrets.Os.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Secrets.Os.Tests"
     },
@@ -18195,7 +18212,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Secrets.Os.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Secrets.Os.Tests"
     },
@@ -18370,7 +18387,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Secrets.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Secrets.Tests"
     },
@@ -18390,7 +18407,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Secrets.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Secrets.Tests"
     },
@@ -18560,7 +18577,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Terminal.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Terminal.Tests"
     },
@@ -18580,7 +18597,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Terminal.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Terminal.Tests"
     },
@@ -18755,7 +18772,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Workspace.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Workspace.Tests"
     },
@@ -18775,7 +18792,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Workspace.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Workspace.Tests"
     },
@@ -18940,7 +18957,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Worktrees.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Worktrees.Tests"
     },
@@ -18960,7 +18977,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Worktrees.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Harness.Worktrees.Tests"
     },
@@ -19280,7 +19297,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Native.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Native.Tests"
     },
@@ -19320,7 +19337,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Native.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Native.Tests"
     },
@@ -19330,7 +19347,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Native.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Native.Tests"
     },
@@ -19575,7 +19592,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Parity.Support"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Parity.Support"
     },
@@ -19645,7 +19662,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Parser.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Parser.Tests"
     },
@@ -19665,7 +19682,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Parser.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Parser.Tests"
     },
@@ -19835,7 +19852,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Presentation.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Presentation.Tests"
     },
@@ -19855,7 +19872,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Presentation.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Presentation.Tests"
     },
@@ -20020,7 +20037,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Resilience.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Resilience.Tests"
     },
@@ -20045,7 +20062,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Resilience.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Resilience.Tests"
     },
@@ -20215,7 +20232,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sandbox.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sandbox.Tests"
     },
@@ -20240,12 +20257,12 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sandbox.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sandbox.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sandbox.Tests"
     },
@@ -20315,7 +20332,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sandbox.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-YamlDotNet-16.3.0",
+      "relatedSpdxElement": "SPDXRef-Package-YamlDotNet-18.1.2",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sandbox.Tests"
     },
@@ -20425,7 +20442,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.SessionRuns.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.SessionRuns.Tests"
     },
@@ -20450,7 +20467,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.SessionRuns.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.SessionRuns.Tests"
     },
@@ -20585,7 +20602,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sessions.Postgres.Probe"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sessions.Postgres.Probe"
     },
@@ -20595,7 +20612,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sessions.Postgres.Probe"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sessions.Postgres.Probe"
     },
@@ -20670,7 +20687,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sessions.Postgres.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sessions.Postgres.Tests"
     },
@@ -20695,7 +20712,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sessions.Postgres.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sessions.Postgres.Tests"
     },
@@ -20865,7 +20882,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sessions.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sessions.Tests"
     },
@@ -20885,7 +20902,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sessions.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Sessions.Tests"
     },
@@ -21135,7 +21152,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.UI.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.UI.Tests"
     },
@@ -21180,7 +21197,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.UI.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.UI.Tests"
     },
@@ -21190,12 +21207,12 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.UI.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.UI.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Validation-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Validation-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.UI.Tests"
     },
@@ -21460,7 +21477,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Web.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Web.Tests"
     },
@@ -21505,7 +21522,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Web.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Web.Tests"
     },
@@ -21515,12 +21532,12 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Web.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Web.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Validation-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Validation-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Web.Tests"
     },
@@ -21725,7 +21742,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Workflows.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.DependencyInjection.Abstractions-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Workflows.Tests"
     },
@@ -21800,7 +21817,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Workflows.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Options-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Workflows.Tests"
     },
@@ -21810,7 +21827,7 @@
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Workflows.Tests"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.13",
+      "relatedSpdxElement": "SPDXRef-Package-Microsoft.Extensions.Primitives-10.0.16",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Project-tests-Autonogrammer.Workflows.Tests"
     },
