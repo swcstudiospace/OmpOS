@@ -8,11 +8,23 @@ Versions before 0.15.0 are milestones of the internal roadmap (`.planning/ROADMA
 
 ## [Unreleased]
 
-## [0.20.61] - 2026-12-08
+## [0.20.62] - 2026-12-24
 
 ### Changed
 
-- Muse Review caller sync to the org template `66f02c83` (swcstudiospace/.github, self-hosted migration 2026-12-08): the review job now runs on `[self-hosted, vps]` instead of the GitHub-hosted `ubuntu-24.04` image, because hosted runners are budget-blocked on this account; the template header records that the VPS runner is primary so the gate does not depend on the weakest machine in the estate. This supersedes the caller state this PR originally carried (template `b1ab73b4`, swcstudiospace/.github PR #9): the Resolve step `--repo "$GITHUB_REPOSITORY"` fix and REVIEWER_REF `9925625c` (the driver carrying the classifyChecks self-exclusion, ultrathink PR #459, and the fixer-head CI binding, ultrathink PR #460) are unchanged and remain in the file. The caller is byte-identical to the org template; the two local WorkflowPinTests comment lines this repo previously carried at the runner pin are dropped - they asserted an `ubuntu-24.04` pin matching the template, which is no longer true, and the pin facts they recorded are unchanged and still enforced by the tests themselves (no `-latest` runner values; SHA-pinned actions). Refs SPE-46091.
+- CI stores a desktop build only for pushes to main, for 7 days; release packages are kept 14 days and test results 7. The builds had filled the organisation's artifact storage. No product code changes.
+
+## [0.20.61] - 2026-12-23
+
+### Security
+
+- Dependencies with published high severity advisories are updated, so restore passes again: Microsoft.Extensions.Validation 10.0.13 to 10.0.16 (GHSA-rqwp-67g9-2w53), YamlDotNet 16.3.0 to 18.1.2 (GHSA-r5w3-c3gf-w53h) and Microsoft.Bcl.Cryptography 10.0.2 to 10.0.16 (GHSA-jhxf-6qff-p2jg). Microsoft.Extensions.DependencyInjection.Abstractions, Options and Primitives move to 10.0.16 with them.
+- The API and worker images move to runtime `10.0.16-noble`, which fixes the HIGH .NET, ASP.NET Core, glibc and shadow vulnerabilities the image scan reported for `10.0.15-noble`.
+
+### Changed
+
+- Ubuntu CI jobs and the Muse review can run on the self-hosted pool through the CI_RUNNER and CI_REVIEW_RUNNER variables.
+- `deploy/omp-deps.lock.json` records `@babel/parser` 7.29.21 (was 7.29.17), the version the image build now resolves, so the push-only image-scan job can pass.
 
 ## [0.20.60] - 2026-12-08
 
@@ -957,6 +969,7 @@ Foundation through verified handoff (Phases 1 to 5).
 [0.20.54]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.53...v0.20.54
 [0.20.56]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.55...v0.20.56
 [0.20.57]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.56...v0.20.57
+[0.20.62]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.61...v0.20.62
 [0.20.61]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.60...v0.20.61
 [0.20.60]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.58...v0.20.60
 [0.20.58]: https://github.com/swcstudiospace/OmpOS/compare/v0.20.57...v0.20.58
